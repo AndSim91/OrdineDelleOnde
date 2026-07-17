@@ -811,7 +811,8 @@ a:focus-visible {
 
 .network-facts > div {
   display: grid;
-  grid-template-columns: 95px 1fr;
+  grid-template-columns: max-content minmax(0, 1fr);
+  column-gap: clamp(24px, 5vw, 56px);
   align-items: center;
   min-height: 108px;
   border-bottom: 1px solid var(--ink);
@@ -825,8 +826,10 @@ a:focus-visible {
 }
 
 .network-facts span {
+  min-width: 0;
   font-size: 1rem;
   font-weight: 700;
+  line-height: 1.35;
 }
 
 .members-band {
@@ -1220,10 +1223,6 @@ a:focus-visible {
     margin-bottom: 44px;
   }
 
-  .network-facts > div {
-    grid-template-columns: 130px 1fr;
-  }
-
   .members-band-inner {
     display: flex;
     align-items: center;
@@ -1446,7 +1445,6 @@ a:focus-visible {
   }
 
   .network-facts > div {
-    grid-template-columns: 150px 1fr;
     min-height: 136px;
   }
 

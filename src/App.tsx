@@ -1,5 +1,6 @@
 import { useCallback, useState } from 'react'
 import { BottomNav } from './components/BottomNav'
+import { CalendarEvents } from './components/CalendarEvents'
 import { Header } from './components/Header'
 import { Icon } from './components/Icons'
 import { MemberDrawer } from './components/MemberDrawer'
@@ -10,13 +11,12 @@ const WHATSAPP_URL =
 const GOOGLE_CALENDAR_URL =
   'https://calendar.google.com/calendar?cid=bHVkb3Nwb3J0LmdlQGdtYWlsLmNvbQ'
 
-const GOOGLE_CALENDAR_EMBED_URL =
-  'https://calendar.google.com/calendar/embed?src=ludosport.ge%40gmail.com&ctz=Europe%2FRome&mode=AGENDA&showPrint=0&showTabs=0&showCalendars=0&showTz=0'
+const GOOGLE_CALENDAR_ID = 'ludosport.ge@gmail.com'
 
 const NETWORK_FACTS = [
-  ['2006', 'LudoSport nasce a Milano'],
-  ['7', 'forme di combattimento'],
-  ['3', 'configurazioni: spada lunga, doppia e saberstaff'],
+  ['2006', 'Anno di nascita di Ludosport a Milano'],
+  ['7', 'Forme di combattimento'],
+  ['3', 'Tipi di arma: spada lunga, doppia spada corta e saberstaff'],
 ] as const
 
 function WaveDivider({ inverted = false }: { inverted?: boolean }) {
@@ -55,7 +55,7 @@ function App() {
                 <span>A Genova.</span>
               </h1>
               <p>
-                Uno sport schermistico con tecniche codificate, combattimenti reali e una comunità aperta a tutti.
+                Uno sport schermistico con tecniche codificate, veri combattimenti e una comunità inclusiva e accogliente!
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
@@ -79,7 +79,7 @@ function App() {
                 Lezioni ed eventi <em>in calendario</em>
               </h2>
               <p>
-                Tutti gli appuntamenti della scuola in un solo posto, aggiornati automaticamente da Google Calendar.
+                Seguici in tutti i nostri appuntamenti futuri!
               </p>
             </div>
 
@@ -94,16 +94,7 @@ function App() {
                   <Icon name="external" />
                 </a>
               </div>
-              <div className="calendar-frame">
-                <iframe
-                  src={GOOGLE_CALENDAR_EMBED_URL}
-                  title="Calendario delle lezioni e degli eventi di Ordine delle Onde"
-                  loading="lazy"
-                />
-              </div>
-              <p className="calendar-note">
-                Se non vedi appuntamenti, al momento non ci sono lezioni o eventi programmati.
-              </p>
+              <CalendarEvents calendarId={GOOGLE_CALENDAR_ID} calendarUrl={GOOGLE_CALENDAR_URL} maxEvents={5} />
             </div>
           </div>
         </section>
@@ -114,9 +105,9 @@ function App() {
             <div className="section-heading section-heading-dark">
               <span className="section-number">02 · Prima lezione</span>
               <h2>
-                Per provare serve <em>poco.</em>
+                Provare LudoSport <em>è facile</em>
               </h2>
-              <p>Quando trovi una data adatta, scrivici: ti diremo se c’è posto e cosa aspettarti in palestra.</p>
+              <p>Scrivici per prenotare una lezione di prova gratuita!</p>
             </div>
 
             <ol className="trial-steps">
@@ -137,8 +128,8 @@ function App() {
               <li>
                 <span>03</span>
                 <div>
-                  <strong>Al resto pensiamo noi</strong>
-                  <p>Per la prova troverai l’attrezzatura necessaria in palestra.</p>
+                  <strong>Divertiti!</strong>
+                  <p>Non serve portare nulla di particolare, ti forniremo noi l'attrezzatura necessaria.</p>
                 </div>
               </li>
             </ol>
@@ -206,33 +197,19 @@ function App() {
             <div className="equipment-copy">
               <span className="section-number">04 · Attrezzatura</span>
               <h2>
-                Una spada luminosa. <em>Progettata per lo sport.</em>
+                Una spada luminosa <em>Progettata per lo sport</em>
               </h2>
               <p>
-                In LudoSport si usa Polaris, lo strumento sportivo modulare sviluppato da LamaDiLuce insieme ai
-                Maestri Fondatori per allenamento, combattimento e competizione.
+                LudoSport utilizza spade da combattimento sportivo sviluppate assieme ai
+                Maestri Fondatori per allenarsi e competere in sicurezza!
               </p>
-              <dl className="equipment-facts">
-                <div>
-                  <dt>Controllo</dt>
-                  <dd>Bilanciamento regolabile e impugnatura ergonomica.</dd>
-                </div>
-                <div>
-                  <dt>Affidabilità</dt>
-                  <dd>Componenti pensati per sollecitazioni ripetute.</dd>
-                </div>
-                <div>
-                  <dt>Standard</dt>
-                  <dd>Lame da combattimento conformi alle misure LudoSport.</dd>
-                </div>
-              </dl>
               <a
                 className="button button-outline-light"
                 href="https://lamadiluce.it/prodotto/polaris-evo-basic/"
                 target="_blank"
                 rel="noreferrer"
               >
-                Scopri Polaris
+                Scopri Lama di Luce
                 <Icon name="external" />
               </a>
             </div>
@@ -244,7 +221,6 @@ function App() {
                 alt="Otto spade luminose sportive con lame di colori diversi"
                 loading="lazy"
               />
-              <span>Le spade luminose della scuola</span>
             </div>
           </div>
         </section>
@@ -254,11 +230,11 @@ function App() {
             <div className="section-heading">
               <span className="section-number">05 · Il network</span>
               <h2>
-                Nato in Italia. <em>Praticato nel mondo.</em>
+                Nato in Italia <em>Praticato in tutto il mondo</em>
               </h2>
               <p>
-                LudoSport è una disciplina schermistica con un percorso progressivo, regole condivise e un network
-                internazionale di scuole e accademie.
+                Una disciplina schermistica con un network
+                internazionale
               </p>
               <div className="network-links">
                 <a href="https://www.ludosport.net/Learning-Path.html" target="_blank" rel="noreferrer">
@@ -284,7 +260,7 @@ function App() {
         <section className="members-band">
           <div className="shell members-band-inner">
             <div>
-              <span>Sei già dei nostri?</span>
+              <span>Sei già iscritto?</span>
               <h2>Avvisi, documenti e collegamenti utili.</h2>
             </div>
             <button className="button button-black" type="button" onClick={openMembers}>

@@ -71,35 +71,54 @@ function App() {
           <WaveDivider />
         </section>
 
-        <section className="schedule section-light" id="calendario">
-          <div className="shell schedule-grid">
-            <div className="section-heading">
-              <span className="section-number">01 · Calendario</span>
-              <h2>
-                Lezioni ed eventi <em>in calendario</em>
-              </h2>
-              <p>
-                Seguici in tutti i nostri appuntamenti futuri!
-              </p>
+        <section className="school section-light" id="scuola">
+          <div className="shell school-grid">
+            <div className="school-photo">
+              <img
+                src="/assets/photos/ludosport-official-training.jpg"
+                alt="Atleti LudoSport durante un allenamento ufficiale"
+                loading="lazy"
+              />
+              <div className="school-mark" aria-hidden="true">
+                <img src="/assets/brand/logo-ordine.svg" alt="" />
+              </div>
             </div>
 
-            <div className="calendar-panel">
-              <div className="calendar-panel-head">
-                <div>
-                  <span>Calendario live</span>
-                  <strong>Aggiornato automaticamente</strong>
-                </div>
-                <a href={GOOGLE_CALENDAR_URL} target="_blank" rel="noreferrer">
-                  Apri in Google Calendar
-                  <Icon name="external" />
-                </a>
+            <div className="school-copy">
+              <span className="section-number">01 · La scuola</span>
+              <h2>
+                Ordine delle <em>Onde</em>
+              </h2>
+              <p className="school-lead">
+                È la scuola LudoSport di Genova, parte dell’Accademia LudoSport Alpha.
+              </p>
+              <p>
+                Il nome viene dal mare della città. Lo ritrovi nel nostro modo di muoverci: continuità, controllo e
+                capacità di cambiare ritmo senza perdere la misura.
+              </p>
+              <p>
+                In palestra si lavora insieme. Il confronto è reale, ma la qualità del gesto e la crescita di chi hai
+                davanti contano più del risultato.
+              </p>
+              <div className="values" aria-label="Valori della scuola">
+                <span>Servizio</span>
+                <span>Cura</span>
+                <span>Rispetto</span>
               </div>
-              <CalendarEvents calendarId={GOOGLE_CALENDAR_ID} calendarUrl={GOOGLE_CALENDAR_URL} maxEvents={5} />
+              <a
+                className="text-link text-link-dark"
+                href="https://ludosportplus.com/school-profile/ludosport-genova-ordine-delle-onde"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Profilo ufficiale della scuola
+                <Icon name="external" />
+              </a>
             </div>
           </div>
         </section>
 
-        <section className="trial" id="prova">
+        <section className="trial" id="corsi">
           <WaveDivider inverted />
           <div className="shell trial-grid">
             <div className="section-heading section-heading-dark">
@@ -144,58 +163,71 @@ function App() {
           </div>
         </section>
 
-        <section className="school section-light" id="scuola">
-          <div className="shell school-grid">
-            <div className="school-photo">
-              <img
-                src="/assets/photos/ludosport-official-training.jpg"
-                alt="Atleti LudoSport durante un allenamento ufficiale"
-                loading="lazy"
-              />
-              <div className="school-mark" aria-hidden="true">
-                <img src="/assets/brand/logo-ordine.svg" alt="" />
-              </div>
+        <section className="schedule section-light" id="calendario">
+          <div className="shell schedule-grid">
+            <div className="section-heading">
+              <span className="section-number">03 · Calendario</span>
+              <h2>
+                Lezioni ed eventi <em>in calendario</em>
+              </h2>
+              <p>
+                Seguici in tutti i nostri appuntamenti futuri!
+              </p>
             </div>
 
-            <div className="school-copy">
-              <span className="section-number">03 · La scuola</span>
-              <h2>
-                Ordine delle <em>Onde</em>
-              </h2>
-              <p className="school-lead">
-                È la scuola LudoSport di Genova, parte dell’Accademia LudoSport Alpha.
-              </p>
-              <p>
-                Il nome viene dal mare della città. Lo ritrovi nel nostro modo di muoverci: continuità, controllo e
-                capacità di cambiare ritmo senza perdere la misura.
-              </p>
-              <p>
-                In palestra si lavora insieme. Il confronto è reale, ma la qualità del gesto e la crescita di chi hai
-                davanti contano più del risultato.
-              </p>
-              <div className="values" aria-label="Valori della scuola">
-                <span>Servizio</span>
-                <span>Cura</span>
-                <span>Rispetto</span>
+            <div className="calendar-panel">
+              <div className="calendar-panel-head">
+                <div>
+                  <span>Calendario live</span>
+                  <strong>Aggiornato automaticamente</strong>
+                </div>
+                <a href={GOOGLE_CALENDAR_URL} target="_blank" rel="noreferrer">
+                  Apri in Google Calendar
+                  <Icon name="external" />
+                </a>
               </div>
-              <a
-                className="text-link text-link-dark"
-                href="https://ludosportplus.com/school-profile/ludosport-genova-ordine-delle-onde"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Profilo ufficiale della scuola
-                <Icon name="external" />
-              </a>
+              <CalendarEvents calendarId={GOOGLE_CALENDAR_ID} calendarUrl={GOOGLE_CALENDAR_URL} maxEvents={5} />
             </div>
           </div>
         </section>
 
-        <section className="equipment" id="corsi">
+        <section className="network section-light" id="ludosport">
+          <div className="shell network-grid">
+            <div className="section-heading">
+              <span className="section-number">04 · Il network</span>
+              <h2>
+                Nato in Italia <em>Praticato in tutto il mondo</em>
+              </h2>
+              <p>
+                Una disciplina schermistica con un network
+                internazionale
+              </p>
+              <div className="network-links">
+                <a href="https://www.ludosport.net/Learning-Path.html" target="_blank" rel="noreferrer">
+                  Percorso didattico <Icon name="external" />
+                </a>
+                <a href="https://www.italia.ludosport.net/" target="_blank" rel="noreferrer">
+                  LudoSport Italia <Icon name="external" />
+                </a>
+              </div>
+            </div>
+
+            <div className="network-facts">
+              {NETWORK_FACTS.map(([number, label]) => (
+                <div key={number}>
+                  <strong>{number}</strong>
+                  <span>{label}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section className="equipment" id="attrezzatura">
           <WaveDivider inverted />
           <div className="shell equipment-grid">
             <div className="equipment-copy">
-              <span className="section-number">04 · Attrezzatura</span>
+              <span className="section-number">Attrezzatura</span>
               <h2>
                 Una spada luminosa <em>Progettata per lo sport</em>
               </h2>
@@ -221,38 +253,6 @@ function App() {
                 alt="Otto spade luminose sportive con lame di colori diversi"
                 loading="lazy"
               />
-            </div>
-          </div>
-        </section>
-
-        <section className="network section-light" id="ludosport">
-          <div className="shell network-grid">
-            <div className="section-heading">
-              <span className="section-number">05 · Il network</span>
-              <h2>
-                Nato in Italia <em>Praticato in tutto il mondo</em>
-              </h2>
-              <p>
-                Una disciplina schermistica con un network
-                internazionale
-              </p>
-              <div className="network-links">
-                <a href="https://www.ludosport.net/Learning-Path.html" target="_blank" rel="noreferrer">
-                  Percorso didattico <Icon name="external" />
-                </a>
-                <a href="https://www.italia.ludosport.net/" target="_blank" rel="noreferrer">
-                  LudoSport Italia <Icon name="external" />
-                </a>
-              </div>
-            </div>
-
-            <div className="network-facts">
-              {NETWORK_FACTS.map(([number, label]) => (
-                <div key={number}>
-                  <strong>{number}</strong>
-                  <span>{label}</span>
-                </div>
-              ))}
             </div>
           </div>
         </section>

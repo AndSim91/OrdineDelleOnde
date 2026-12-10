@@ -1,41 +1,45 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 
 type AutoplayVideoProps = {
-  videoId: string
+  src: string
+  poster: string
   title: string
 }
 
-export function AutoplayVideo({ videoId, title }: AutoplayVideoProps) {
-  const containerRef = useRef<HTMLDivElement>(null)
-  const [playing, setPlaying] = useState(false)
+export function AutoplayVideo({ src, poster, title }: AutoplayVideoProps) {
+  const videoRef = useRef<HTMLVideoElement>(null)
 
   useEffect(() => {
-    const element = containerRef.current
-    if (!element) return
+    const video = videoRef.current
+    if (!video) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     const observer = new IntersectionObserver(
       (entries) => {
-        setPlaying(entries[0].isIntersecting)
+        if (entries[0].isIntersecting) {
+          void video.play().catch(() => undefined)
+        } else {
+          video.pause()
+        }
       },
       { threshold: 0.35 },
     )
-    observer.observe(element)
+    observer.observe(video)
     return () => observer.disconnect()
   }, [])
 
   return (
-    <div className="gallery-video" ref={containerRef}>
-      {playing ? (
-        <iframe
-          src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&mute=1&loop=1&playlist=${videoId}&controls=0&modestbranding=1&rel=0&playsinline=1`}
-          title={title}
-          allow="autoplay; encrypted-media; picture-in-picture"
-          allowFullScreen
-        />
-      ) : (
-        <img src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`} alt={title} loading="lazy" />
-      )}
+    <div className="gallery-video">
+      <video
+        ref={videoRef}
+        src={src}
+        poster={poster}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        aria-label={title}
+      />
     </div>
   )
 }

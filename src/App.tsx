@@ -420,10 +420,6 @@ function App() {
         </div>
 
         <div className="shell footer-bottom">
-          <p>
-            LudoSport™ e lo Sporting Light Saber Combat non sono associati a The Walt Disney Company, Lucasfilm
-            Ltd., LFL Ltd. o ad altri titolari di proprietà intellettuali legate al marchio Star Wars®.
-          </p>
           <span>© {new Date().getFullYear()} Ordine delle Onde</span>
         </div>
       </footer>

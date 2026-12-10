@@ -35,7 +35,7 @@ const WEAPONS = [
 
 const VALUES = [
   { name: 'Servizio', detail: 'Crescere insieme agli altri' },
-  { name: 'Cura', detail: 'Controllare il proprio gesto' },
+  { name: 'Cura', detail: 'Il controllo delle tecniche e dei colpi' },
   { name: 'Rispetto', detail: 'Rispettare compagni, avversari e regole' },
 ] as const
 

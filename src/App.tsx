@@ -102,7 +102,14 @@ function App() {
               </p>
             </div>
           </div>
-          <WaveDivider />
+          <div className="hero-marquee" aria-hidden="true">
+            <div className="hero-marquee-track">
+              <span>Ordine delle Onde · Light Saber Combat · Genova ·&nbsp;</span>
+              <span>Ordine delle Onde · Light Saber Combat · Genova ·&nbsp;</span>
+              <span>Ordine delle Onde · Light Saber Combat · Genova ·&nbsp;</span>
+              <span>Ordine delle Onde · Light Saber Combat · Genova ·&nbsp;</span>
+            </div>
+          </div>
         </section>
 
         <section className="school section-light" id="scuola">

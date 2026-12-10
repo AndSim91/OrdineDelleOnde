@@ -472,6 +472,46 @@ a:focus-visible {
   font-style: italic;
 }
 
+.hero-marquee {
+  position: relative;
+  z-index: 4;
+  overflow: hidden;
+  margin: 0 -12px -18px;
+  padding: 13px 0;
+  background: var(--orange);
+  color: var(--black);
+  transform: rotate(-1.2deg) scale(1.03);
+}
+
+.hero-marquee span {
+  display: inline-block;
+  font-size: 0.95rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.hero-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: hero-marquee 24s linear infinite;
+}
+
+@keyframes hero-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-marquee-track {
+    animation: none;
+  }
+}
+
 .hero-copy h1 {
   max-width: 680px;
   font-size: clamp(2.85rem, 13vw, 5.8rem);

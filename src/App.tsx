@@ -187,6 +187,14 @@ function App() {
                   <Icon name="instagram" /> Seguici su Instagram
                 </a>
               </div>
+
+              <div className="sport-photo">
+                <img
+                  src="/assets/photos/atleta-primopiano.jpg"
+                  alt="Atleta LudoSport con gli occhiali e la spada luminosa accesa sopra la testa"
+                  loading="lazy"
+                />
+              </div>
             </div>
 
             <ol className="sport-history">
@@ -285,6 +293,14 @@ function App() {
                 <Icon name="whatsapp" />
                 Scrivici su WhatsApp
               </a>
+            </div>
+
+            <div className="trial-photo">
+              <img
+                src="/assets/photos/lezione-allaperto.jpg"
+                alt="Lezione di LudoSport all'aperto: l'istruttore guida gli allievi con le spade accese"
+                loading="lazy"
+              />
             </div>
           </div>
         </section>

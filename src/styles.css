@@ -1779,10 +1779,10 @@ a:focus-visible {
   right: 0;
   bottom: 0;
   left: 0;
-  height: calc(72px + env(safe-area-inset-bottom));
+  height: calc(70px + env(safe-area-inset-bottom));
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  align-items: end;
+  align-items: stretch;
   padding: 0 12px env(safe-area-inset-bottom);
   background: rgba(5, 5, 5, 0.97);
   border-top: 1px solid rgba(255, 255, 255, 0.16);
@@ -1791,7 +1791,7 @@ a:focus-visible {
 
 .bottom-nav a,
 .bottom-nav button {
-  height: 71px;
+  height: auto;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1812,20 +1812,25 @@ a:focus-visible {
 }
 
 .bottom-nav .bottom-nav-primary {
-  height: 86px;
-  margin-bottom: 7px;
-  justify-self: center;
-  width: 86px;
-  border-radius: 50% 50% 50% 8px;
-  background: var(--orange);
-  color: var(--white);
-  box-shadow: 0 8px 22px rgba(242, 99, 34, 0.34);
-  transform: rotate(45deg);
+  justify-content: flex-end;
+  padding-bottom: 14px;
+  color: var(--orange);
 }
 
-.bottom-nav-primary svg,
-.bottom-nav-primary span {
-  transform: rotate(-45deg);
+.bottom-nav .bottom-nav-primary svg {
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  padding: 15px;
+  border: 3px solid #050505;
+  border-radius: 50%;
+  background: var(--orange);
+  color: var(--white);
+  box-shadow: 0 8px 22px rgba(242, 99, 34, 0.38);
+}
+
+.bottom-nav .bottom-nav-primary span {
+  font-weight: 800;
 }
 
 .drawer-layer {

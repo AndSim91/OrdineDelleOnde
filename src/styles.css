@@ -459,19 +459,6 @@ a:focus-visible {
   padding-bottom: 120px;
 }
 
-.hero-badge {
-  display: inline-block;
-  margin-bottom: 18px;
-  padding: 8px 12px;
-  border: 1px solid rgba(255, 255, 255, 0.35);
-  background: rgba(5, 5, 5, 0.55);
-  color: var(--white);
-  font-size: 0.72rem;
-  font-weight: 900;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
 .hero-facts {
   display: flex;
   flex-wrap: wrap;
@@ -490,6 +477,27 @@ a:focus-visible {
   font-size: 1.05rem;
   font-weight: 900;
   font-style: italic;
+}
+
+.hero-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 22px;
+  color: var(--white);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.hero-social svg {
+  width: 18px;
+  height: 18px;
+}
+
+.hero-social:hover {
+  color: var(--orange);
 }
 
 .hero-marquee {
@@ -909,10 +917,10 @@ a:focus-visible {
 
 .school-photo {
   position: relative;
-  min-height: 400px;
+  min-height: 480px;
   overflow: hidden;
   background: #111;
-  border-radius: 100% 0 100% 0 / 26% 0 26% 0;
+  border-radius: 20px;
 }
 
 .school-photo > img {
@@ -921,26 +929,7 @@ a:focus-visible {
   position: absolute;
   inset: 0;
   object-fit: cover;
-  object-position: center;
-}
-
-.school-mark {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  width: 64px;
-  height: 95px;
-  display: grid;
-  place-items: center;
-  padding: 9px;
-  background: rgba(5, 5, 5, 0.78);
-}
-
-.school-mark img {
-  width: auto;
-  height: 100%;
-  max-width: 100%;
-  object-fit: contain;
+  object-position: 68% center;
 }
 
 .school-copy {
@@ -1386,6 +1375,52 @@ a:focus-visible {
   margin-top: 28px;
 }
 
+.social-band {
+  background: var(--black);
+  color: var(--white);
+}
+
+.social-band-inner {
+  padding-top: 56px;
+  padding-bottom: 58px;
+}
+
+.social-band-inner span {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.social-band-inner h2 {
+  max-width: 720px;
+  margin-top: 10px;
+  font-size: clamp(2rem, 9vw, 3.4rem);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+
+.social-band-inner p {
+  margin-top: 12px;
+  color: #b6b7b9;
+  font-size: 1rem;
+}
+
+.social-band-links {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.social-band-links .button {
+  width: 100%;
+}
+
 .site-footer {
   background: var(--black);
   padding: 56px 0 42px;
@@ -1690,10 +1725,6 @@ a:focus-visible {
     gap: 32px;
   }
 
-  .hero-badge {
-    white-space: nowrap;
-  }
-
   .values-strip-inner > div + div {
     border-top: 0;
     border-left: 1px solid rgba(255, 255, 255, 0.35);
@@ -1752,6 +1783,25 @@ a:focus-visible {
   .members-band-inner .button {
     flex: 0 0 auto;
     margin-top: 0;
+  }
+
+  .social-band-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding-top: 70px;
+    padding-bottom: 72px;
+  }
+
+  .social-band-links {
+    flex: 0 0 auto;
+    flex-direction: row;
+    margin-top: 0;
+  }
+
+  .social-band-links .button {
+    width: auto;
   }
 
   .footer-top {

@@ -76,7 +76,6 @@ function App() {
 
           <div className="shell hero-content">
             <div className="hero-copy">
-              <p className="hero-badge">Accademia LudoSport Alpha · Genova</p>
               <h1>
                 Light Saber Combat.
                 <span>A Genova.</span>
@@ -104,6 +103,14 @@ function App() {
                   <strong>Dal 2006</strong> in Italia
                 </span>
               </p>
+              <a
+                className="hero-social"
+                href="https://www.instagram.com/ludosport.onde/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Icon name="instagram" /> Seguici su Instagram · @ludosport.onde
+              </a>
             </div>
           </div>
           <div className="hero-marquee" aria-hidden="true">
@@ -124,9 +131,6 @@ function App() {
                 alt="Fedozzi, istruttore LudoSport, di spalle durante una lezione a Genova"
                 loading="lazy"
               />
-              <div className="school-mark" aria-hidden="true">
-                <img src="/assets/brand/logo-ordine.svg" alt="" />
-              </div>
             </div>
 
             <div className="school-copy">
@@ -346,6 +350,29 @@ function App() {
                 alt="Otto spade luminose sportive con lame di colori diversi"
                 loading="lazy"
               />
+            </div>
+          </div>
+        </section>
+
+        <section className="social-band" aria-label="Seguici sui social">
+          <div className="shell social-band-inner">
+            <div>
+              <span>Seguici</span>
+              <h2>Guarda come ci alleniamo.</h2>
+              <p>Foto, video e duelli della scuola, ogni settimana.</p>
+            </div>
+            <div className="social-band-links">
+              <a
+                className="button button-primary"
+                href="https://www.instagram.com/ludosport.onde/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Icon name="instagram" /> Instagram · @ludosport.onde
+              </a>
+              <a className="button button-outline-light" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                <Icon name="whatsapp" /> Scrivici su WhatsApp
+              </a>
             </div>
           </div>
         </section>

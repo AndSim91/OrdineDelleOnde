@@ -19,6 +19,28 @@ const NETWORK_FACTS = [
   ['3', 'Tipi di arma: spada lunga, doppia spada corta e saberstaff'],
 ] as const
 
+const FORMS = [
+  { number: '1', name: 'Forma 1', trait: 'Equilibrata', inGenova: true },
+  { number: '2', name: 'Forma 2', trait: 'Esplosiva', inGenova: true },
+  { number: '3', name: 'Forma 3', trait: 'Ingannevole', inGenova: false },
+  { number: '4', name: 'Forma 4', trait: 'Imprevedibile', inGenova: true },
+  { number: '5', name: 'Forma 5', trait: 'Minacciosa', inGenova: false },
+  { number: '6', name: 'Forma 6', trait: 'Sofisticata', inGenova: false },
+  { number: '7', name: 'Forma 7', trait: 'Aggressiva', inGenova: false },
+] as const
+
+const WEAPONS = [
+  { name: 'Spada lunga', detail: 'La classica, a una mano' },
+  { name: 'Doppia spada corta', detail: 'Due lame, una per mano' },
+  { name: 'Saberstaff', detail: 'Spada a due lame' },
+] as const
+
+const VALUES = [
+  { name: 'Servizio', detail: 'Crescere insieme agli altri' },
+  { name: 'Cura', detail: 'Controllare il proprio gesto' },
+  { name: 'Rispetto', detail: 'Compagni, avversari e regole' },
+] as const
+
 function WaveDivider({ inverted = false }: { inverted?: boolean }) {
   return (
     <div className={`wave-divider${inverted ? ' wave-divider-inverted' : ''}`} aria-hidden="true">
@@ -50,6 +72,7 @@ function App() {
 
           <div className="shell hero-content">
             <div className="hero-copy">
+              <p className="hero-badge">Accademia LudoSport Alpha · Genova</p>
               <h1>
                 Light Saber Combat.
                 <span>A Genova.</span>
@@ -66,6 +89,17 @@ function App() {
                   Scopri la scuola
                 </a>
               </div>
+              <p className="hero-facts">
+                <span>
+                  <strong>7</strong> Forme
+                </span>
+                <span>
+                  <strong>3</strong> Armi
+                </span>
+                <span>
+                  <strong>Dal 2006</strong> in Italia
+                </span>
+              </p>
             </div>
           </div>
           <WaveDivider />
@@ -100,11 +134,6 @@ function App() {
                 In palestra si lavora insieme. Il confronto è reale, ma la qualità del gesto e la crescita di chi hai
                 davanti contano più del risultato.
               </p>
-              <div className="values" aria-label="Valori della scuola">
-                <span>Servizio</span>
-                <span>Cura</span>
-                <span>Rispetto</span>
-              </div>
               <a
                 className="text-link text-link-dark"
                 href="https://ludosportplus.com/school-profile/ludosport-genova-ordine-delle-onde"
@@ -118,11 +147,58 @@ function App() {
           </div>
         </section>
 
+        <section className="values-strip" aria-label="Valori LudoSport">
+          <div className="shell values-strip-inner">
+            {VALUES.map((value) => (
+              <div key={value.name}>
+                <strong>{value.name}</strong>
+                <span>{value.detail}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="forms section-light" id="forme">
+          <div className="shell">
+            <div className="section-heading">
+              <span className="section-number">02 · Forme e armi</span>
+              <h2>
+                7 Forme. <em>3 Armi.</em>
+              </h2>
+              <p>
+                Ogni Forma è un modo diverso di combattere: si parte dalla Forma 1 e si costruisce il proprio
+                stile, una tecnica alla volta.
+              </p>
+            </div>
+
+            <div className="forms-grid">
+              {FORMS.map((form) => (
+                <article className="form-card" key={form.number}>
+                  <span className="form-card-number">F{form.number}</span>
+                  <strong>{form.name}</strong>
+                  <em>{form.trait}</em>
+                  {form.inGenova ? <i className="form-card-tag">Corsi a Genova</i> : null}
+                </article>
+              ))}
+            </div>
+
+            <div className="weapons-grid">
+              {WEAPONS.map((weapon) => (
+                <article className="weapon-card" key={weapon.name}>
+                  <strong>{weapon.name}</strong>
+                  <span>{weapon.detail}</span>
+                </article>
+              ))}
+            </div>
+            <p className="forms-note">1 sport: lo Sporting Light Saber Combat.</p>
+          </div>
+        </section>
+
         <section className="trial" id="corsi">
           <WaveDivider inverted />
           <div className="shell trial-grid">
             <div className="section-heading section-heading-dark">
-              <span className="section-number">02 · Prima lezione</span>
+              <span className="section-number">03 · Prima lezione</span>
               <h2>
                 Provare LudoSport <em>è facile</em>
               </h2>
@@ -166,7 +242,7 @@ function App() {
         <section className="schedule section-light" id="calendario">
           <div className="shell schedule-grid">
             <div className="section-heading">
-              <span className="section-number">03 · Calendario</span>
+              <span className="section-number">04 · Calendario</span>
               <h2>
                 Lezioni ed eventi <em>in calendario</em>
               </h2>
@@ -194,7 +270,7 @@ function App() {
         <section className="network section-light" id="ludosport">
           <div className="shell network-grid">
             <div className="section-heading">
-              <span className="section-number">04 · Il network</span>
+              <span className="section-number">05 · Il network</span>
               <h2>
                 Nato in Italia <em>Praticato in tutto il mondo</em>
               </h2>

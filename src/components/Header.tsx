@@ -1,10 +1,6 @@
 import { useState } from 'react'
 import { Icon } from './Icons'
 
-type HeaderProps = {
-  onOpenMembers: () => void
-}
-
 const NAV_ITEMS = [
   ['Scuola', '#scuola'],
   ['Corsi', '#corsi'],
@@ -13,7 +9,7 @@ const NAV_ITEMS = [
   ['Forme', '#forme'],
 ] as const
 
-export function Header({ onOpenMembers }: HeaderProps) {
+export function Header() {
   const [menuOpen, setMenuOpen] = useState(false)
 
   const closeMenu = () => setMenuOpen(false)
@@ -38,10 +34,6 @@ export function Header({ onOpenMembers }: HeaderProps) {
           Prova gratuita
         </a>
 
-        <button className="button button-outline header-members" type="button" onClick={onOpenMembers}>
-          Area iscritti
-        </button>
-
         <button
           className="menu-toggle"
           type="button"
@@ -65,16 +57,6 @@ export function Header({ onOpenMembers }: HeaderProps) {
               <Icon name="arrow" />
             </a>
           ))}
-          <button
-            type="button"
-            onClick={() => {
-              closeMenu()
-              onOpenMembers()
-            }}
-          >
-            Area iscritti
-            <Icon name="people" />
-          </button>
         </nav>
       </div>
     </header>

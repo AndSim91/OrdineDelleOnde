@@ -937,8 +937,9 @@ a:focus-visible {
 }
 
 .school-mark img {
-  width: 100%;
+  width: auto;
   height: 100%;
+  max-width: 100%;
   object-fit: contain;
 }
 
@@ -1142,6 +1143,7 @@ a:focus-visible {
   height: 72px;
   margin-bottom: 8px;
   padding: 8px;
+  border: 1px solid var(--ink);
   border-radius: 50%;
   background: var(--white);
 }

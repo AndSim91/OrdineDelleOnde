@@ -20,19 +20,19 @@ const NETWORK_FACTS = [
 ] as const
 
 const FORMS = [
-  { number: '1', name: 'Forma 1', trait: 'Equilibrata', inGenova: true },
-  { number: '2', name: 'Forma 2', trait: 'Esplosiva', inGenova: true },
-  { number: '3', name: 'Forma 3', trait: 'Ingannevole', inGenova: false },
-  { number: '4', name: 'Forma 4', trait: 'Imprevedibile', inGenova: true },
-  { number: '5', name: 'Forma 5', trait: 'Minacciosa', inGenova: false },
-  { number: '6', name: 'Forma 6', trait: 'Sofisticata', inGenova: false },
-  { number: '7', name: 'Forma 7', trait: 'Aggressiva', inGenova: false },
+  { number: '1', name: 'Forma 1', trait: 'Equilibrata', inGenova: true, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form1.png' },
+  { number: '2', name: 'Forma 2', trait: 'Esplosiva', inGenova: true, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form2.png' },
+  { number: '3', name: 'Forma 3', trait: 'Ingannevole', inGenova: false, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form3.png' },
+  { number: '4', name: 'Forma 4', trait: 'Imprevedibile', inGenova: true, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form4.png' },
+  { number: '5', name: 'Forma 5', trait: 'Minacciosa', inGenova: false, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form5.png' },
+  { number: '6', name: 'Forma 6', trait: 'Sofisticata', inGenova: false, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form6.png' },
+  { number: '7', name: 'Forma 7', trait: 'Aggressiva', inGenova: false, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form7.png' },
 ] as const
 
 const WEAPONS = [
-  { name: 'Spada lunga', detail: 'La classica, a una mano' },
-  { name: 'Doppia spada corta', detail: 'Due lame, una per mano' },
-  { name: 'Saberstaff', detail: 'Spada a due lame' },
+  { name: 'Spada lunga', detail: 'La classica, a una mano', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Long.png' },
+  { name: 'Doppia spada corta', detail: 'Due lame, una per mano', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Dual.png' },
+  { name: 'Saberstaff', detail: 'Spada a due lame', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Staff.png' },
 ] as const
 
 const VALUES = [
@@ -67,6 +67,15 @@ function App() {
               src="/assets/photos/prove-ludosport-genova.jpg"
               alt="Un istruttore durante una lezione LudoSport in palestra"
               fetchPriority="high"
+            />
+            <iframe
+              className="hero-video"
+              src="https://www.youtube-nocookie.com/embed/fmhDb_SwKU0?autoplay=1&mute=1&loop=1&playlist=fmhDb_SwKU0&controls=0&modestbranding=1&rel=0&playsinline=1"
+              title="Video LudoSport: combattimenti con spada laser"
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+              aria-hidden="true"
+              tabIndex={-1}
             />
           </div>
 
@@ -116,8 +125,8 @@ function App() {
           <div className="shell school-grid">
             <div className="school-photo">
               <img
-                src="/assets/photos/ludosport-official-training.jpg"
-                alt="Atleti LudoSport durante un allenamento ufficiale"
+                src="/assets/photos/prove-ludosport-genova.jpg"
+                alt="Fedozzi, istruttore LudoSport, di spalle durante una lezione a Genova"
                 loading="lazy"
               />
               <div className="school-mark" aria-hidden="true">
@@ -181,6 +190,9 @@ function App() {
             <div className="forms-grid">
               {FORMS.map((form) => (
                 <article className="form-card" key={form.number}>
+                  <span className="form-card-logo">
+                    <img src={form.logo} alt="" loading="lazy" />
+                  </span>
                   <span className="form-card-number">F{form.number}</span>
                   <strong>{form.name}</strong>
                   <em>{form.trait}</em>
@@ -192,6 +204,9 @@ function App() {
             <div className="weapons-grid">
               {WEAPONS.map((weapon) => (
                 <article className="weapon-card" key={weapon.name}>
+                  <span className="weapon-card-logo">
+                    <img src={weapon.logo} alt="" loading="lazy" />
+                  </span>
                   <strong>{weapon.name}</strong>
                   <span>{weapon.detail}</span>
                 </article>

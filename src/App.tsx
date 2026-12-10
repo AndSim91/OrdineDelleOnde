@@ -1,5 +1,4 @@
 import { useCallback, useState } from 'react'
-import { BottomNav } from './components/BottomNav'
 import { CalendarEvents } from './components/CalendarEvents'
 import { Header } from './components/Header'
 import { Icon } from './components/Icons'
@@ -599,7 +598,6 @@ function App() {
         </div>
       </footer>
 
-      <BottomNav onOpenMembers={openMembers} />
       <MemberDrawer open={membersOpen} onClose={closeMembers} />
     </>
   )

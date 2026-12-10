@@ -250,8 +250,8 @@ function App() {
                   <p>Le forme avanzate</p>
                 </article>
                 <article className="gym-card">
-                  <strong>Via Angelo Carrara</strong>
-                  <span>Genova</span>
+                  <strong>Ardita Club Genova 2</strong>
+                  <span>Via Angelo Carrara, 160 · 16147 Genova</span>
                   <p>Forma 1 per principianti e Forma 3 doppie spade</p>
                 </article>
               </div>
@@ -433,8 +433,10 @@ function App() {
             16122 Genova · forme avanzate
           </address>
           <address>
-            <strong>Via Angelo Carrara</strong>
-            Genova · Forma 1 e Forma 3 doppie spade
+            <strong>Ardita Club Genova 2</strong>
+            Via Angelo Carrara, 160
+            <br />
+            16147 Genova · Forma 1 e Forma 3 doppie spade
           </address>
         </div>
 

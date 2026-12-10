@@ -253,7 +253,6 @@ function App() {
         </section>
 
         <section className="trial" id="corsi">
-          <WaveDivider inverted />
           <div className="shell trial-grid">
             <div className="section-heading section-heading-dark">
               <span className="section-number">03 · Prima lezione</span>

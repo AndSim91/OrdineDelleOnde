@@ -1042,7 +1042,7 @@ a:focus-visible {
   display: grid;
   gap: 0;
   padding-top: 34px;
-  padding-bottom: 112px;
+  padding-bottom: 34px;
 }
 
 .values-strip-inner > div {
@@ -1159,7 +1159,8 @@ a:focus-visible {
 
 .weapons-grid {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
   margin-top: 12px;
 }
 
@@ -1167,13 +1168,13 @@ a:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 20px;
+  padding: 12px;
   border: 1px solid var(--ink);
   background: var(--white);
 }
 
 .weapon-card strong {
-  font-size: 1rem;
+  font-size: 0.78rem;
   font-weight: 900;
   text-transform: uppercase;
 }
@@ -1182,10 +1183,10 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 72px;
-  height: 72px;
+  width: 52px;
+  height: 52px;
   margin-bottom: 8px;
-  padding: 8px;
+  padding: 6px;
   border: 1px solid var(--ink);
   border-radius: 50%;
   background: var(--white);
@@ -1199,7 +1200,7 @@ a:focus-visible {
 
 .weapon-card span {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.72rem;
 }
 
 .forms-note {
@@ -1469,24 +1470,6 @@ a:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-}
-
-.calendar-event-book {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: var(--orange);
-  color: var(--white);
-  font-size: 0.85rem;
-  font-weight: 800;
-  text-decoration: none;
-}
-
-.calendar-event-book:hover {
-  background: var(--orange-dark);
 }
 
 @media (min-width: 980px) {
@@ -2007,7 +1990,6 @@ a:focus-visible {
   .values-strip-inner {
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
-    padding-bottom: 132px;
   }
 
   .values-strip-inner > div + div {
@@ -2022,6 +2004,25 @@ a:focus-visible {
 
   .weapons-grid {
     grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .weapon-card {
+    padding: 20px;
+  }
+
+  .weapon-card strong {
+    font-size: 1rem;
+  }
+
+  .weapon-card-logo {
+    width: 72px;
+    height: 72px;
+    padding: 8px;
+  }
+
+  .weapon-card span {
+    font-size: 0.88rem;
   }
 
   .hero-actions .button,

@@ -656,6 +656,60 @@ a:focus-visible {
   width: 17px;
 }
 
+.gyms {
+  grid-column: 1 / -1;
+  margin-top: 40px;
+}
+
+.gyms h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 900;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.gyms-grid {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.gym-card {
+  padding: 20px;
+  background: var(--ink);
+  color: var(--white);
+}
+
+.gym-card strong {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.gym-card span {
+  display: block;
+  margin-top: 4px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.9rem;
+}
+
+.gym-card p {
+  margin: 10px 0 0;
+  color: var(--orange);
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-style: italic;
+}
+
+@media (min-width: 700px) {
+  .gyms-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
 .calendar-events {
   margin: 0;
   padding: 0 20px;
@@ -1486,6 +1540,12 @@ a:focus-visible {
   font-size: 0.9rem;
   font-style: normal;
   line-height: 1.65;
+}
+
+.site-footer address strong {
+  display: block;
+  color: var(--white);
+  font-weight: 800;
 }
 
 .footer-bottom {

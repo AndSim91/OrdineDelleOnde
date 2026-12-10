@@ -240,6 +240,22 @@ function App() {
               </div>
               <CalendarEvents calendarId={GOOGLE_CALENDAR_ID} calendarUrl={GOOGLE_CALENDAR_URL} maxEvents={5} />
             </div>
+
+            <div className="gyms">
+              <h3>Dove ci alleniamo</h3>
+              <div className="gyms-grid">
+                <article className="gym-card">
+                  <strong>PalaGym Assarotti</strong>
+                  <span>Via San Bartolomeo degli Armeni, 1 · 16122 Genova</span>
+                  <p>Le forme avanzate</p>
+                </article>
+                <article className="gym-card">
+                  <strong>Via Angelo Carrara</strong>
+                  <span>Genova</span>
+                  <p>Forma 1 per principianti e Forma 3 doppie spade</p>
+                </article>
+              </div>
+            </div>
           </div>
         </section>
 
@@ -411,11 +427,14 @@ function App() {
           </div>
 
           <address>
-            PalaGym Assarotti
-            <br />
+            <strong>PalaGym Assarotti</strong>
             Via San Bartolomeo degli Armeni, 1
             <br />
-            16122 Genova
+            16122 Genova · forme avanzate
+          </address>
+          <address>
+            <strong>Via Angelo Carrara</strong>
+            Genova · Forma 1 e Forma 3 doppie spade
           </address>
         </div>
 

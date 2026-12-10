@@ -1042,7 +1042,7 @@ a:focus-visible {
   display: grid;
   gap: 0;
   padding-top: 34px;
-  padding-bottom: 34px;
+  padding-bottom: 112px;
 }
 
 .values-strip-inner > div {
@@ -1783,6 +1783,7 @@ a:focus-visible {
   .values-strip-inner {
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
+    padding-bottom: 132px;
   }
 
   .values-strip-inner > div + div {

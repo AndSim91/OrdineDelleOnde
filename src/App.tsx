@@ -136,12 +136,11 @@ function App() {
                 È la scuola LudoSport di Genova, parte dell’Accademia LudoSport Alpha.
               </p>
               <p>
-                Il nome viene dal mare di Genova, e dice già come combattiamo: movimenti continui e controllati,
-                ritmo che cambia senza perdere la misura.
+                Il nome richiama il mare di Genova, la nostra città.
               </p>
               <p>
-                In palestra ci si allena insieme e ci si confronta sul serio. Ma contano di più il gesto fatto bene
-                e la crescita di chi hai davanti, non il punto vinto.
+                In palestra ci si allena in gruppo e si combatte in duello. Ma vincere uno scambio non è la cosa
+                più importante: contano la tecnica, la correttezza e aiutare chi hai davanti a migliorare.
               </p>
               <a
                 className="text-link text-link-dark"

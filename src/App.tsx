@@ -34,9 +34,9 @@ const WEAPONS = [
 ] as const
 
 const VALUES = [
-  { name: 'Servizio', detail: 'Aiutare i compagni a crescere' },
-  { name: 'Cura', detail: 'Il controllo delle tecniche e dei colpi' },
-  { name: 'Rispetto', detail: 'Il rispetto di compagni, avversari e regole' },
+  { name: 'Servizio', detail: 'Crescere insieme agli altri' },
+  { name: 'Cura', detail: 'Controllare il proprio gesto' },
+  { name: 'Rispetto', detail: 'Rispettare compagni, avversari e regole' },
 ] as const
 
 function WaveDivider({ inverted = false }: { inverted?: boolean }) {
@@ -164,13 +164,15 @@ function App() {
                 Cos’è il <em>Light Saber Combat</em>
               </h2>
               <p className="school-lead">
-                È scherma a tutti gli effetti: duelli veri con spade luminose sportive, tecniche precise e lo
-                stesso percorso di crescita in ogni accademia del mondo.
+                LudoSport nasce da una domanda semplice: come si può usare una spada laser in un vero confronto
+                sportivo, non coreografato? Da quell'idea nasce il Metodo LudoSport: tecnica, progressione,
+                regole, valori e competizione.
               </p>
               <p>
-                Niente coreografie e niente giochi di ruolo: si combatte davvero, con regole, arbitri e
-                classifiche. Le sette Forme nascono dalle discipline di scherma reali e le adattano alla spada
-                luminosa, nel sistema creato dai Maestri Fondatori di LudoSport.
+                I duelli sono veri, con regole e arbitri, e ogni atleta dichiara i colpi che riceve: tecnica,
+                controllo e correttezza fanno parte dello stesso confronto. Le sette Forme nascono dalle
+                discipline di scherma reali e le adattano alla spada luminosa, nel sistema creato dai Maestri
+                Fondatori.
               </p>
               <p>
                 Puoi praticarlo per divertirti e tenerti in forma, oppure entrare nel circuito agonistico, con
@@ -206,8 +208,8 @@ function App() {
                 <div>
                   <h3>Nasce LudoSport</h3>
                   <p>
-                    Nel 2006, a Milano, i Maestri Fondatori inventano lo Sporting Light Saber Combat e aprono la
-                    prima accademia al mondo di questo sport.
+                    Nel 2006, a Milano, i Maestri Fondatori creano lo Sporting Light Saber Combat e iniziano a
+                    insegnare il sistema da loro sviluppato.
                   </p>
                 </div>
               </li>
@@ -226,8 +228,9 @@ function App() {
                 <div>
                   <h3>Un network mondiale</h3>
                   <p>
-                    Oggi le accademie sono in tutto il mondo: tornei, classifiche e una comunità che si frequenta
-                    anche fuori dalla palestra.
+                    Negli anni LudoSport raggiunge altre città italiane e poi altri Paesi, fino al network
+                    internazionale di oggi: tornei, classifiche e una comunità che si frequenta anche fuori
+                    dalla palestra.
                   </p>
                 </div>
               </li>
@@ -271,21 +274,21 @@ function App() {
                 <span>01</span>
                 <div>
                   <strong>Contattaci</strong>
-                  <p>WhatsApp, Instagram o email: scegli il canale più comodo.</p>
+                  <p>WhatsApp, Instagram o email: chiedi quando puoi provare o iniziare il prossimo corso.</p>
                 </div>
               </li>
               <li>
                 <span>02</span>
                 <div>
                   <strong>Porta l’essenziale</strong>
-                  <p>Maglietta, pantaloni comodi e scarpe da palestra.</p>
+                  <p>Abbigliamento comodo e scarpe da palestra. Le spade le fornisce l'Accademia.</p>
                 </div>
               </li>
               <li>
                 <span>03</span>
                 <div>
                   <strong>Divertiti!</strong>
-                  <p>Non serve portare nulla di particolare, ti forniremo noi l'attrezzatura necessaria.</p>
+                  <p>Non serve conoscere la scherma o avere esperienza: parti dalle basi e impari un passo alla volta.</p>
                 </div>
               </li>
             </ol>
@@ -363,7 +366,7 @@ function App() {
             <h2>
               One Name. <em>One Sky.</em>
             </h2>
-            <p>La comunità LudoSport è in tutto il mondo. E anche qui a Genova.</p>
+            <p>Scuole, atleti e istruttori condividono lo stesso sistema sportivo, in tutto il mondo. Anche qui a Genova.</p>
             <div className="photo-band-cta">
               <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                 <Icon name="whatsapp" /> Prenota la prova gratuita
@@ -482,7 +485,8 @@ function App() {
               </h2>
               <p>
                 Usiamo le spade ufficiali LudoSport, progettate con i Maestri Fondatori per allenarsi e
-                combattere in sicurezza.
+                combattere in sicurezza. La sicurezza fa parte del Metodo: tecniche controllate, attrezzature
+                conformi e protezioni regolamentate.
               </p>
               <a
                 className="button button-outline-light"

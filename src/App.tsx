@@ -1,8 +1,6 @@
-import { useCallback, useState } from 'react'
 import { CalendarEvents } from './components/CalendarEvents'
 import { Header } from './components/Header'
 import { Icon } from './components/Icons'
-import { MemberDrawer } from './components/MemberDrawer'
 
 const WHATSAPP_URL =
   'https://wa.me/393200809640?text=Ciao%21%20Ho%20visto%20il%20sito%20di%20Ludosport%20Genova%20e%20vorrei%20chiedervi%20informazioni%20riguardanti%20i%20corsi.'
@@ -51,13 +49,9 @@ function WaveDivider({ inverted = false }: { inverted?: boolean }) {
 }
 
 function App() {
-  const [membersOpen, setMembersOpen] = useState(false)
-  const openMembers = useCallback(() => setMembersOpen(true), [])
-  const closeMembers = useCallback(() => setMembersOpen(false), [])
-
   return (
     <>
-      <Header onOpenMembers={openMembers} />
+      <Header />
 
       <main>
         <section className="hero" id="top">
@@ -543,18 +537,6 @@ function App() {
           </div>
         </section>
 
-        <section className="members-band">
-          <div className="shell members-band-inner">
-            <div>
-              <span>Sei già iscritto?</span>
-              <h2>Avvisi, documenti e collegamenti utili.</h2>
-            </div>
-            <button className="button button-black" type="button" onClick={openMembers}>
-              Apri l’area iscritti
-              <Icon name="arrow" />
-            </button>
-          </div>
-        </section>
       </main>
 
       <footer className="site-footer">
@@ -598,7 +580,6 @@ function App() {
         </div>
       </footer>
 
-      <MemberDrawer open={membersOpen} onClose={closeMembers} />
     </>
   )
 }

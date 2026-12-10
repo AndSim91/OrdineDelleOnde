@@ -63,11 +63,6 @@ function App() {
       <main>
         <section className="hero" id="top">
           <div className="hero-media" aria-label="Lezione della scuola LudoSport di Genova">
-            <img
-              src="/assets/photos/prove-ludosport-genova.jpg"
-              alt="Un istruttore durante una lezione LudoSport in palestra"
-              fetchPriority="high"
-            />
             <iframe
               className="hero-video"
               src="https://www.youtube-nocookie.com/embed/fmhDb_SwKU0?autoplay=1&mute=1&loop=1&playlist=fmhDb_SwKU0&controls=0&modestbranding=1&rel=0&playsinline=1"

@@ -927,7 +927,7 @@ a:focus-visible {
 .school-mark {
   position: absolute;
   top: 20px;
-  left: 20px;
+  right: 20px;
   width: 64px;
   height: 95px;
   display: grid;
@@ -1138,12 +1138,12 @@ a:focus-visible {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 64px;
-  height: 64px;
+  width: 72px;
+  height: 72px;
   margin-bottom: 8px;
-  padding: 10px;
+  padding: 8px;
   border-radius: 50%;
-  background: #f2f2f2;
+  background: var(--white);
 }
 
 .weapon-card-logo img {

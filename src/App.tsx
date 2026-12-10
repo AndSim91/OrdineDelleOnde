@@ -1,3 +1,4 @@
+import { AutoplayVideo } from './components/AutoplayVideo'
 import { CalendarEvents } from './components/CalendarEvents'
 import { Header } from './components/Header'
 import { Icon } from './components/Icons'
@@ -56,12 +57,13 @@ function App() {
       <main>
         <section className="hero" id="top">
           <div className="hero-media" aria-label="Lezione della scuola LudoSport di Genova">
-            <iframe
+            <video
               className="hero-video"
-              src="https://www.youtube-nocookie.com/embed/fmhDb_SwKU0?autoplay=1&mute=1&loop=1&playlist=fmhDb_SwKU0&controls=0&modestbranding=1&rel=0&playsinline=1"
-              title="Video LudoSport: combattimenti con spada laser"
-              allow="autoplay; encrypted-media; picture-in-picture"
-              allowFullScreen
+              src="/assets/videos/promo-ludosport.mp4"
+              autoPlay
+              muted
+              loop
+              playsInline
               aria-hidden="true"
               tabIndex={-1}
             />
@@ -187,6 +189,14 @@ function App() {
                   <Icon name="instagram" /> Seguici su Instagram
                 </a>
               </div>
+
+              <div className="sport-photo">
+                <img
+                  src="/assets/photos/atleta-primopiano.jpg"
+                  alt="Atleta LudoSport con gli occhiali e la spada luminosa accesa sopra la testa"
+                  loading="lazy"
+                />
+              </div>
             </div>
 
             <ol className="sport-history">
@@ -285,6 +295,14 @@ function App() {
                 <Icon name="whatsapp" />
                 Scrivici su WhatsApp
               </a>
+            </div>
+
+            <div className="trial-photo">
+              <img
+                src="/assets/photos/lezione-allaperto.jpg"
+                alt="Lezione di LudoSport all'aperto: l'istruttore guida gli allievi con le spade accese"
+                loading="lazy"
+              />
             </div>
           </div>
         </section>
@@ -522,6 +540,16 @@ function App() {
             <a href="https://www.instagram.com/p/C_yewRsKR1T/" target="_blank" rel="noreferrer">
               <img src="/assets/photos/ig-atleti-tramonto.jpg" alt="Quattro atleti con spade luminose al tramonto a Genova" loading="lazy" />
             </a>
+            <AutoplayVideo
+              src="/assets/videos/galleria-video-1.mp4"
+              poster="/assets/videos/galleria-video-1-poster.jpg"
+              title="Video LudoSport: combattimenti con spada luminosa"
+            />
+            <AutoplayVideo
+              src="/assets/videos/galleria-video-2.mp4"
+              poster="/assets/videos/galleria-video-2-poster.jpg"
+              title="Video LudoSport: duelli e allenamenti"
+            />
             <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
               <img src="/assets/photos/lezione-allaperto.jpg" alt="Lezione all'aperto: l'istruttore guida gli allievi sul campo" loading="lazy" />
             </a>

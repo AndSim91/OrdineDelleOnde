@@ -10,6 +10,7 @@ const NAV_ITEMS = [
   ['Corsi', '#corsi'],
   ['Calendario', '#calendario'],
   ['LudoSport', '#ludosport'],
+  ['Forme', '#forme'],
 ] as const
 
 export function Header({ onOpenMembers }: HeaderProps) {
@@ -33,6 +34,10 @@ export function Header({ onOpenMembers }: HeaderProps) {
           ))}
         </nav>
 
+        <a className="button button-primary header-cta" href="#corsi">
+          Prova gratuita
+        </a>
+
         <button className="button button-outline header-members" type="button" onClick={onOpenMembers}>
           Area iscritti
         </button>
@@ -50,6 +55,10 @@ export function Header({ onOpenMembers }: HeaderProps) {
 
       <div className={`mobile-menu${menuOpen ? ' is-open' : ''}`} aria-hidden={!menuOpen}>
         <nav aria-label="Navigazione mobile">
+          <a className="mobile-menu-cta" href="#corsi" onClick={closeMenu}>
+            Prova gratuita
+            <Icon name="arrow" />
+          </a>
           {NAV_ITEMS.map(([label, href]) => (
             <a key={href} href={href} onClick={closeMenu}>
               {label}

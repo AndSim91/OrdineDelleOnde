@@ -241,17 +241,19 @@ export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5 }: Calen
   return (
     <div className="calendar-events-region" aria-live="polite">
       <ol className="calendar-events" aria-label={`Prossimi ${events.length} appuntamenti`}>
-        {events.map((event) => {
+        {events.map((event, index) => {
           const date = getDateParts(event)
+          const isNext = index === 0
 
           return (
-            <li className="calendar-event" key={event.id}>
+            <li className={`calendar-event${isNext ? ' calendar-event-next' : ''}`} key={event.id}>
               <time className="calendar-event-date" dateTime={event.start.dateTime ?? event.start.date}>
                 <span>{date.month}</span>
                 <strong>{date.day}</strong>
                 <span>{date.weekday}</span>
               </time>
               <div className="calendar-event-copy">
+                {isNext ? <span className="calendar-event-next-label">Prossimo appuntamento</span> : null}
                 <span className="calendar-event-time">{getEventTime(event)}</span>
                 <h3>{event.summary ?? 'Evento Ordine delle Onde'}</h3>
                 {event.location ? <p>{event.location}</p> : null}

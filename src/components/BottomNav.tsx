@@ -11,7 +11,7 @@ export function BottomNav({ onOpenMembers }: BottomNavProps) {
         <Icon name="calendar" />
         <span>Calendario</span>
       </a>
-      <a className="bottom-nav-primary" href="#prova">
+      <a className="bottom-nav-primary" href="#corsi">
         <Icon name="saber" />
         <span>Prova</span>
       </a>

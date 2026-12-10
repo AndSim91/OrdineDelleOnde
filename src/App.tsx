@@ -34,9 +34,9 @@ const WEAPONS = [
 ] as const
 
 const VALUES = [
-  { name: 'Servizio', detail: 'Crescere insieme agli altri' },
-  { name: 'Cura', detail: 'Controllare il proprio gesto' },
-  { name: 'Rispetto', detail: 'Compagni, avversari e regole' },
+  { name: 'Servizio', detail: 'Aiutare i compagni a crescere' },
+  { name: 'Cura', detail: 'Il controllo delle tecniche e dei colpi' },
+  { name: 'Rispetto', detail: 'Il rispetto di compagni, avversari e regole' },
 ] as const
 
 function WaveDivider({ inverted = false }: { inverted?: boolean }) {
@@ -76,7 +76,8 @@ function App() {
                 <span>A Genova.</span>
               </h1>
               <p>
-                Uno sport schermistico con tecniche codificate, veri combattimenti e una comunità inclusiva e accogliente!
+                Scherma vera, con la spada luminosa: tecniche codificate, combattimenti veri e un gruppo aperto a
+                tutti.
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
@@ -135,12 +136,12 @@ function App() {
                 È la scuola LudoSport di Genova, parte dell’Accademia LudoSport Alpha.
               </p>
               <p>
-                Il nome viene dal mare della città. Lo ritrovi nel nostro modo di muoverci: continuità, controllo e
-                capacità di cambiare ritmo senza perdere la misura.
+                Il nome viene dal mare di Genova, e dice già come combattiamo: movimenti continui e controllati,
+                ritmo che cambia senza perdere la misura.
               </p>
               <p>
-                In palestra si lavora insieme. Il confronto è reale, ma la qualità del gesto e la crescita di chi hai
-                davanti contano più del risultato.
+                In palestra ci si allena insieme e ci si confronta sul serio. Ma contano di più il gesto fatto bene
+                e la crescita di chi hai davanti, non il punto vinto.
               </p>
               <a
                 className="text-link text-link-dark"
@@ -163,18 +164,18 @@ function App() {
                 Cos’è il <em>Light Saber Combat</em>
               </h2>
               <p className="school-lead">
-                Uno sport schermistico vero e proprio: duelli reali con spade luminose sportive, tecniche codificate
-                e un percorso di crescita uguale in tutto il mondo.
+                È scherma a tutti gli effetti: duelli veri con spade luminose sportive, tecniche precise e lo
+                stesso percorso di crescita in ogni accademia del mondo.
               </p>
               <p>
-                Non è una coreografia e non è un gioco di ruolo: si combatte davvero, con regole precise, arbitri e
-                classifiche. Le sette Forme si ispirano alle discipline schermistiche reali e le adattano alla spada
-                luminosa, in un sistema creato dai Maestri Fondatori di LudoSport.
+                Niente coreografie e niente giochi di ruolo: si combatte davvero, con regole, arbitri e
+                classifiche. Le sette Forme nascono dalle discipline di scherma reali e le adattano alla spada
+                luminosa, nel sistema creato dai Maestri Fondatori di LudoSport.
               </p>
               <p>
-                Si può praticare per divertirsi e restare in forma, oppure competere nel circuito LudoSport, con
-                tornei e classifiche nazionali e internazionali. La divisa e il metodo sono gli stessi in ogni
-                accademia del network: One Name, One Sky, un solo nome sotto un solo cielo.
+                Puoi praticarlo per divertirti e tenerti in forma, oppure entrare nel circuito agonistico, con
+                tornei e classifiche nazionali e internazionali. Divisa e metodo sono identici in ogni
+                accademia: One Name, One Sky.
               </p>
               <div className="sport-cta">
                 <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
@@ -205,8 +206,8 @@ function App() {
                 <div>
                   <h3>Nasce LudoSport</h3>
                   <p>
-                    A Milano i Maestri Fondatori creano lo Sporting Light Saber Combat: la prima accademia al mondo
-                    dedicata a questo sport.
+                    Nel 2006, a Milano, i Maestri Fondatori inventano lo Sporting Light Saber Combat e aprono la
+                    prima accademia al mondo di questo sport.
                   </p>
                 </div>
               </li>
@@ -215,8 +216,8 @@ function App() {
                 <div>
                   <h3>7 Forme, 3 Armi</h3>
                   <p>
-                    Un percorso didattico codificato, con istruttori formati e certificati dalla Scuola
-                    Internazionale Superiore di LudoSport.
+                    Sette Forme e tre Armi, insegnate allo stesso modo in ogni accademia. Gli istruttori si
+                    formano e si certificano alla Scuola Internazionale Superiore di LudoSport.
                   </p>
                 </div>
               </li>
@@ -225,8 +226,8 @@ function App() {
                 <div>
                   <h3>Un network mondiale</h3>
                   <p>
-                    Accademie in tutto il mondo, tornei, classifiche e una comunità che si ritrova anche fuori dalla
-                    palestra.
+                    Oggi le accademie sono in tutto il mondo: tornei, classifiche e una comunità che si frequenta
+                    anche fuori dalla palestra.
                   </p>
                 </div>
               </li>
@@ -315,7 +316,7 @@ function App() {
                 Lezioni ed eventi <em>in calendario</em>
               </h2>
               <p>
-                Seguici in tutti i nostri appuntamenti futuri!
+                Le prossime lezioni e gli eventi della scuola.
               </p>
             </div>
 
@@ -362,7 +363,7 @@ function App() {
             <h2>
               One Name. <em>One Sky.</em>
             </h2>
-            <p>La comunità internazionale di LudoSport ti aspetta anche a Genova.</p>
+            <p>La comunità LudoSport è in tutto il mondo. E anche qui a Genova.</p>
             <div className="photo-band-cta">
               <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                 <Icon name="whatsapp" /> Prenota la prova gratuita
@@ -387,8 +388,7 @@ function App() {
                 Nato in Italia <em>Praticato in tutto il mondo</em>
               </h2>
               <p>
-                Una disciplina schermistica con un network
-                internazionale
+                Uno sport nato in Italia, con accademie in tutto il mondo.
               </p>
               <div className="network-links">
                 <a href="https://www.ludosport.net/Learning-Path.html" target="_blank" rel="noreferrer">
@@ -481,8 +481,8 @@ function App() {
                 Una spada luminosa <em>Progettata per lo sport</em>
               </h2>
               <p>
-                LudoSport utilizza spade da combattimento sportivo sviluppate assieme ai
-                Maestri Fondatori per allenarsi e competere in sicurezza!
+                Usiamo le spade ufficiali LudoSport, progettate con i Maestri Fondatori per allenarsi e
+                combattere in sicurezza.
               </p>
               <a
                 className="button button-outline-light"

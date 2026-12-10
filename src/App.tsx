@@ -6,7 +6,7 @@ import { Icon } from './components/Icons'
 import { MemberDrawer } from './components/MemberDrawer'
 
 const WHATSAPP_URL =
-  'https://wa.me/393200809640?text=Ciao%2C%20vorrei%20avere%20informazioni%20per%20provare%20LudoSport%20a%20Genova.'
+  'https://wa.me/393200809640?text=Ciao%2C%20ho%20visto%20il%20vostro%20sito%2C%20vorrei%20chiedervi%20informazioni%20riguardanti%20i%20corsi%20che%20tenete%20di%20LudoSport%20a%20Genova.'
 
 const GOOGLE_CALENDAR_URL =
   'https://calendar.google.com/calendar?cid=bHVkb3Nwb3J0LmdlQGdtYWlsLmNvbQ'
@@ -20,13 +20,13 @@ const NETWORK_FACTS = [
 ] as const
 
 const FORMS = [
-  { number: '1', name: 'Forma 1', trait: 'Equilibrata', inGenova: true, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form1.png' },
-  { number: '2', name: 'Forma 2', trait: 'Esplosiva', inGenova: true, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form2.png' },
-  { number: '3', name: 'Forma 3', trait: 'Ingannevole', inGenova: false, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form3.png' },
-  { number: '4', name: 'Forma 4', trait: 'Imprevedibile', inGenova: true, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form4.png' },
-  { number: '5', name: 'Forma 5', trait: 'Minacciosa', inGenova: false, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form5.png' },
-  { number: '6', name: 'Forma 6', trait: 'Sofisticata', inGenova: false, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form6.png' },
-  { number: '7', name: 'Forma 7', trait: 'Aggressiva', inGenova: false, logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form7.png' },
+  { number: '1', name: 'Forma 1', trait: 'Equilibrata', desc: 'La base di tutto: equilibrio, controllo e precisione nel gesto.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form1.png' },
+  { number: '2', name: 'Forma 2', trait: 'Esplosiva', desc: 'Attacchi rapidi e diretti, con potenza esplosiva.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form2.png' },
+  { number: '3', name: 'Forma 3', trait: 'Ingannevole', desc: 'Finte e inganni: colpisci dove l’avversario non ti aspetta.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form3.png' },
+  { number: '4', name: 'Forma 4', trait: 'Imprevedibile', desc: 'Cambi di ritmo e traiettorie che non si possono prevedere.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form4.png' },
+  { number: '5', name: 'Forma 5', trait: 'Minacciosa', desc: 'Pressione costante che costringe l’avversario in difesa.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form5.png' },
+  { number: '6', name: 'Forma 6', trait: 'Sofisticata', desc: 'Tecnica raffinata: colpi eleganti, misurati e precisi.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form6.png' },
+  { number: '7', name: 'Forma 7', trait: 'Aggressiva', desc: 'Offensiva totale, senza mai lasciare respiro all’avversario.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form7.png' },
 ] as const
 
 const WEAPONS = [
@@ -87,9 +87,6 @@ function App() {
                 <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                   Prenota una prova
                   <Icon name="arrow" />
-                </a>
-                <a className="text-link" href="#scuola">
-                  Scopri la scuola
                 </a>
               </div>
               <p className="hero-facts">
@@ -173,53 +170,11 @@ function App() {
           </div>
         </section>
 
-        <section className="forms section-light" id="forme">
-          <div className="shell">
-            <div className="section-heading">
-              <span className="section-number">02 · Forme e armi</span>
-              <h2>
-                7 Forme. <em>3 Armi.</em>
-              </h2>
-              <p>
-                Ogni Forma è un modo diverso di combattere: si parte dalla Forma 1 e si costruisce il proprio
-                stile, una tecnica alla volta.
-              </p>
-            </div>
-
-            <div className="forms-grid">
-              {FORMS.map((form) => (
-                <article className="form-card" key={form.number}>
-                  <span className="form-card-logo">
-                    <img src={form.logo} alt="" loading="lazy" />
-                  </span>
-                  <span className="form-card-number">F{form.number}</span>
-                  <strong>{form.name}</strong>
-                  <em>{form.trait}</em>
-                  {form.inGenova ? <i className="form-card-tag">Corsi a Genova</i> : null}
-                </article>
-              ))}
-            </div>
-
-            <div className="weapons-grid">
-              {WEAPONS.map((weapon) => (
-                <article className="weapon-card" key={weapon.name}>
-                  <span className="weapon-card-logo">
-                    <img src={weapon.logo} alt="" loading="lazy" />
-                  </span>
-                  <strong>{weapon.name}</strong>
-                  <span>{weapon.detail}</span>
-                </article>
-              ))}
-            </div>
-            <p className="forms-note">1 sport: lo Sporting Light Saber Combat.</p>
-          </div>
-        </section>
-
         <section className="trial" id="corsi">
           <WaveDivider inverted />
           <div className="shell trial-grid">
             <div className="section-heading section-heading-dark">
-              <span className="section-number">03 · Prima lezione</span>
+              <span className="section-number">02 · Prima lezione</span>
               <h2>
                 Provare LudoSport <em>è facile</em>
               </h2>
@@ -263,7 +218,7 @@ function App() {
         <section className="schedule section-light" id="calendario">
           <div className="shell schedule-grid">
             <div className="section-heading">
-              <span className="section-number">04 · Calendario</span>
+              <span className="section-number">03 · Calendario</span>
               <h2>
                 Lezioni ed eventi <em>in calendario</em>
               </h2>
@@ -291,7 +246,7 @@ function App() {
         <section className="network section-light" id="ludosport">
           <div className="shell network-grid">
             <div className="section-heading">
-              <span className="section-number">05 · Il network</span>
+              <span className="section-number">04 · Il network</span>
               <h2>
                 Nato in Italia <em>Praticato in tutto il mondo</em>
               </h2>
@@ -317,6 +272,48 @@ function App() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+
+        <section className="forms section-light" id="forme">
+          <div className="shell">
+            <div className="section-heading">
+              <span className="section-number">05 · Forme e armi</span>
+              <h2>
+                7 Forme. <em>3 Armi.</em>
+              </h2>
+              <p>
+                Ogni Forma è un modo diverso di combattere: si parte dalla Forma 1 e si costruisce il proprio
+                stile, una tecnica alla volta.
+              </p>
+            </div>
+
+            <div className="forms-grid">
+              {FORMS.map((form) => (
+                <article className="form-card" key={form.number}>
+                  <span className="form-card-logo">
+                    <img src={form.logo} alt="" loading="lazy" />
+                  </span>
+                  <span className="form-card-number">F{form.number}</span>
+                  <strong>{form.name}</strong>
+                  <em>{form.trait}</em>
+                  <p className="form-card-desc">{form.desc}</p>
+                </article>
+              ))}
+            </div>
+
+            <div className="weapons-grid">
+              {WEAPONS.map((weapon) => (
+                <article className="weapon-card" key={weapon.name}>
+                  <span className="weapon-card-logo">
+                    <img src={weapon.logo} alt="" loading="lazy" />
+                  </span>
+                  <strong>{weapon.name}</strong>
+                  <span>{weapon.detail}</span>
+                </article>
+              ))}
+            </div>
+            <p className="forms-note">1 sport: lo Sporting Light Saber Combat.</p>
           </div>
         </section>
 

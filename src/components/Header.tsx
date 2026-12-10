@@ -7,10 +7,10 @@ type HeaderProps = {
 
 const NAV_ITEMS = [
   ['Scuola', '#scuola'],
-  ['Forme', '#forme'],
   ['Corsi', '#corsi'],
   ['Calendario', '#calendario'],
   ['LudoSport', '#ludosport'],
+  ['Forme', '#forme'],
 ] as const
 
 export function Header({ onOpenMembers }: HeaderProps) {

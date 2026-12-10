@@ -232,6 +232,11 @@ a:focus-visible {
   text-transform: uppercase;
 }
 
+/* "Ordine delle Onde" su una riga sola su mobile */
+.school-copy h2 {
+  font-size: clamp(1.9rem, 8.2vw, 4.2rem);
+}
+
 .section-heading h2 em,
 .school-copy h2 em,
 .equipment-copy h2 em {
@@ -504,8 +509,8 @@ a:focus-visible {
   position: relative;
   z-index: 4;
   overflow: hidden;
-  margin: 0 -12px -18px;
-  padding: 13px 0;
+  margin: 0 -12px 10px;
+  padding: 14px 0;
   background: var(--orange);
   color: var(--black);
   transform: rotate(-1.2deg) scale(1.03);
@@ -517,7 +522,7 @@ a:focus-visible {
   font-weight: 900;
   font-style: italic;
   letter-spacing: 0.04em;
-  line-height: 1;
+  line-height: 1.2;
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -1089,18 +1094,13 @@ a:focus-visible {
   font-style: italic;
 }
 
-.form-card-tag {
-  display: inline-block;
-  align-self: flex-start;
-  margin-top: 10px;
-  padding: 4px 8px;
-  background: var(--orange);
-  color: var(--white);
-  font-size: 0.64rem;
-  font-weight: 900;
+.form-card-desc {
+  margin: 6px 0 0;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 0.86rem;
+  font-weight: 400;
   font-style: normal;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  line-height: 1.45;
 }
 
 .weapons-grid {

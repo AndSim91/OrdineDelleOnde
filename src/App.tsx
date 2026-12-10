@@ -89,6 +89,7 @@ function App() {
                   <Icon name="arrow" />
                 </a>
               </div>
+              <p className="hero-micro">Prima lezione gratuita · Nessuna esperienza richiesta · La spada te la prestiamo noi</p>
               <p className="hero-facts">
                 <span>
                   <strong>7</strong> Forme
@@ -159,6 +160,87 @@ function App() {
           </div>
         </section>
 
+        <section className="sport section-light" id="sport">
+          <div className="shell sport-grid">
+            <div className="sport-copy">
+              <span className="section-number">02 · Lo sport</span>
+              <h2>
+                Cos’è il <em>Light Saber Combat</em>
+              </h2>
+              <p className="school-lead">
+                Uno sport schermistico vero e proprio: duelli reali con spade luminose sportive, tecniche codificate
+                e un percorso di crescita uguale in tutto il mondo.
+              </p>
+              <p>
+                Non è una coreografia e non è un gioco di ruolo: si combatte davvero, con regole precise, arbitri e
+                classifiche. Le sette Forme si ispirano alle discipline schermistiche reali e le adattano alla spada
+                luminosa, in un sistema creato dai Maestri Fondatori di LudoSport.
+              </p>
+              <p>
+                Si può praticare per divertirsi e restare in forma, oppure competere nel circuito LudoSport, con
+                tornei e classifiche nazionali e internazionali. La divisa e il metodo sono gli stessi in ogni
+                accademia del network: One Name, One Sky, un solo nome sotto un solo cielo.
+              </p>
+              <div className="sport-cta">
+                <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                  <Icon name="whatsapp" /> Prenota la prova gratuita
+                </a>
+                <a
+                  className="button button-black"
+                  href="https://www.instagram.com/ludosport.onde/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Icon name="instagram" /> Seguici su Instagram
+                </a>
+              </div>
+            </div>
+
+            <ol className="sport-history">
+              <li>
+                <strong>2006</strong>
+                <div>
+                  <h3>Nasce LudoSport</h3>
+                  <p>
+                    A Milano i Maestri Fondatori creano lo Sporting Light Saber Combat: la prima accademia al mondo
+                    dedicata a questo sport.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <strong>Il metodo</strong>
+                <div>
+                  <h3>7 Forme, 3 Armi</h3>
+                  <p>
+                    Un percorso didattico codificato, con istruttori formati e certificati dalla Scuola
+                    Internazionale Superiore di LudoSport.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <strong>Oggi</strong>
+                <div>
+                  <h3>Un network mondiale</h3>
+                  <p>
+                    Accademie in tutto il mondo, tornei, classifiche e una comunità che si ritrova anche fuori dalla
+                    palestra.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <strong>Genova</strong>
+                <div>
+                  <h3>L’Ordine delle Onde</h3>
+                  <p>
+                    La scuola della città, parte dell’Accademia LudoSport Alpha: corsi per chi parte da zero e per
+                    chi già compete.
+                  </p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
         <section className="values-strip" aria-label="Valori LudoSport">
           <div className="shell values-strip-inner">
             {VALUES.map((value) => (
@@ -174,7 +256,7 @@ function App() {
           <WaveDivider inverted />
           <div className="shell trial-grid">
             <div className="section-heading section-heading-dark">
-              <span className="section-number">02 · Prima lezione</span>
+              <span className="section-number">03 · Prima lezione</span>
               <h2>
                 Provare LudoSport <em>è facile</em>
               </h2>
@@ -218,7 +300,7 @@ function App() {
         <section className="schedule section-light" id="calendario">
           <div className="shell schedule-grid">
             <div className="section-heading">
-              <span className="section-number">03 · Calendario</span>
+              <span className="section-number">04 · Calendario</span>
               <h2>
                 Lezioni ed eventi <em>in calendario</em>
               </h2>
@@ -259,10 +341,38 @@ function App() {
           </div>
         </section>
 
+        <section className="photo-band" aria-label="La comunità LudoSport">
+          <img
+            src="/assets/photos/lineup-nazionale-2026.jpg"
+            alt="La line-up nazionale LudoSport 2026: decine di atleti in fila con le spade accese"
+            loading="lazy"
+          />
+          <div className="photo-band-overlay" aria-hidden="true" />
+          <div className="shell photo-band-content">
+            <h2>
+              One Name. <em>One Sky.</em>
+            </h2>
+            <p>La comunità internazionale di LudoSport ti aspetta anche a Genova.</p>
+            <div className="photo-band-cta">
+              <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                <Icon name="whatsapp" /> Prenota la prova gratuita
+              </a>
+              <a
+                className="button button-outline-light"
+                href="https://www.instagram.com/ludosport.onde/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Icon name="instagram" /> @ludosport.onde
+              </a>
+            </div>
+          </div>
+        </section>
+
         <section className="network section-light" id="ludosport">
           <div className="shell network-grid">
             <div className="section-heading">
-              <span className="section-number">04 · Il network</span>
+              <span className="section-number">05 · Il network</span>
               <h2>
                 Nato in Italia <em>Praticato in tutto il mondo</em>
               </h2>
@@ -294,7 +404,7 @@ function App() {
         <section className="forms section-light" id="forme">
           <div className="shell">
             <div className="section-heading">
-              <span className="section-number">05 · Forme e armi</span>
+              <span className="section-number">06 · Forme e armi</span>
               <h2>
                 7 Forme. <em>3 Armi.</em>
               </h2>
@@ -330,6 +440,25 @@ function App() {
               ))}
             </div>
             <p className="forms-note">1 sport: lo Sporting Light Saber Combat.</p>
+
+            <div className="forms-cta">
+              <p>
+                <strong>Pronto a impugnare la spada?</strong> La prima lezione è gratuita: vieni a provare la Forma 1.
+              </p>
+              <div className="forms-cta-actions">
+                <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
+                  <Icon name="whatsapp" /> Scrivici su WhatsApp
+                </a>
+                <a
+                  className="button button-black"
+                  href="https://www.instagram.com/ludosport.onde/"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <Icon name="instagram" /> Seguici su Instagram
+                </a>
+              </div>
+            </div>
           </div>
         </section>
 

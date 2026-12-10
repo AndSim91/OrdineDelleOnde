@@ -257,6 +257,18 @@ export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5 }: Calen
                 <span className="calendar-event-time">{getEventTime(event)}</span>
                 <h3>{event.summary ?? 'Evento Ordine delle Onde'}</h3>
                 {event.location ? <p>{event.location}</p> : null}
+                {isNext ? (
+                  <a
+                    className="calendar-event-book"
+                    href={`https://wa.me/393200809640?text=${encodeURIComponent(
+                      `Ciao! Ho visto il sito di Ludosport Genova e vorrei prenotare una prova alla lezione "${event.summary ?? 'LudoSport'}" (${date.weekday} ${date.day} ${date.month}).`,
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Icon name="whatsapp" /> Prenota questa lezione
+                  </a>
+                ) : null}
               </div>
               <a
                 className="calendar-event-link"

@@ -6,7 +6,7 @@ import { Icon } from './components/Icons'
 import { MemberDrawer } from './components/MemberDrawer'
 
 const WHATSAPP_URL =
-  'https://wa.me/393200809640?text=Ciao%2C%20ho%20visto%20il%20vostro%20sito%2C%20vorrei%20chiedervi%20informazioni%20riguardanti%20i%20corsi%20che%20tenete%20di%20LudoSport%20a%20Genova.'
+  'https://wa.me/393200809640?text=Ciao%21%20Ho%20visto%20il%20sito%20di%20Ludosport%20Genova%20e%20vorrei%20chiedervi%20informazioni%20riguardanti%20i%20corsi.'
 
 const GOOGLE_CALENDAR_URL =
   'https://calendar.google.com/calendar?cid=bHVkb3Nwb3J0LmdlQGdtYWlsLmNvbQ'

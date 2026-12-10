@@ -1439,6 +1439,39 @@ a:focus-visible {
   padding-bottom: 58px;
 }
 
+.social-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  padding-bottom: 58px;
+}
+
+.social-gallery a {
+  display: block;
+  overflow: hidden;
+  border-radius: 14px;
+}
+
+.social-gallery img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.social-gallery a:hover img,
+.social-gallery a:focus-visible img {
+  transform: scale(1.04);
+}
+
+@media (min-width: 700px) {
+  .social-gallery {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+  }
+}
+
 .social-band-inner span {
   font-size: 0.78rem;
   font-weight: 700;

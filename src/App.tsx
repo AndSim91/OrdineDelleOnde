@@ -388,6 +388,32 @@ function App() {
               </a>
             </div>
           </div>
+          <div className="shell social-gallery">
+            <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
+              <img src="/assets/photos/lineup-nazionale-2026.jpg" alt="La line-up nazionale LudoSport 2026: decine di atleti in fila con le spade accese" loading="lazy" />
+            </a>
+            <a href="https://www.instagram.com/p/DTOSVUZCiQX/" target="_blank" rel="noreferrer">
+              <img src="/assets/photos/ig-atleti-muro.jpg" alt="Tre atleti dell'Ordine delle Onde in divisa con le spade accese" loading="lazy" />
+            </a>
+            <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
+              <img src="/assets/photos/atleta-primopiano.jpg" alt="Primo piano di un atleta con la spada luminosa alzata" loading="lazy" />
+            </a>
+            <a href="https://www.instagram.com/p/C_yewRsKR1T/" target="_blank" rel="noreferrer">
+              <img src="/assets/photos/ig-atleti-tramonto.jpg" alt="Quattro atleti con spade luminose al tramonto a Genova" loading="lazy" />
+            </a>
+            <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
+              <img src="/assets/photos/lezione-allaperto.jpg" alt="Lezione all'aperto: l'istruttore guida gli allievi sul campo" loading="lazy" />
+            </a>
+            <a href="https://www.instagram.com/p/DNdxzGEKDcf/" target="_blank" rel="noreferrer">
+              <img src="/assets/photos/ig-gruppo-palestra.jpg" alt="Il gruppo della scuola in palestra con le spade colorate" loading="lazy" />
+            </a>
+            <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
+              <img src="/assets/photos/atleti-schiena-schiena.jpg" alt="Due atleti schiena contro schiena con spade rossa e blu" loading="lazy" />
+            </a>
+            <a href="https://www.instagram.com/p/DLazXrkqNRP/" target="_blank" rel="noreferrer">
+              <img src="/assets/photos/ig-atleti-campo.jpg" alt="Tre atleti in posa sul campo con spade verde, bianca e rossa" loading="lazy" />
+            </a>
+          </div>
         </section>
 
         <section className="members-band">

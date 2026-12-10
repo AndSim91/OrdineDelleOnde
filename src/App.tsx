@@ -1,3 +1,4 @@
+import { AutoplayVideo } from './components/AutoplayVideo'
 import { CalendarEvents } from './components/CalendarEvents'
 import { Header } from './components/Header'
 import { Icon } from './components/Icons'
@@ -526,6 +527,8 @@ function App() {
             </div>
           </div>
           <div className="shell social-gallery">
+            <AutoplayVideo videoId="3zO06CHwMcQ" title="Video LudoSport: combattimenti con spada luminosa" />
+            <AutoplayVideo videoId="bgXnYHmJP44" title="Video LudoSport: duelli e allenamenti" />
             <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
               <img src="/assets/photos/lineup-nazionale-2026.jpg" alt="La line-up nazionale LudoSport 2026: decine di atleti in fila con le spade accese" loading="lazy" />
             </a>

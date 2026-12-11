@@ -88,12 +88,6 @@ function App() {
               <p className="hero-micro">Prima lezione gratuita · Nessuna esperienza richiesta · La spada te la prestiamo noi</p>
               <p className="hero-facts">
                 <span>
-                  <strong>7</strong> Forme
-                </span>
-                <span>
-                  <strong>3</strong> Armi
-                </span>
-                <span>
                   <strong>Nato in Italia</strong> e ora presente in 12 nazioni
                 </span>
               </p>

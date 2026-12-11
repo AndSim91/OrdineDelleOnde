@@ -46,6 +46,27 @@ function isFridayF1(event: GoogleCalendarEvent) {
   return weekday === 'Fri'
 }
 
+function buildTrialUrl(baseUrl: string, event: GoogleCalendarEvent) {
+  const start = getEventStart(event)
+
+  if (!start) {
+    return baseUrl
+  }
+
+  const parts = new Intl.DateTimeFormat('it-IT', {
+    day: 'numeric',
+    month: 'long',
+    timeZone: TIME_ZONE,
+  }).formatToParts(start)
+
+  const day = parts.find((item) => item.type === 'day')?.value ?? ''
+  const month = parts.find((item) => item.type === 'month')?.value ?? ''
+  const message = `Ciao! Ho visto il sito di Ludosport Genova e vorrei chiedervi informazioni riguardanti i corsi.\nMi interesserebbe la data del ${day} di ${month}`
+  const url = new URL(baseUrl)
+  url.searchParams.set('text', message)
+  return url.toString()
+}
+
 const TIME_ZONE = 'Europe/Rome'
 
 function getEventStart(event: GoogleCalendarEvent) {
@@ -264,6 +285,7 @@ export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5, whatsap
         {events.map((event, index) => {
           const date = getDateParts(event)
           const isNext = index === 0
+          const trialUrl = whatsappUrl && isFridayF1(event) ? buildTrialUrl(whatsappUrl, event) : null
 
           return (
             <li className={`calendar-event${isNext ? ' calendar-event-next' : ''}`} key={event.id}>
@@ -277,8 +299,8 @@ export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5, whatsap
                 <span className="calendar-event-time">{getEventTime(event)}</span>
                 <h3>{event.summary ?? 'Evento Ordine delle Onde'}</h3>
                 {event.location ? <p>{event.location}</p> : null}
-                {whatsappUrl && isFridayF1(event) ? (
-                  <a className="calendar-event-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
+                {trialUrl ? (
+                  <a className="calendar-event-cta" href={trialUrl} target="_blank" rel="noreferrer">
                     Prenota una lezione di prova
                     <Icon name="arrow" />
                   </a>

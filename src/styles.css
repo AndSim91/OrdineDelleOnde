@@ -1635,18 +1635,19 @@ a:focus-visible {
   grid-auto-flow: dense;
   gap: 10px;
   padding-bottom: 58px;
+  container-type: inline-size;
 }
 
 .social-gallery a {
   display: block;
-  aspect-ratio: 1 / 1;
+  height: calc((100cqw - 10px) / 2);
   overflow: hidden;
   border-radius: 14px;
 }
 
 .gallery-video {
   grid-column: span 2;
-  aspect-ratio: 16 / 9;
+  height: calc((100cqw - 10px) / 2);
   overflow: hidden;
   border-radius: 14px;
   background: var(--black);
@@ -1677,6 +1678,11 @@ a:focus-visible {
   .social-gallery {
     grid-template-columns: repeat(4, 1fr);
     gap: 14px;
+  }
+
+  .social-gallery a,
+  .gallery-video {
+    height: calc((100cqw - 42px) / 4);
   }
 }
 

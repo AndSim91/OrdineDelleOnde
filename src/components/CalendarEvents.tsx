@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { ContactCta } from './ContactCta'
 import { Icon } from './Icons'
 
 type GoogleCalendarDate = {
@@ -300,17 +301,14 @@ export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5, whatsap
                 <span className="calendar-event-time">{getEventTime(event)}</span>
                 <h3>{event.summary ?? 'Evento Ordine delle Onde'}</h3>
                 {event.location ? <p>{event.location}</p> : null}
-                {trialUrl ? (
-                  <a className="calendar-event-cta" href={trialUrl} target="_blank" rel="noreferrer">
-                    Prenota una lezione di prova
-                    <Icon name="arrow" />
-                  </a>
-                ) : null}
                 {trialUrl && telegramUrl ? (
-                  <a className="calendar-event-telegram" href={telegramUrl} target="_blank" rel="noreferrer">
-                    <Icon name="telegram" />
-                    o scrivici su Telegram
-                  </a>
+                  <ContactCta
+                    label="Prenota una lezione di prova"
+                    whatsappUrl={trialUrl}
+                    telegramUrl={telegramUrl}
+                    toggleClassName="calendar-event-cta"
+                    leadIcon={null}
+                  />
                 ) : null}
               </div>
               <a

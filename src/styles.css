@@ -846,20 +846,76 @@ a:focus-visible {
   height: 15px;
 }
 
-.calendar-event-telegram {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  width: fit-content;
-  margin-top: 9px;
-  color: var(--ink);
-  font-size: 0.78rem;
-  font-weight: 700;
+.contact-cta {
+  position: relative;
+  display: inline-flex;
 }
 
-.calendar-event-telegram svg {
-  width: 14px;
-  height: 14px;
+.contact-cta .contact-cta-chevron {
+  width: 15px;
+  height: 15px;
+  transform: rotate(90deg);
+  transition: transform 0.18s ease;
+}
+
+.contact-cta [aria-expanded='true'] .contact-cta-chevron {
+  transform: rotate(-90deg);
+}
+
+.contact-cta-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 60;
+  min-width: 210px;
+  padding: 6px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--white);
+  box-shadow: 0 18px 40px rgba(5, 5, 5, 0.22);
+}
+
+.contact-cta-up .contact-cta-menu {
+  top: auto;
+  bottom: calc(100% + 8px);
+}
+
+.contact-cta-menu a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 9px;
+  color: var(--ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.contact-cta-menu a:hover,
+.contact-cta-menu a:focus-visible {
+  background: #f3f3f1;
+}
+
+.contact-cta-menu svg {
+  width: 19px;
+  height: 19px;
+  flex: none;
+}
+
+.trial-cta .contact-cta {
+  width: 100%;
+}
+
+.trial-cta .contact-cta > .button {
+  width: 100%;
+}
+
+@media (min-width: 980px) {
+  .trial-cta .contact-cta,
+  .trial-cta .contact-cta > .button {
+    width: auto;
+  }
 }
 
 .calendar-event-link {

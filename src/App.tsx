@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { AutoplayVideo } from './components/AutoplayVideo'
 import { CalendarEvents } from './components/CalendarEvents'
+import { ContactCta } from './components/ContactCta'
 import { Header } from './components/Header'
 import { Icon } from './components/Icons'
 
@@ -136,14 +137,7 @@ function App() {
                 comunità aperta a tutti.
               </p>
               <div className="hero-actions">
-                <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-                  Prenota una prova
-                  <Icon name="arrow" />
-                </a>
-                <a className="button button-outline-light" href={TELEGRAM_CONTACT_URL} target="_blank" rel="noreferrer">
-                  <Icon name="telegram" />
-                  Scrivici su Telegram
-                </a>
+                <ContactCta label="Prenota una prova" whatsappUrl={WHATSAPP_URL} telegramUrl={TELEGRAM_CONTACT_URL} leadIcon={null} />
               </div>
               <p className="hero-micro">Lezioni di prova gratuite · Nessuna esperienza richiesta · Dai 13 anni in su</p>
               <p className="hero-facts">
@@ -268,12 +262,7 @@ function App() {
                 accademia: One Name, One Sky.
               </p>
               <div className="sport-cta">
-                <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-                  <Icon name="whatsapp" /> Prenota la prova gratuita
-                </a>
-                <a className="button button-outline" href={TELEGRAM_CONTACT_URL} target="_blank" rel="noreferrer">
-                  <Icon name="telegram" /> Scrivici su Telegram
-                </a>
+                <ContactCta label="Prenota la prova gratuita" whatsappUrl={WHATSAPP_URL} telegramUrl={TELEGRAM_CONTACT_URL} />
                 <a
                   className="button button-black"
                   href="https://www.instagram.com/ludosport.onde/"
@@ -379,14 +368,7 @@ function App() {
 
             <div className="trial-cta">
               <p>Vuoi provare con noi?</p>
-              <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-                <Icon name="whatsapp" />
-                Scrivici su WhatsApp
-              </a>
-              <a className="button button-outline-light" href={TELEGRAM_CONTACT_URL} target="_blank" rel="noreferrer">
-                <Icon name="telegram" />
-                Scrivici su Telegram
-              </a>
+              <ContactCta label="Prenota la prova gratuita" whatsappUrl={WHATSAPP_URL} telegramUrl={TELEGRAM_CONTACT_URL} />
             </div>
           </div>
         </section>
@@ -454,12 +436,7 @@ function App() {
             </h2>
             <p>Scuole, atleti e istruttori condividono lo stesso sistema codificato in tutto il mondo. Anche qui a Genova.</p>
             <div className="photo-band-cta">
-              <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-                <Icon name="whatsapp" /> Prenota la prova gratuita
-              </a>
-              <a className="button button-outline-light" href={TELEGRAM_CONTACT_URL} target="_blank" rel="noreferrer">
-                <Icon name="telegram" /> Scrivici su Telegram
-              </a>
+              <ContactCta label="Prenota la prova gratuita" whatsappUrl={WHATSAPP_URL} telegramUrl={TELEGRAM_CONTACT_URL} menuUp />
               <a
                 className="button button-outline-light"
                 href="https://www.instagram.com/ludosport.onde/"
@@ -556,12 +533,7 @@ function App() {
                 <strong>Pronto a impugnare la spada?</strong> La prima lezione è gratuita: vieni a provare la Forma 1.
               </p>
               <div className="forms-cta-actions">
-                <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-                  <Icon name="whatsapp" /> Scrivici su WhatsApp
-                </a>
-                <a className="button button-outline" href={TELEGRAM_CONTACT_URL} target="_blank" rel="noreferrer">
-                  <Icon name="telegram" /> Scrivici su Telegram
-                </a>
+                <ContactCta label="Scrivici" whatsappUrl={WHATSAPP_URL} telegramUrl={TELEGRAM_CONTACT_URL} />
                 <a
                   className="button button-black"
                   href="https://www.instagram.com/ludosport.onde/"

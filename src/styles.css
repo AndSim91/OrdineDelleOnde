@@ -1552,9 +1552,10 @@ a:focus-visible {
 
 .network-links {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: flex-start;
-  gap: 10px;
+  gap: 10px 30px;
   margin-top: 26px;
 }
 

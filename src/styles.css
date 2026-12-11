@@ -974,7 +974,7 @@ a:focus-visible {
 }
 
 .trial-photo {
-  margin-top: 44px;
+  margin-bottom: 48px;
   border-radius: 20px;
   overflow: hidden;
 }
@@ -1249,41 +1249,6 @@ a:focus-visible {
   font-size: 0.72rem;
 }
 
-.form-card-note {
-  display: none;
-}
-
-@media (min-width: 980px) {
-  .form-card-note {
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
-    background: var(--orange);
-    color: var(--white);
-  }
-
-  .form-card-note::after {
-    border-color: rgba(255, 255, 255, 0.4);
-  }
-
-  .form-card-note strong {
-    font-size: 1.5rem;
-    font-weight: 900;
-    font-style: italic;
-    text-transform: uppercase;
-  }
-
-  .form-card-note span {
-    font-size: 0.95rem;
-    font-weight: 700;
-    line-height: 1.4;
-  }
-
-  .forms-note {
-    display: none;
-  }
-}
-
 .forms-note {
   margin-top: 26px;
   color: var(--ink);
@@ -1436,20 +1401,6 @@ a:focus-visible {
   flex-wrap: wrap;
   gap: 12px;
   margin-top: 28px;
-}
-
-.sport-photo {
-  margin-top: 34px;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.sport-photo img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  object-position: 50% 30%;
 }
 
 .sport-history {
@@ -2119,11 +2070,7 @@ a:focus-visible {
   }
 
   .trial-cta {
-    grid-column: 2;
-  }
-
-  .trial-photo {
-    grid-column: 1 / -1;
+    margin-top: 36px;
   }
 
   .trial-photo img {
@@ -2136,6 +2083,11 @@ a:focus-visible {
     grid-template-columns: minmax(0, 1.06fr) minmax(350px, 0.94fr);
     gap: 9%;
     align-items: center;
+  }
+
+  .school-grid {
+    grid-template-columns: minmax(0, 1.28fr) minmax(320px, 0.72fr);
+    gap: 7%;
   }
 
   .school-photo {

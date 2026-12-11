@@ -205,14 +205,6 @@ function App() {
                   <Icon name="instagram" /> Seguici su Instagram
                 </a>
               </div>
-
-              <div className="sport-photo">
-                <img
-                  src="/assets/photos/atleta-primopiano.jpg"
-                  alt="Atleta LudoSport con gli occhiali e la spada luminosa accesa sopra la testa"
-                  loading="lazy"
-                />
-              </div>
             </div>
 
             <ol className="sport-history">
@@ -272,38 +264,48 @@ function App() {
         </section>
 
         <section className="trial" id="corsi">
-          <div className="shell trial-grid">
-            <div className="section-heading section-heading-dark">
-              <span className="section-number">03 · Prima lezione</span>
-              <h2>
-                Provare LudoSport <em>è facile</em>
-              </h2>
-              <p>Scrivici per prenotare una lezione di prova gratuita!</p>
+          <div className="shell">
+            <div className="trial-photo">
+              <img
+                src="/assets/photos/lezione-allaperto.jpg"
+                alt="Lezione di LudoSport all'aperto: l'istruttore guida gli allievi con le spade accese"
+                loading="lazy"
+              />
             </div>
 
-            <ol className="trial-steps">
-              <li>
-                <span>01</span>
-                <div>
-                  <strong>Contattaci</strong>
-                  <p>WhatsApp, Instagram o email: chiedi quando puoi provare o iniziare il prossimo corso.</p>
-                </div>
-              </li>
-              <li>
-                <span>02</span>
-                <div>
-                  <strong>Porta l’essenziale</strong>
-                  <p>Abbigliamento comodo e scarpe da palestra. Le spade le fornisce l'Accademia.</p>
-                </div>
-              </li>
-              <li>
-                <span>03</span>
-                <div>
-                  <strong>Divertiti!</strong>
-                  <p>Non serve conoscere la scherma o avere esperienza: parti dalle basi e impari un passo alla volta.</p>
-                </div>
-              </li>
-            </ol>
+            <div className="trial-grid">
+              <div className="section-heading section-heading-dark">
+                <span className="section-number">03 · Prima lezione</span>
+                <h2>
+                  Provare LudoSport <em>è facile</em>
+                </h2>
+                <p>Scrivici per prenotare una lezione di prova gratuita!</p>
+              </div>
+
+              <ol className="trial-steps">
+                <li>
+                  <span>01</span>
+                  <div>
+                    <strong>Contattaci</strong>
+                    <p>WhatsApp, Instagram o email: chiedi quando puoi provare o iniziare il prossimo corso.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>02</span>
+                  <div>
+                    <strong>Porta l’essenziale</strong>
+                    <p>Abbigliamento comodo e scarpe da palestra. Le spade le fornisce l'Accademia.</p>
+                  </div>
+                </li>
+                <li>
+                  <span>03</span>
+                  <div>
+                    <strong>Divertiti!</strong>
+                    <p>Non serve conoscere la scherma o avere esperienza: parti dalle basi e impari un passo alla volta.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
 
             <div className="trial-cta">
               <p>Vuoi provare con noi?</p>
@@ -311,14 +313,6 @@ function App() {
                 <Icon name="whatsapp" />
                 Scrivici su WhatsApp
               </a>
-            </div>
-
-            <div className="trial-photo">
-              <img
-                src="/assets/photos/lezione-allaperto.jpg"
-                alt="Lezione di LudoSport all'aperto: l'istruttore guida gli allievi con le spade accese"
-                loading="lazy"
-              />
             </div>
           </div>
         </section>
@@ -463,10 +457,6 @@ function App() {
                   <span>{weapon.detail}</span>
                 </article>
               ))}
-              <article className="form-card form-card-note" aria-hidden="true">
-                <strong>1 sport</strong>
-                <span>Lo Sporting Light Saber Combat</span>
-              </article>
             </div>
             <p className="forms-note">1 sport: lo Sporting Light Saber Combat.</p>
 

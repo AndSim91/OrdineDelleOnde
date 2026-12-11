@@ -463,6 +463,10 @@ function App() {
                   <span>{weapon.detail}</span>
                 </article>
               ))}
+              <article className="form-card form-card-note" aria-hidden="true">
+                <strong>1 sport</strong>
+                <span>Lo Sporting Light Saber Combat</span>
+              </article>
             </div>
             <p className="forms-note">1 sport: lo Sporting Light Saber Combat.</p>
 

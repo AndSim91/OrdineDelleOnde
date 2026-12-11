@@ -94,7 +94,7 @@ function App() {
                   <strong>3</strong> Armi
                 </span>
                 <span>
-                  <strong>Nato in Italia</strong> e ora presente in 13 nazioni
+                  <strong>Nato in Italia</strong> e ora presente in 12 nazioni
                 </span>
               </p>
               <ul className="hero-flags" aria-label="Paesi in cui è presente LudoSport">

@@ -130,8 +130,8 @@ function App() {
                 <span>A Genova.</span>
               </h1>
               <p>
-                Scherma vera, con la spada luminosa: tecniche codificate, combattimenti veri e un gruppo aperto a
-                tutti.
+                Una vera scherma con la spada luminosa: tecniche codificate, competizioni internazionali ed una
+                comunità aperta a tutti.
               </p>
               <div className="hero-actions">
                 <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">

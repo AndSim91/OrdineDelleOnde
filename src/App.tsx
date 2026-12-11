@@ -18,13 +18,13 @@ const NETWORK_FACTS = [
 ] as const
 
 const FORMS = [
-  { number: '1', name: 'Forma 1', trait: 'Equilibrata', desc: 'La base di tutto: equilibrio, controllo e precisione nel gesto.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form1.png' },
+  { number: '1', name: 'Forma 1', trait: 'Equilibrata', desc: 'La base di tutto: equilibrio, controllo e precisione.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form1.png' },
   { number: '2', name: 'Forma 2', trait: 'Esplosiva', desc: 'Attacchi rapidi e diretti, con potenza esplosiva.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form2.png' },
   { number: '3', name: 'Forma 3', trait: 'Ingannevole', desc: 'Finte e inganni: colpisci dove l’avversario non ti aspetta.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form3.png' },
-  { number: '4', name: 'Forma 4', trait: 'Imprevedibile', desc: 'Cambi di ritmo e traiettorie che non si possono prevedere.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form4.png' },
-  { number: '5', name: 'Forma 5', trait: 'Minacciosa', desc: 'Pressione costante che costringe l’avversario in difesa.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form5.png' },
-  { number: '6', name: 'Forma 6', trait: 'Sofisticata', desc: 'Tecnica raffinata: colpi eleganti, misurati e precisi.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form6.png' },
-  { number: '7', name: 'Forma 7', trait: 'Aggressiva', desc: 'Offensiva totale, senza mai lasciare respiro all’avversario.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form7.png' },
+  { number: '4', name: 'Forma 4', trait: 'Imprevedibile', desc: 'Cambi di ritmo e traiettorie imprevedibili.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form4.png' },
+  { number: '5', name: 'Forma 5', trait: 'Minacciosa', desc: 'Pressione costante e massimo controllo dell’arena.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form5.png' },
+  { number: '6', name: 'Forma 6', trait: 'Sofisticata', desc: 'Colpi misurati, eleganti e precisi.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form6.png' },
+  { number: '7', name: 'Forma 7', trait: 'Aggressiva', desc: 'Offensività totale, senza lasciare respiro all’avversario.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form7.png' },
 ] as const
 
 const WEAPONS = [
@@ -169,8 +169,8 @@ function App() {
               </p>
               <p>
                 I duelli sono veri, con regole e arbitri, e ogni atleta dichiara i colpi che riceve: tecnica,
-                controllo e correttezza fanno parte dello stesso confronto. Le sette Forme nascono dalle
-                discipline di scherma reali e le adattano alla spada luminosa, nel sistema creato dai Maestri
+                controllo e correttezza fanno parte dello stesso confronto. Le sette Forme nascono ispirandosi
+                alle discipline di scherma reali e le adattano alla light saber, nel sistema creato dai Maestri
                 Fondatori.
               </p>
               <p>
@@ -227,9 +227,8 @@ function App() {
                 <div>
                   <h3>Un network mondiale</h3>
                   <p>
-                    Negli anni LudoSport raggiunge altre città italiane e poi altri Paesi, fino al network
-                    internazionale di oggi: tornei, classifiche e una comunità che si frequenta anche fuori
-                    dalla palestra.
+                    Partendo da Milano si espande in tutta Italia, per poi diventare internazionale: tornei,
+                    classifiche e una comunità che condivide lo stesso sport e gli stessi ideali.
                   </p>
                 </div>
               </li>
@@ -365,7 +364,7 @@ function App() {
             <h2>
               One Name. <em>One Sky.</em>
             </h2>
-            <p>Scuole, atleti e istruttori condividono lo stesso sistema sportivo, in tutto il mondo. Anche qui a Genova.</p>
+            <p>Scuole, atleti e istruttori condividono lo stesso sistema codificato in tutto il mondo. Anche qui a Genova.</p>
             <div className="photo-band-cta">
               <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                 <Icon name="whatsapp" /> Prenota la prova gratuita
@@ -484,8 +483,7 @@ function App() {
               </h2>
               <p>
                 Usiamo le spade ufficiali LudoSport, progettate con i Maestri Fondatori per allenarsi e
-                combattere in sicurezza. La sicurezza fa parte del Metodo: tecniche controllate, attrezzature
-                conformi e protezioni regolamentate.
+                combattere in sicurezza.
               </p>
               <a
                 className="button button-outline-light"
@@ -514,7 +512,7 @@ function App() {
             <div>
               <span>Seguici</span>
               <h2>Guarda come ci alleniamo.</h2>
-              <p>Foto, video e duelli della scuola, ogni settimana.</p>
+              <p>Foto, video e duelli della scuola.</p>
             </div>
             <div className="social-band-links">
               <a

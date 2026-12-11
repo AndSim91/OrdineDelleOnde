@@ -97,6 +97,20 @@ function App() {
                   <strong>Nato in Italia</strong> e ora presente in 13 nazioni
                 </span>
               </p>
+              <ul className="hero-flags" aria-label="Paesi in cui è presente LudoSport">
+                <li><img src="https://flagcdn.com/w80/it.png" alt="Italia" title="Italia" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/es.png" alt="Spagna" title="Spagna" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/us.png" alt="Stati Uniti" title="Stati Uniti" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/fr.png" alt="Francia" title="Francia" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/gb.png" alt="Regno Unito" title="Regno Unito" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/se.png" alt="Svezia" title="Svezia" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/de.png" alt="Germania" title="Germania" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/nl.png" alt="Paesi Bassi" title="Paesi Bassi" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/ie.png" alt="Irlanda" title="Irlanda" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/jp.png" alt="Giappone" title="Giappone" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/cz.png" alt="Repubblica Ceca" title="Repubblica Ceca" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/ca.png" alt="Canada" title="Canada" loading="lazy" /></li>
+              </ul>
               <a
                 className="hero-social"
                 href="https://www.instagram.com/ludosport.onde/"

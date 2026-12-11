@@ -473,6 +473,23 @@ a:focus-visible {
   font-style: italic;
 }
 
+.hero-flags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-flags img {
+  display: block;
+  width: 27px;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
 .hero-social {
   display: inline-flex;
   align-items: center;

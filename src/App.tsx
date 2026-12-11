@@ -85,10 +85,10 @@ function App() {
                   <Icon name="arrow" />
                 </a>
               </div>
-              <p className="hero-micro">Prima lezione gratuita · Nessuna esperienza richiesta · La spada te la prestiamo noi</p>
+              <p className="hero-micro">Lezioni di prova gratuite · Nessuna esperienza richiesta · Dai 13 anni in su</p>
               <p className="hero-facts">
                 <span>
-                  <strong>Nato in Italia</strong> e ora presente in 12 nazioni
+                  <strong>Uno Sport Internazionale</strong> nato in Italia
                 </span>
               </p>
               <ul className="hero-flags" aria-label="Paesi in cui è presente LudoSport">

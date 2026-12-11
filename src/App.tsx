@@ -530,7 +530,8 @@ function App() {
 
             <div className="forms-cta">
               <p>
-                <strong>Pronto a impugnare la spada?</strong> La prima lezione è gratuita: vieni a provare la Forma 1.
+                <strong>Pronto a impugnare la spada?</strong> Vieni a provare il nostro sport in una lezione di prova
+                gratuita!
               </p>
               <div className="forms-cta-actions">
                 <ContactCta label="Scrivici" whatsappUrl={WHATSAPP_URL} telegramUrl={TELEGRAM_CONTACT_URL} />

@@ -311,7 +311,7 @@ function App() {
           </div>
         </section>
 
-        <section className="trial" id="corsi">
+        <section className="trial">
           <div className="shell">
             <div className="trial-photo">
               <img
@@ -321,7 +321,7 @@ function App() {
               />
             </div>
 
-            <div className="trial-grid">
+            <div className="trial-grid" id="corsi">
               <div className="section-heading section-heading-dark">
                 <span className="section-number">03 · Prima lezione</span>
                 <h2>

@@ -484,8 +484,9 @@ a:focus-visible {
 
 .hero-flags img {
   display: block;
-  width: 27px;
-  height: auto;
+  width: 28px;
+  height: 20px;
+  object-fit: cover;
   border-radius: 3px;
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
@@ -493,13 +494,17 @@ a:focus-visible {
 .hero-social {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 9px;
   margin-top: 22px;
+  padding: 10px 18px;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
   color: var(--white);
   font-size: 0.9rem;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  text-decoration: none;
+  transition: background 0.2s ease, border-color 0.2s ease;
 }
 
 .hero-social svg {
@@ -508,7 +513,9 @@ a:focus-visible {
 }
 
 .hero-social:hover {
-  color: var(--orange);
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--white);
 }
 
 .hero-marquee {

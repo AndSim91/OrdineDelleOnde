@@ -414,6 +414,21 @@ function App() {
           </div>
         </section>
 
+        <section className="photo-band photo-band-sep" aria-label="Gli atleti dell'Ordine delle Onde a Genova">
+          <img
+            src="/assets/photos/ig-atleti-tramonto.jpg"
+            alt="Quattro atleti dell'Ordine delle Onde con le spade accese al tramonto, in Piazza della Vittoria a Genova"
+            loading="lazy"
+          />
+          <div className="photo-band-overlay" aria-hidden="true" />
+          <div className="shell photo-band-content">
+            <h2>
+              Nel cuore di <em>Genova.</em>
+            </h2>
+            <p>I nostri atleti in Piazza della Vittoria, al tramonto.</p>
+          </div>
+        </section>
+
         <section className="forms section-light" id="forme">
           <div className="shell">
             <div className="section-heading">

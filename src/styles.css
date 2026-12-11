@@ -1457,6 +1457,10 @@ a:focus-visible {
   object-position: center 22%;
 }
 
+.photo-band-sep > img {
+  object-position: center 38%;
+}
+
 .photo-band-overlay {
   position: absolute;
   inset: 0;
@@ -2086,12 +2090,12 @@ a:focus-visible {
   }
 
   .school-grid {
-    grid-template-columns: minmax(0, 1.28fr) minmax(320px, 0.72fr);
-    gap: 7%;
+    grid-template-columns: minmax(0, 1.15fr) minmax(340px, 0.85fr);
+    gap: 8%;
   }
 
   .school-photo {
-    min-height: 650px;
+    min-height: 620px;
   }
 
   .school-copy {

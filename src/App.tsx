@@ -1,3 +1,4 @@
+import { useMemo } from 'react'
 import { AutoplayVideo } from './components/AutoplayVideo'
 import { CalendarEvents } from './components/CalendarEvents'
 import { Header } from './components/Header'
@@ -49,7 +50,60 @@ function WaveDivider({ inverted = false }: { inverted?: boolean }) {
   )
 }
 
+
+type GalleryPhoto = { src: string; alt: string; href: string }
+type GalleryVideoItem = { src: string; poster: string; title: string }
+type GalleryTile = { kind: 'photo'; item: GalleryPhoto } | { kind: 'video'; item: GalleryVideoItem }
+
+const INSTAGRAM_PROFILE_URL = 'https://www.instagram.com/ludosport.onde/'
+
+const GALLERY_PHOTOS: GalleryPhoto[] = [
+  { src: '/assets/photos/lineup-nazionale-2026.jpg', alt: 'La line-up nazionale LudoSport 2026: decine di atleti in fila con le spade accese', href: INSTAGRAM_PROFILE_URL },
+  { src: '/assets/photos/ig-atleti-muro.jpg', alt: "Tre atleti dell'Ordine delle Onde in divisa con le spade accese", href: 'https://www.instagram.com/p/DTOSVUZCiQX/' },
+  { src: '/assets/photos/atleta-primopiano.jpg', alt: 'Primo piano di un atleta con la spada luminosa alzata', href: INSTAGRAM_PROFILE_URL },
+  { src: '/assets/photos/ig-atleti-tramonto.jpg', alt: 'Quattro atleti con spade luminose al tramonto a Genova', href: 'https://www.instagram.com/p/C_yewRsKR1T/' },
+  { src: '/assets/photos/lezione-allaperto.jpg', alt: "Lezione all'aperto: l'istruttore guida gli allievi sul campo", href: INSTAGRAM_PROFILE_URL },
+  { src: '/assets/photos/ig-gruppo-palestra.jpg', alt: 'Il gruppo della scuola in palestra con le spade colorate', href: 'https://www.instagram.com/p/DNdxzGEKDcf/' },
+  { src: '/assets/photos/atleti-schiena-schiena.jpg', alt: 'Due atleti schiena contro schiena con spade rossa e blu', href: INSTAGRAM_PROFILE_URL },
+  { src: '/assets/photos/ig-atleti-campo.jpg', alt: 'Tre atleti in posa sul campo con spade verde, bianca e rossa', href: 'https://www.instagram.com/p/DLazXrkqNRP/' },
+  { src: '/assets/photos/atleta-saberstaff.jpg', alt: 'Atleta in divisa rossa con la spada a due lame blu, in guardia alta', href: INSTAGRAM_PROFILE_URL },
+  { src: '/assets/photos/duello-notturno.jpg', alt: 'Duello notturno in piazza: due atleti si affrontano con le spade accese', href: INSTAGRAM_PROFILE_URL },
+]
+
+const GALLERY_VIDEOS: GalleryVideoItem[] = [
+  { src: '/assets/videos/galleria-video-1.mp4', poster: '/assets/videos/galleria-video-1-poster.jpg', title: 'Video LudoSport: combattimenti con spada luminosa' },
+  { src: '/assets/videos/galleria-video-2.mp4', poster: '/assets/videos/galleria-video-2-poster.jpg', title: 'Video LudoSport: duelli e allenamenti' },
+  { src: '/assets/videos/promo-ludosport.mp4', poster: '/assets/videos/promo-poster.jpg', title: 'Video promozionale LudoSport: duelli con spada luminosa' },
+]
+
+function shuffled<T>(items: T[]): T[] {
+  const copy = [...items]
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1))
+    ;[copy[i], copy[j]] = [copy[j], copy[i]]
+  }
+  return copy
+}
+
+function buildGalleryTiles(): GalleryTile[] {
+  const photos = shuffled(GALLERY_PHOTOS)
+  const videos = shuffled(GALLERY_VIDEOS)
+  let p = 0
+  let v = 0
+  const photo = (): GalleryTile => ({ kind: 'photo', item: photos[p++] })
+  const video = (): GalleryTile => ({ kind: 'video', item: videos[v++] })
+  const tiles: GalleryTile[] = []
+  for (const kind of shuffled(['photos', 'photos', 'mixed', 'videos'] as const)) {
+    if (kind === 'photos') tiles.push(photo(), photo(), photo(), photo())
+    else if (kind === 'videos') tiles.push(video(), video())
+    else tiles.push(...shuffled([photo(), photo(), video()]))
+  }
+  return tiles
+}
+
 function App() {
+  const galleryTiles = useMemo(buildGalleryTiles, [])
+
   return (
     <>
       <Header />
@@ -415,10 +469,14 @@ function App() {
         </section>
 
         <section className="photo-band photo-band-sep" aria-label="Atleti dell'Ordine delle Onde in duello">
-          <img
-            src="/assets/photos/duello-castello.jpg"
-            alt="Due atleti dell'Ordine delle Onde in duello con le spade incrociate, davanti a un muro di pietra"
-            loading="lazy"
+          <video
+            src="/assets/videos/banda-lezione.mp4"
+            poster="/assets/videos/banda-lezione-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-label="Video di una lezione LudoSport in palestra: gli atleti si allenano con le spade luminose"
           />
           <div className="photo-band-overlay" aria-hidden="true" />
           <div className="shell photo-band-content">
@@ -546,46 +604,20 @@ function App() {
             </div>
           </div>
           <div className="shell social-gallery">
-            <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
-              <img src="/assets/photos/lineup-nazionale-2026.jpg" alt="La line-up nazionale LudoSport 2026: decine di atleti in fila con le spade accese" loading="lazy" />
-            </a>
-            <a href="https://www.instagram.com/p/DTOSVUZCiQX/" target="_blank" rel="noreferrer">
-              <img src="/assets/photos/ig-atleti-muro.jpg" alt="Tre atleti dell'Ordine delle Onde in divisa con le spade accese" loading="lazy" />
-            </a>
-            <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
-              <img src="/assets/photos/atleta-primopiano.jpg" alt="Primo piano di un atleta con la spada luminosa alzata" loading="lazy" />
-            </a>
-            <a href="https://www.instagram.com/p/C_yewRsKR1T/" target="_blank" rel="noreferrer">
-              <img src="/assets/photos/ig-atleti-tramonto.jpg" alt="Quattro atleti con spade luminose al tramonto a Genova" loading="lazy" />
-            </a>
-            <AutoplayVideo
-              src="/assets/videos/galleria-video-1.mp4"
-              poster="/assets/videos/galleria-video-1-poster.jpg"
-              title="Video LudoSport: combattimenti con spada luminosa"
-            />
-            <AutoplayVideo
-              src="/assets/videos/galleria-video-2.mp4"
-              poster="/assets/videos/galleria-video-2-poster.jpg"
-              title="Video LudoSport: duelli e allenamenti"
-            />
-            <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
-              <img src="/assets/photos/lezione-allaperto.jpg" alt="Lezione all'aperto: l'istruttore guida gli allievi sul campo" loading="lazy" />
-            </a>
-            <a href="https://www.instagram.com/p/DNdxzGEKDcf/" target="_blank" rel="noreferrer">
-              <img src="/assets/photos/ig-gruppo-palestra.jpg" alt="Il gruppo della scuola in palestra con le spade colorate" loading="lazy" />
-            </a>
-            <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
-              <img src="/assets/photos/atleti-schiena-schiena.jpg" alt="Due atleti schiena contro schiena con spade rossa e blu" loading="lazy" />
-            </a>
-            <a href="https://www.instagram.com/p/DLazXrkqNRP/" target="_blank" rel="noreferrer">
-              <img src="/assets/photos/ig-atleti-campo.jpg" alt="Tre atleti in posa sul campo con spade verde, bianca e rossa" loading="lazy" />
-            </a>
-            <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
-              <img src="/assets/photos/atleta-saberstaff.jpg" alt="Atleta in divisa rossa con la spada a due lame blu, in guardia alta" loading="lazy" />
-            </a>
-            <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
-              <img src="/assets/photos/duello-notturno.jpg" alt="Duello notturno in piazza: due atleti si affrontano con le spade accese" loading="lazy" />
-            </a>
+            {galleryTiles.map((tile) =>
+              tile.kind === 'photo' ? (
+                <a key={tile.item.src} href={tile.item.href} target="_blank" rel="noreferrer">
+                  <img src={tile.item.src} alt={tile.item.alt} loading="lazy" />
+                </a>
+              ) : (
+                <AutoplayVideo
+                  key={tile.item.src}
+                  src={tile.item.src}
+                  poster={tile.item.poster}
+                  title={tile.item.title}
+                />
+              ),
+            )}
           </div>
         </section>
 

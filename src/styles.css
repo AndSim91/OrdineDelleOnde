@@ -1471,6 +1471,14 @@ a:focus-visible {
   object-position: center 30%;
 }
 
+.photo-band > video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .photo-band-overlay {
   position: absolute;
   inset: 0;
@@ -1624,12 +1632,14 @@ a:focus-visible {
 .social-gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
+  grid-auto-flow: dense;
   gap: 10px;
   padding-bottom: 58px;
 }
 
 .social-gallery a {
   display: block;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
   border-radius: 14px;
 }
@@ -1653,7 +1663,7 @@ a:focus-visible {
 .social-gallery img {
   display: block;
   width: 100%;
-  aspect-ratio: 1 / 1;
+  height: 100%;
   object-fit: cover;
   transition: transform 0.35s ease;
 }

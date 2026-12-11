@@ -414,10 +414,10 @@ function App() {
           </div>
         </section>
 
-        <section className="photo-band photo-band-sep" aria-label="Gli atleti dell'Ordine delle Onde a Genova">
+        <section className="photo-band photo-band-sep" aria-label="Atleti dell'Ordine delle Onde in duello">
           <img
-            src="/assets/photos/ig-atleti-tramonto.jpg"
-            alt="Quattro atleti dell'Ordine delle Onde con le spade accese al tramonto, in Piazza della Vittoria a Genova"
+            src="/assets/photos/duello-castello.jpg"
+            alt="Due atleti dell'Ordine delle Onde in duello con le spade incrociate, davanti a un muro di pietra"
             loading="lazy"
           />
           <div className="photo-band-overlay" aria-hidden="true" />
@@ -425,7 +425,7 @@ function App() {
             <h2>
               Nel cuore di <em>Genova.</em>
             </h2>
-            <p>I nostri atleti in Piazza della Vittoria, al tramonto.</p>
+            <p>Una comunità sportiva aperta a tutti, senza categorie né distinzioni.</p>
           </div>
         </section>
 
@@ -580,6 +580,12 @@ function App() {
             <a href="https://www.instagram.com/p/DLazXrkqNRP/" target="_blank" rel="noreferrer">
               <img src="/assets/photos/ig-atleti-campo.jpg" alt="Tre atleti in posa sul campo con spade verde, bianca e rossa" loading="lazy" />
             </a>
+            <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
+              <img src="/assets/photos/atleta-saberstaff.jpg" alt="Atleta in divisa rossa con la spada a due lame blu, in guardia alta" loading="lazy" />
+            </a>
+            <a href="https://www.instagram.com/ludosport.onde/" target="_blank" rel="noreferrer">
+              <img src="/assets/photos/duello-notturno.jpg" alt="Duello notturno in piazza: due atleti si affrontano con le spade accese" loading="lazy" />
+            </a>
           </div>
         </section>
 
@@ -596,6 +602,7 @@ function App() {
           </div>
 
           <div className="footer-contact">
+            <span className="footer-label">Contatti</span>
             <a href="mailto:genova@ludosport.net">
               <Icon name="mail" /> genova@ludosport.net
             </a>
@@ -607,18 +614,21 @@ function App() {
             </a>
           </div>
 
-          <address>
-            <strong>PalaGym Assarotti</strong>
-            Via San Bartolomeo degli Armeni, 1
-            <br />
-            16122 Genova · forme avanzate
-          </address>
-          <address>
-            <strong>Ardita Club Genova 2</strong>
-            Via Angelo Carrara, 160
-            <br />
-            16147 Genova · Forma 1 e Forma 3 doppie spade
-          </address>
+          <div className="footer-gyms">
+            <span className="footer-label">Le palestre</span>
+            <address>
+              <strong>PalaGym Assarotti</strong>
+              Via San Bartolomeo degli Armeni, 1
+              <br />
+              16122 Genova · forme avanzate
+            </address>
+            <address>
+              <strong>Ardita Club Genova 2</strong>
+              Via Angelo Carrara, 160
+              <br />
+              16147 Genova · Forma 1 e Forma 3 doppie spade
+            </address>
+          </div>
         </div>
 
         <div className="shell footer-bottom">

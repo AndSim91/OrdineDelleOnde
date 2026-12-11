@@ -526,7 +526,7 @@ a:focus-visible {
   padding: 14px 0;
   background: var(--orange);
   color: var(--black);
-  transform: rotate(-3.5deg) scale(1.05);
+  transform: none;
 }
 
 .hero-marquee span {
@@ -555,12 +555,6 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .hero-marquee-track {
     animation: none;
-  }
-}
-
-@media (min-width: 860px) {
-  .hero-marquee {
-    transform: rotate(-2deg) scale(1.03);
   }
 }
 

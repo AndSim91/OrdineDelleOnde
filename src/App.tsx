@@ -14,8 +14,8 @@ const GOOGLE_CALENDAR_ID = 'ludosport.ge@gmail.com'
 
 const NETWORK_FACTS = [
   ['2006', 'Anno di nascita di Ludosport a Milano'],
-  ['7', 'Forme di combattimento'],
-  ['3', 'Tipi di arma: spada lunga, doppia spada corta e saberstaff'],
+  ['12', 'Nazioni con accademie Ludosport attive'],
+  ['2.000+', 'Praticanti in tutto il mondo'],
 ] as const
 
 const FORMS = [
@@ -225,9 +225,11 @@ function App() {
                 Cos’è il <em>Light Saber Combat</em>
               </h2>
               <p className="school-lead">
-                LudoSport nasce da una domanda semplice: come si può usare una spada laser in un vero confronto
-                sportivo, non coreografato? Da quell'idea nasce il Metodo LudoSport: tecnica, progressione,
-                regole, valori e competizione.
+                Abbiamo tutti visto almeno una volta fantastiche coreografie con le spade laser, sul piccolo e sul
+                grande schermo. Ma come si può usare una spada laser in un vero confronto sportivo, non
+                coreografato? Da questa semplice domanda nasce LudoSport: tecniche codificate, progressione
+                didattica, regole strutturate, valori fondativi e competizioni di livello nazionale ed
+                internazionale!
               </p>
               <p>
                 I duelli sono veri, con regole e arbitri, e ogni atleta dichiara i colpi che riceve: tecnica,

@@ -94,7 +94,7 @@ function App() {
                   <strong>3</strong> Armi
                 </span>
                 <span>
-                  <strong>Dal 2006</strong> in Italia
+                  <strong>Nato in Italia</strong> e ora presente in 13 nazioni
                 </span>
               </p>
               <a

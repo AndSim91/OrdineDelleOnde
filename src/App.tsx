@@ -251,15 +251,15 @@ function App() {
                 internazionale!
               </p>
               <p>
-                I duelli sono veri, con regole e arbitri, e ogni atleta dichiara i colpi che riceve: tecnica,
-                controllo e correttezza fanno parte dello stesso confronto. Le sette Forme nascono ispirandosi
-                alle discipline di scherma reali e le adattano alla light saber, nel sistema creato dai Maestri
-                Fondatori.
+                Veri duelli, regolamenti e arbitraggio. L’autodichiarazione è un principio fondante del nostro sport
+                dove tecnica, controllo e correttezza fanno parte dello stesso confronto. Le sette Forme nascono
+                ispirandosi alle discipline di scherma reali e le adattano alla light saber, nel sistema creato dai
+                Maestri Fondatori.
               </p>
               <p>
-                Puoi praticarlo per divertirti e tenerti in forma, oppure entrare nel circuito agonistico, con
-                tornei e classifiche nazionali e internazionali. Divisa e metodo sono identici in ogni
-                accademia: One Name, One Sky.
+                Puoi praticarlo per divertirti assieme agli amici e tenerti in forma, oppure entrare nel circuito
+                agonistico, con tornei e classifiche nazionali e internazionali. Divisa e progressione didattica
+                sono identici in ogni accademia seguendo il motto: One Name, One Sky.
               </p>
               <div className="sport-cta">
                 <ContactCta label="Prenota la prova gratuita" whatsappUrl={WHATSAPP_URL} telegramUrl={TELEGRAM_CONTACT_URL} />

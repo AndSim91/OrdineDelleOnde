@@ -1023,6 +1023,10 @@ a:focus-visible {
   width: 100%;
 }
 
+.trial-cta .button + .button {
+  margin-top: 12px;
+}
+
 .school {
   padding: 72px 0;
 }

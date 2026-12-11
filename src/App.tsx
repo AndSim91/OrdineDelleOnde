@@ -6,6 +6,8 @@ import { Icon } from './components/Icons'
 
 const WHATSAPP_URL =
   'https://wa.me/393200809640?text=Ciao%21%20Ho%20visto%20il%20sito%20di%20Ludosport%20Genova%20e%20vorrei%20chiedervi%20informazioni%20riguardanti%20i%20corsi.'
+const TELEGRAM_CHANNEL_URL = 'https://t.me/lsonde'
+const TELEGRAM_CONTACT_URL = 'https://t.me/anderopoli'
 
 const GOOGLE_CALENDAR_URL =
   'https://calendar.google.com/calendar?cid=bHVkb3Nwb3J0LmdlQGdtYWlsLmNvbQ'
@@ -363,6 +365,10 @@ function App() {
                 <Icon name="whatsapp" />
                 Scrivici su WhatsApp
               </a>
+              <a className="button button-outline-light" href={TELEGRAM_CONTACT_URL} target="_blank" rel="noreferrer">
+                <Icon name="telegram" />
+                Scrivici su Telegram
+              </a>
             </div>
           </div>
         </section>
@@ -607,6 +613,14 @@ function App() {
               </a>
               <a className="button button-outline-light" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                 <Icon name="whatsapp" /> Scrivici su WhatsApp
+              </a>
+              <a
+                className="button button-outline-light"
+                href={TELEGRAM_CHANNEL_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Icon name="telegram" /> Canale Telegram · @lsonde
               </a>
             </div>
           </div>

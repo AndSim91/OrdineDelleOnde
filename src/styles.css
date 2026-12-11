@@ -846,6 +846,22 @@ a:focus-visible {
   height: 15px;
 }
 
+.calendar-event-telegram {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  margin-top: 9px;
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.calendar-event-telegram svg {
+  width: 14px;
+  height: 14px;
+}
+
 .calendar-event-link {
   width: 38px;
   height: 38px;
@@ -993,6 +1009,9 @@ a:focus-visible {
 }
 
 .trial-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-top: 42px;
   padding: 26px;
   border-left: 4px solid var(--orange);
@@ -1010,17 +1029,14 @@ a:focus-visible {
 }
 
 .trial-cta p {
-  margin-bottom: 18px;
+  width: 100%;
+  margin-bottom: 6px;
   font-size: 1.25rem;
   font-weight: 700;
 }
 
 .trial-cta .button {
   width: 100%;
-}
-
-.trial-cta .button + .button {
-  margin-top: 12px;
 }
 
 .school {
@@ -2143,10 +2159,6 @@ a:focus-visible {
 
   .trial-cta {
     margin-top: 36px;
-  }
-
-  .trial-photo img {
-    aspect-ratio: 2 / 1;
   }
 
   .school-grid,

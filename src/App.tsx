@@ -140,6 +140,10 @@ function App() {
                   Prenota una prova
                   <Icon name="arrow" />
                 </a>
+                <a className="button button-outline-light" href={TELEGRAM_CONTACT_URL} target="_blank" rel="noreferrer">
+                  <Icon name="telegram" />
+                  Scrivici su Telegram
+                </a>
               </div>
               <p className="hero-micro">Lezioni di prova gratuite · Nessuna esperienza richiesta · Dai 13 anni in su</p>
               <p className="hero-facts">
@@ -266,6 +270,9 @@ function App() {
               <div className="sport-cta">
                 <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                   <Icon name="whatsapp" /> Prenota la prova gratuita
+                </a>
+                <a className="button button-outline" href={TELEGRAM_CONTACT_URL} target="_blank" rel="noreferrer">
+                  <Icon name="telegram" /> Scrivici su Telegram
                 </a>
                 <a
                   className="button button-black"
@@ -412,6 +419,7 @@ function App() {
                 calendarUrl={GOOGLE_CALENDAR_URL}
                 maxEvents={5}
                 whatsappUrl={WHATSAPP_URL}
+                telegramUrl={TELEGRAM_CONTACT_URL}
               />
             </div>
 
@@ -448,6 +456,9 @@ function App() {
             <div className="photo-band-cta">
               <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                 <Icon name="whatsapp" /> Prenota la prova gratuita
+              </a>
+              <a className="button button-outline-light" href={TELEGRAM_CONTACT_URL} target="_blank" rel="noreferrer">
+                <Icon name="telegram" /> Scrivici su Telegram
               </a>
               <a
                 className="button button-outline-light"
@@ -547,6 +558,9 @@ function App() {
               <div className="forms-cta-actions">
                 <a className="button button-primary" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
                   <Icon name="whatsapp" /> Scrivici su WhatsApp
+                </a>
+                <a className="button button-outline" href={TELEGRAM_CONTACT_URL} target="_blank" rel="noreferrer">
+                  <Icon name="telegram" /> Scrivici su Telegram
                 </a>
                 <a
                   className="button button-black"

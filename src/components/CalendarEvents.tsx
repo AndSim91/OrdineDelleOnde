@@ -25,6 +25,7 @@ type CalendarEventsProps = {
   calendarUrl: string
   maxEvents?: number
   whatsappUrl?: string
+  telegramUrl?: string
 }
 
 function isFridayF1(event: GoogleCalendarEvent) {
@@ -210,7 +211,7 @@ async function fetchCalendarEvents(
   return events.slice(0, maxEvents)
 }
 
-export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5, whatsappUrl }: CalendarEventsProps) {
+export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5, whatsappUrl, telegramUrl }: CalendarEventsProps) {
   const apiKey = import.meta.env.VITE_GOOGLE_CALENDAR_API_KEY
   const [events, setEvents] = useState<GoogleCalendarEvent[]>([])
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(apiKey ? 'loading' : 'error')
@@ -303,6 +304,12 @@ export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5, whatsap
                   <a className="calendar-event-cta" href={trialUrl} target="_blank" rel="noreferrer">
                     Prenota una lezione di prova
                     <Icon name="arrow" />
+                  </a>
+                ) : null}
+                {trialUrl && telegramUrl ? (
+                  <a className="calendar-event-telegram" href={telegramUrl} target="_blank" rel="noreferrer">
+                    <Icon name="telegram" />
+                    o scrivici su Telegram
                   </a>
                 ) : null}
               </div>

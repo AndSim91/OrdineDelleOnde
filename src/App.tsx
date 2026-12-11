@@ -388,7 +388,12 @@ function App() {
                   <Icon name="external" />
                 </a>
               </div>
-              <CalendarEvents calendarId={GOOGLE_CALENDAR_ID} calendarUrl={GOOGLE_CALENDAR_URL} maxEvents={5} />
+              <CalendarEvents
+                calendarId={GOOGLE_CALENDAR_ID}
+                calendarUrl={GOOGLE_CALENDAR_URL}
+                maxEvents={5}
+                whatsappUrl={WHATSAPP_URL}
+              />
             </div>
 
             <div className="gyms">
@@ -586,8 +591,8 @@ function App() {
           <div className="shell social-band-inner">
             <div>
               <span>Seguici</span>
-              <h2>Guarda come ci alleniamo.</h2>
-              <p>Foto, video e duelli della scuola.</p>
+              <h2>Le Onde in azione.</h2>
+              <p>Duelli, allenamenti ed eventi.</p>
             </div>
             <div className="social-band-links">
               <a

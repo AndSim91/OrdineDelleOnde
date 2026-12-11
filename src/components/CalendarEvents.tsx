@@ -24,6 +24,26 @@ type CalendarEventsProps = {
   calendarId: string
   calendarUrl: string
   maxEvents?: number
+  whatsappUrl?: string
+}
+
+function isFridayF1(event: GoogleCalendarEvent) {
+  if (!event.summary || !/\bF1\b/.test(event.summary)) {
+    return false
+  }
+
+  const start = getEventStart(event)
+
+  if (!start) {
+    return false
+  }
+
+  const weekday = new Intl.DateTimeFormat('en-US', {
+    weekday: 'short',
+    timeZone: TIME_ZONE,
+  }).format(start)
+
+  return weekday === 'Fri'
 }
 
 const TIME_ZONE = 'Europe/Rome'
@@ -169,7 +189,7 @@ async function fetchCalendarEvents(
   return events.slice(0, maxEvents)
 }
 
-export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5 }: CalendarEventsProps) {
+export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5, whatsappUrl }: CalendarEventsProps) {
   const apiKey = import.meta.env.VITE_GOOGLE_CALENDAR_API_KEY
   const [events, setEvents] = useState<GoogleCalendarEvent[]>([])
   const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(apiKey ? 'loading' : 'error')
@@ -257,6 +277,12 @@ export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5 }: Calen
                 <span className="calendar-event-time">{getEventTime(event)}</span>
                 <h3>{event.summary ?? 'Evento Ordine delle Onde'}</h3>
                 {event.location ? <p>{event.location}</p> : null}
+                {whatsappUrl && isFridayF1(event) ? (
+                  <a className="calendar-event-cta" href={whatsappUrl} target="_blank" rel="noreferrer">
+                    Prenota una lezione di prova
+                    <Icon name="arrow" />
+                  </a>
+                ) : null}
               </div>
               <a
                 className="calendar-event-link"

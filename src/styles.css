@@ -526,7 +526,7 @@ a:focus-visible {
   padding: 14px 0;
   background: var(--orange);
   color: var(--black);
-  transform: rotate(-1.2deg) scale(1.03);
+  transform: rotate(-3.5deg) scale(1.05);
 }
 
 .hero-marquee span {
@@ -555,6 +555,12 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .hero-marquee-track {
     animation: none;
+  }
+}
+
+@media (min-width: 860px) {
+  .hero-marquee {
+    transform: rotate(-2deg) scale(1.03);
   }
 }
 
@@ -818,6 +824,32 @@ a:focus-visible {
   color: var(--muted);
   font-size: 0.78rem;
   line-height: 1.35;
+}
+
+.calendar-event-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 800;
+  font-style: italic;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background-color 180ms ease;
+}
+
+.calendar-event-cta:hover {
+  background: var(--orange-dark);
+}
+
+.calendar-event-cta svg {
+  width: 15px;
+  height: 15px;
 }
 
 .calendar-event-link {

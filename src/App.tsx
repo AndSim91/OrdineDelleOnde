@@ -261,7 +261,7 @@ function App() {
                 <div>
                   <h3>Nasce LudoSport</h3>
                   <p>
-                    Nel 2006, a Milano, i Maestri Fondatori creano lo Sporting Light Saber Combat e iniziano a
+                    Nel 2006, a Milano, i Maestri Fondatori creano il Light Saber Combat Sportivo e iniziano a
                     insegnare il sistema da loro sviluppato.
                   </p>
                 </div>
@@ -525,7 +525,7 @@ function App() {
                 </article>
               ))}
             </div>
-            <p className="forms-note">1 sport: lo Sporting Light Saber Combat.</p>
+            <p className="forms-note">1 sport: il Light Saber Combat Sportivo.</p>
 
             <div className="forms-cta">
               <p>

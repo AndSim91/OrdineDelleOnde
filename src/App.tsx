@@ -219,6 +219,25 @@ function App() {
           </div>
         </section>
 
+        <section className="photo-band photo-band-sep" aria-label="Lezione LudoSport in palestra">
+          <video
+            src="/assets/videos/banda-lezione.mp4"
+            poster="/assets/videos/banda-lezione-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-label="Video di una lezione LudoSport in palestra: gli atleti si allenano con le spade luminose"
+          />
+          <div className="photo-band-overlay" aria-hidden="true" />
+          <div className="shell photo-band-content">
+            <h2>
+              Nel cuore di <em>Genova.</em>
+            </h2>
+            <p>Una comunità sportiva aperta a tutti, senza categorie né distinzioni.</p>
+          </div>
+        </section>
+
         <section className="sport section-light" id="sport">
           <div className="shell sport-grid">
             <div className="sport-copy">
@@ -312,25 +331,6 @@ function App() {
                 <span>{value.detail}</span>
               </div>
             ))}
-          </div>
-        </section>
-
-        <section className="photo-band photo-band-sep" aria-label="Lezione LudoSport in palestra">
-          <video
-            src="/assets/videos/banda-lezione.mp4"
-            poster="/assets/videos/banda-lezione-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-label="Video di una lezione LudoSport in palestra: gli atleti si allenano con le spade luminose"
-          />
-          <div className="photo-band-overlay" aria-hidden="true" />
-          <div className="shell photo-band-content">
-            <h2>
-              Nel cuore di <em>Genova.</em>
-            </h2>
-            <p>Una comunità sportiva aperta a tutti, senza categorie né distinzioni.</p>
           </div>
         </section>
 

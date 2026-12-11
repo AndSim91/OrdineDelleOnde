@@ -999,18 +999,14 @@ a:focus-visible {
   background: var(--charcoal);
 }
 
-.trial-photo {
-  margin-bottom: 48px;
-  border-radius: 20px;
-  overflow: hidden;
+.photo-band-divider {
+  min-height: 300px;
 }
 
-.trial-photo img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 2;
-  object-fit: cover;
-  object-position: 50% 35%;
+@media (min-width: 860px) {
+  .photo-band-divider {
+    min-height: 420px;
+  }
 }
 
 .trial-cta p {

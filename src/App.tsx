@@ -315,16 +315,27 @@ function App() {
           </div>
         </section>
 
+        <section className="photo-band photo-band-sep" aria-label="Lezione LudoSport in palestra">
+          <video
+            src="/assets/videos/banda-lezione.mp4"
+            poster="/assets/videos/banda-lezione-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            aria-label="Video di una lezione LudoSport in palestra: gli atleti si allenano con le spade luminose"
+          />
+          <div className="photo-band-overlay" aria-hidden="true" />
+          <div className="shell photo-band-content">
+            <h2>
+              Nel cuore di <em>Genova.</em>
+            </h2>
+            <p>Una comunità sportiva aperta a tutti, senza categorie né distinzioni.</p>
+          </div>
+        </section>
+
         <section className="trial">
           <div className="shell">
-            <div className="trial-photo">
-              <img
-                src="/assets/photos/lezione-allaperto.jpg"
-                alt="Lezione di LudoSport all'aperto: l'istruttore guida gli allievi con le spade accese"
-                loading="lazy"
-              />
-            </div>
-
             <div className="trial-grid" id="corsi">
               <div className="section-heading section-heading-dark">
                 <span className="section-number">03 · Prima lezione</span>
@@ -481,23 +492,12 @@ function App() {
           </div>
         </section>
 
-        <section className="photo-band photo-band-sep" aria-label="Atleti dell'Ordine delle Onde in duello">
-          <video
-            src="/assets/videos/banda-lezione.mp4"
-            poster="/assets/videos/banda-lezione-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-label="Video di una lezione LudoSport in palestra: gli atleti si allenano con le spade luminose"
+        <section className="photo-band photo-band-sep photo-band-divider" aria-label="Lezione di LudoSport all'aperto">
+          <img
+            src="/assets/photos/lezione-allaperto.jpg"
+            alt="Lezione di LudoSport all'aperto: l'istruttore guida gli allievi con le spade accese"
+            loading="lazy"
           />
-          <div className="photo-band-overlay" aria-hidden="true" />
-          <div className="shell photo-band-content">
-            <h2>
-              Nel cuore di <em>Genova.</em>
-            </h2>
-            <p>Una comunità sportiva aperta a tutti, senza categorie né distinzioni.</p>
-          </div>
         </section>
 
         <section className="forms section-light" id="forme">

@@ -195,13 +195,13 @@ function App() {
                 Ordine delle <em>Onde</em>
               </h2>
               <p className="school-lead">
-                È la scuola LudoSport di Genova, parte dell’Accademia LudoSport Alpha.
+                La scuola LudoSport di Genova, parte dell’Accademia LudoSport Alpha.
               </p>
               <p>
-                Il nome richiama il mare di Genova, la nostra città.
+                Il nome dell’Ordine richiama il mare di Genova, la nostra città.
               </p>
               <p>
-                In palestra ci si allena in gruppo e si combatte in duello. Ma vincere uno scambio non è la cosa
+                In palestra ci si allena in gruppo e si compete nei duelli. Ma vincere un combattimento non è la cosa
                 più importante: contano la tecnica, la correttezza e aiutare chi hai davanti a migliorare.
               </p>
               <a

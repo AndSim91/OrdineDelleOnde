@@ -153,7 +153,7 @@ function App() {
           <div className="shell hero-content">
             <div className="hero-copy">
               <h1>Light Saber <br />Combat <span>a Genova!</span></h1>
-              <p>Vieni a provare la scherma di LudoSport nell'Ordine delle Onde di Genova.</p>
+              <p>Vieni a provare la scherma LudoSport all’Ordine delle Onde.</p>
               <div className="hero-actions">
                 <ContactCta label="Prenota una prova gratuita" event={calendar.nextTrial} />
                 <a className="text-link" href="#corsi">Le nostre sedi <Icon name="arrow" /></a>
@@ -173,7 +173,7 @@ function App() {
                 Cos’è il <em>Light Saber Combat?</em>
               </h2>
               <p className="school-lead">
-                Due atleti si confrontano in arena duellando con le loro spade per decretare il vincitore.
+                Due atleti si affrontano in arena con le spade luminose per aggiudicarsi il duello.
               </p>
               <p>
                 In LudoSport impari a muoverti, a controllare i colpi e a riconoscere quelli ricevuti.

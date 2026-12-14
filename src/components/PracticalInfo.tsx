@@ -63,23 +63,19 @@ export function Courses({ events, now }: { events: GoogleCalendarEvent[]; now: n
 const questions = [
   [
     'Non ho mai fatto scherma. Posso provare?',
-    'Sì. Puoi partecipare dai 13 anni e per iniziare non serve alcuna esperienza pregressa nella scherma o in alcuno sport in particolare. Si parte dalla Forma 1, il corso per principianti.',
+    'Sì, puoi partecipare dai 13 anni. Non serve aver già praticato scherma o altri sport. Si parte dalla Forma 1, il corso per principianti.',
   ],
   [
     'Come prenoto la prova gratuita?',
-    'Scegli una data e invia la richiesta su WhatsApp o Telegram. Informeremo gli istruttori di serata della tua presenza',
+    'Scegli una data e invia la richiesta su WhatsApp o Telegram. Penseremo noi ad avvisare gli istruttori della serata.',
   ],
   [
     'Cosa devo portare?',
-    'Abiti comodi e scarpe da palestra. Non serve possedere già una spada a lezione, abbiamo già quelle della scuola.',
+    'Abiti comodi e scarpe da palestra. Per la lezione ti prestiamo una delle spade della scuola.',
   ],
   [
     'E se quel giorno non posso?',
-    'Scrivici indicando quando sei disponibile. Cercheremo assieme un\'altra data utile.',
-  ],
-  [
-    'Devo partecipare ai tornei?',
-    'Il nostro sport nasce con l\'idea di potersi confrontare con atleti di tutto il mondo nell\'arena, ma prima di arrivare a ciò è necessario allenarsi e seguire le lezioni tecniche delle varie Forme. Non è necessario partecipare ai tornei in quanto Atleti.',
+    'Scrivici indicando quando sei disponibile. Cercheremo assieme un’altra data.',
   ],
 ]
 

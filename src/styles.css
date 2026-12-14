@@ -1387,11 +1387,12 @@ a:focus-visible {
   content: '';
   position: absolute;
   z-index: -1;
-  right: 4%;
-  bottom: 14px;
-  width: 30%;
+  right: 0;
+  bottom: 0;
+  width: 48%;
   aspect-ratio: 1;
-  background: linear-gradient(130deg, rgb(242 99 34 / 0.4), var(--orange));
+  transform: translate(30%, 30%);
+  background: linear-gradient(130deg, rgb(242 99 34 / 0.24), var(--orange) 84%);
   mask: var(--form-logo) center / contain no-repeat;
   pointer-events: none;
 }
@@ -1450,25 +1451,43 @@ a:focus-visible {
 
 .weapons-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 8px;
   margin-top: 12px;
 }
 
 .weapon-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-content: start;
-  align-items: center;
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 4px;
-  padding: 12px;
+  padding: 14px 42% 14px 14px;
   border: 1px solid var(--ink);
   background: var(--white);
 }
 
+.weapon-card-photo {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  width: min(54%, 210px);
+  overflow: hidden;
+  opacity: 0.74;
+  mask-image: linear-gradient(to right, transparent 14%, black 49%);
+}
+
+.weapon-card-photo img {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .weapon-card strong {
   margin-top: 8px;
-  font-size: clamp(0.7rem, 3.4vw, 0.78rem);
+  font-size: 0.92rem;
   font-weight: 900;
   text-transform: uppercase;
 }
@@ -1491,15 +1510,27 @@ a:focus-visible {
   object-fit: contain;
 }
 
-.weapon-illustration {
-  display: block;
-  width: 100%;
-  max-height: 72px;
-}
-
 .weapon-card span {
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: 0.84rem;
+}
+
+@media (min-width: 700px) and (max-width: 979px) {
+  .weapon-card {
+    padding: 14px;
+  }
+
+  .weapon-card-photo {
+    width: min(72%, 165px);
+    height: 120px;
+    mask-image: linear-gradient(to right, transparent, black 44%),
+      linear-gradient(to top, transparent, black 25%);
+    mask-composite: intersect;
+  }
+
+  .weapon-card strong {
+    margin-top: 40px;
+  }
 }
 
 .forms-note {
@@ -2083,24 +2114,13 @@ a:focus-visible {
     gap: 12px;
   }
 
-  .weapon-card {
-    grid-template-columns: auto minmax(0, 1fr);
-    column-gap: 12px;
-    padding: 20px;
-  }
-
-  .weapon-card strong,
-  .weapon-card > span:last-child {
-    grid-column: 1 / -1;
-  }
-
   .weapon-card strong {
     font-size: 1rem;
   }
 
   .weapon-card-logo {
-    width: 72px;
-    height: 72px;
+    width: 62px;
+    height: 62px;
     padding: 8px;
   }
 
@@ -2248,6 +2268,10 @@ a:focus-visible {
 
   .forms-grid {
     grid-template-columns: repeat(4, 1fr);
+  }
+
+  .weapon-card {
+    padding: 18px 42% 18px min(5%, 20px);
   }
 
   .wave-divider {
@@ -2439,9 +2463,7 @@ a:focus-visible {
   }
 
   .form-card::after {
-    right: 12px;
-    bottom: 10px;
-    width: 48px;
+    width: 80px;
   }
 
   .form-card em, .weapon-card {
@@ -2450,10 +2472,6 @@ a:focus-visible {
 
   .form-card em {
     font-size: clamp(0.85rem, 4vw, 0.92rem);
-  }
-
-  .weapon-card {
-    padding: 8px clamp(4px, 10vw - 28px, 8px);
   }
 
   .social-band-links .button {

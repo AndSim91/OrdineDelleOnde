@@ -7,7 +7,6 @@ import { CalendarEvents, NextTrial } from './components/CalendarEvents'
 import { ContactCta } from './components/ContactCta'
 import { Header } from './components/Header'
 import { Icon } from './components/Icons'
-import { WeaponIllustration } from './components/WeaponIllustration'
 
 const TELEGRAM_CHANNEL_URL = 'https://t.me/lsonde'
 const NETWORK_FACTS = [
@@ -28,9 +27,29 @@ const FORMS = [
 ] as const
 
 const WEAPONS = [
-  { name: 'Spada lunga', detail: 'La classica, a una mano', logo: '/assets/forme/Long.png', illustration: 'long' },
-  { name: 'Doppia spada corta', detail: 'Due lame, una per mano', logo: '/assets/forme/Dual.png', illustration: 'dual' },
-  { name: 'Saberstaff', detail: 'Spada a due lame', logo: '/assets/forme/Staff.png', illustration: 'staff' },
+  {
+    name: 'Spada lunga',
+    detail: 'La classica, a una mano',
+    logo: '/assets/forme/Long.png',
+    // LudoSport Italia: https://www.italia.ludosport.net/wp-content/uploads/2026/09/ludosport-ragazza-spada-laser-400x400.webp
+    photo: '/assets/photos/ludosport-lunga.webp',
+    crop: { objectPosition: '54% 12%' },
+  },
+  {
+    name: 'Doppia spada corta',
+    detail: 'Due lame, una per mano',
+    logo: '/assets/forme/Dual.png',
+    // LudoSport International: https://www.ludosport.net/images/bg/doppia.jpg
+    photo: '/assets/photos/ludosport-doppia.jpg',
+    crop: { objectPosition: '70% 100%', height: '138%' },
+  },
+  {
+    name: 'Saberstaff',
+    detail: 'Spada a due lame',
+    logo: '/assets/forme/Staff.png',
+    photo: '/assets/photos/atleta-saberstaff.jpg',
+    crop: { objectPosition: '50% 12%' },
+  },
 ] as const
 
 const VALUES = [
@@ -519,10 +538,12 @@ function App() {
             <div className="weapons-grid">
               {WEAPONS.map((weapon) => (
                 <article className="weapon-card" key={weapon.name}>
+                  <div className="weapon-card-photo">
+                    <img src={weapon.photo} style={weapon.crop} alt="" loading="lazy" />
+                  </div>
                   <span className="weapon-card-logo">
                     <img src={weapon.logo} alt="" loading="lazy" />
                   </span>
-                  <WeaponIllustration variant={weapon.illustration} />
                   <strong>{weapon.name}</strong>
                   <span>{weapon.detail}</span>
                 </article>

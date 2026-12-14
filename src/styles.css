@@ -2288,7 +2288,16 @@ a:focus-visible {
   }
 
   .forms-grid {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+
+  .forms-grid > .form-card {
+    grid-column: span 2;
+  }
+
+  /* Con tre schede nell'ultima riga, lascia mezza colonna per lato. */
+  .forms-grid > .form-card:nth-child(4n + 1):nth-last-child(3) {
+    grid-column: 2 / span 2;
   }
 
   .wave-divider {

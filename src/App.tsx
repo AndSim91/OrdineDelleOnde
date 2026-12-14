@@ -70,6 +70,19 @@ function WaveDivider({ inverted = false }: { inverted?: boolean }) {
 }
 
 
+function AnniversaryLogo() {
+  return (
+    <img
+      src="/assets/brand/ludosport-20-anni.png"
+      alt="20 anni di LudoSport"
+      width="3536"
+      height="2864"
+      loading="lazy"
+      decoding="async"
+    />
+  )
+}
+
 type GalleryPhoto = { src: string; alt: string; href: string }
 type GalleryVideoItem = { src: string; poster: string; title: string }
 type GalleryTile = { kind: 'photo'; item: GalleryPhoto } | { kind: 'video'; item: GalleryVideoItem }
@@ -189,8 +202,11 @@ function App() {
             </div>
 
             <ol className="sport-history">
-              <li>
-                <strong>2006</strong>
+              <li className="sport-origin">
+                <strong>
+                  2006
+                  <AnniversaryLogo />
+                </strong>
                 <div>
                   <h3>Nasce LudoSport</h3>
                   <p>
@@ -447,14 +463,7 @@ function App() {
               </a>
             </div>
             <div className="anniversary-logo">
-              <img
-                src="/assets/brand/ludosport-20-anni.png"
-                alt="20 anni di LudoSport"
-                width="3536"
-                height="2864"
-                loading="lazy"
-                decoding="async"
-              />
+              <AnniversaryLogo />
             </div>
           </div>
         </section>

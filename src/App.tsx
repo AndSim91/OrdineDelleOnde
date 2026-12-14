@@ -153,7 +153,7 @@ function App() {
           <div className="shell hero-content">
             <div className="hero-copy">
               <h1>Light Saber <br />Combat <span>a Genova!</span></h1>
-              <p>Vieni a provare la scherma LudoSport all’Ordine delle Onde.</p>
+              <p>Unisciti alla scherma del futuro di LudoSport</p>
               <div className="hero-actions">
                 <ContactCta label="Prenota una prova gratuita" event={calendar.nextTrial} />
                 <a className="text-link" href="#corsi">Le nostre sedi <Icon name="arrow" /></a>

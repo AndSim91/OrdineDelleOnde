@@ -1451,86 +1451,126 @@ a:focus-visible {
 
 .weapons-grid {
   display: grid;
-  gap: 8px;
-  margin-top: 12px;
+  max-width: 530px;
+  margin: 12px auto 0;
+  gap: 14px;
+}
+
+@media (min-width: 841px) {
+  .weapons-grid {
+    max-width: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
 }
 
 .weapon-card {
   position: relative;
   isolation: isolate;
+  container-type: inline-size;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 4px;
-  padding: 14px 42% 14px 14px;
-  border: 1px solid var(--ink);
-  background: var(--white);
+  aspect-ratio: 2.26;
+  width: 100%;
+  padding-block: 4.5% 4.65%;
+  color: var(--white);
+  background: var(--ink);
+}
+
+.weapon-card > :not(.weapon-card-photo) {
+  margin-inline: 5%;
 }
 
 .weapon-card-photo {
   position: absolute;
-  z-index: -1;
+  z-index: -2;
   inset: 0 0 0 auto;
-  width: min(54%, 210px);
-  overflow: hidden;
-  opacity: 0.74;
-  mask-image: linear-gradient(to right, transparent 14%, black 49%);
-}
-
-.weapon-card-photo img {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
   height: 100%;
   object-fit: cover;
+  mask-image: linear-gradient(to right, transparent, black 33%);
 }
 
-.weapon-card strong {
-  margin-top: 8px;
-  font-size: 0.92rem;
-  font-weight: 900;
-  text-transform: uppercase;
+.weapon-card::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgb(8 9 10 / 94%), rgb(8 9 10 / 68%) 21%, rgb(8 9 10 / 6%) 64%, transparent 98%),
+    linear-gradient(0deg, #0506089c, transparent 58%);
+}
+
+.weapon-card--long .weapon-card-photo {
+  width: 72%;
+  object-position: 50% 40%;
+}
+
+.weapon-card--long::before {
+  background: linear-gradient(90deg, rgb(0 0 0 / 40%), transparent 65%);
+}
+
+.weapon-card--dual .weapon-card-photo {
+  width: 94%;
+  object-position: 69% 50%;
+}
+
+.weapon-card--staff .weapon-card-photo {
+  width: 52%;
+  object-position: 50% 29%;
+}
+
+/* Mantiene la fascia di testo leggibile anche nelle schede più strette. */
+@container (max-width: 320px) {
+  .weapon-card--long .weapon-card-photo {
+    width: 52%;
+    object-position: 20% 40%;
+  }
+
+  .weapon-card--dual .weapon-card-photo {
+    mask-image: linear-gradient(to right, transparent, rgb(0 0 0 / 65%) 60%, black 82%);
+  }
 }
 
 .weapon-card-logo {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 52px;
-  height: 52px;
-  padding: 6px;
-  border: 1px solid var(--ink);
+  display: grid;
+  place-items: center;
+  width: max(32px, 11.2cqw);
+  aspect-ratio: 1;
   border-radius: 50%;
   background: var(--white);
 }
 
 .weapon-card-logo img {
-  width: 100%;
-  height: 100%;
+  width: 74%;
+  height: 74%;
   object-fit: contain;
 }
 
-.weapon-card span {
-  color: var(--muted);
-  font-size: 0.84rem;
+.weapon-card strong {
+  margin-top: auto;
+  font-size: max(1rem, 5.25cqw);
+  font-style: italic;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.018em;
+  text-transform: uppercase;
 }
 
-@media (min-width: 700px) and (max-width: 979px) {
-  .weapon-card {
-    padding: 14px;
-  }
+.weapon-card strong::before {
+  content: '';
+  display: block;
+  width: 7.3cqw;
+  height: max(2px, 0.68cqw);
+  margin-bottom: 2cqw;
+  background: var(--orange);
+}
 
-  .weapon-card-photo {
-    width: min(72%, 165px);
-    height: 120px;
-    mask-image: linear-gradient(to right, transparent, black 44%),
-      linear-gradient(to top, transparent, black 25%);
-    mask-composite: intersect;
-  }
-
-  .weapon-card strong {
-    margin-top: 40px;
-  }
+.weapon-card-detail {
+  margin-top: 1.4cqw;
+  font-size: max(0.8rem, 3.58cqw);
+  line-height: 1.14;
+  color: #f4f4f4;
 }
 
 .forms-note {
@@ -2109,25 +2149,6 @@ a:focus-visible {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .weapons-grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-  }
-
-  .weapon-card strong {
-    font-size: 1rem;
-  }
-
-  .weapon-card-logo {
-    width: 62px;
-    height: 62px;
-    padding: 8px;
-  }
-
-  .weapon-card span {
-    font-size: 0.88rem;
-  }
-
   .calendar-panel-head {
     flex-direction: row;
     align-items: center;
@@ -2268,10 +2289,6 @@ a:focus-visible {
 
   .forms-grid {
     grid-template-columns: repeat(4, 1fr);
-  }
-
-  .weapon-card {
-    padding: 18px 42% 18px min(5%, 20px);
   }
 
   .wave-divider {

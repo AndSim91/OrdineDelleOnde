@@ -28,27 +28,28 @@ const FORMS = [
 
 const WEAPONS = [
   {
+    id: 'long',
     name: 'Spada lunga',
     detail: 'La classica, a una mano',
     logo: '/assets/forme/Long.png',
-    // LudoSport Italia: https://www.italia.ludosport.net/wp-content/uploads/2026/09/ludosport-ragazza-spada-laser-400x400.webp
-    photo: '/assets/photos/ludosport-lunga.webp',
-    crop: { objectPosition: '54% 12%' },
+    // LudoSport Italia: https://www.italia.ludosport.net/wp-content/uploads/2026/09/Cami-768x512.jpg
+    photo: '/assets/photos/ludosport-spada-lunga.jpg',
   },
   {
+    id: 'dual',
     name: 'Doppia spada corta',
     detail: 'Due lame, una per mano',
     logo: '/assets/forme/Dual.png',
-    // LudoSport International: https://www.ludosport.net/images/bg/doppia.jpg
-    photo: '/assets/photos/ludosport-doppia.jpg',
-    crop: { objectPosition: '70% 100%', height: '138%' },
+    // LudoSport Italia: https://www.italia.ludosport.net/wp-content/uploads/2024/05/Accademico24_054-768x512.jpg
+    photo: '/assets/photos/ludosport-doppia-corta.jpg',
   },
   {
+    id: 'staff',
     name: 'Saberstaff',
     detail: 'Spada a due lame',
     logo: '/assets/forme/Staff.png',
-    photo: '/assets/photos/atleta-saberstaff.jpg',
-    crop: { objectPosition: '50% 12%' },
+    // LamaDiLuce: https://lamadiluce.it/wp-content/uploads/2025/10/DAY1_2-saberstaff-poses-768x768.jpg
+    photo: '/assets/photos/ludosport-saberstaff.jpg',
   },
 ] as const
 
@@ -537,15 +538,13 @@ function App() {
 
             <div className="weapons-grid">
               {WEAPONS.map((weapon) => (
-                <article className="weapon-card" key={weapon.name}>
-                  <div className="weapon-card-photo">
-                    <img src={weapon.photo} style={weapon.crop} alt="" loading="lazy" />
-                  </div>
+                <article className={`weapon-card weapon-card--${weapon.id}`} key={weapon.id}>
+                  <img className="weapon-card-photo" src={weapon.photo} alt="" loading="lazy" />
                   <span className="weapon-card-logo">
                     <img src={weapon.logo} alt="" loading="lazy" />
                   </span>
                   <strong>{weapon.name}</strong>
-                  <span>{weapon.detail}</span>
+                  <span className="weapon-card-detail">{weapon.detail}</span>
                 </article>
               ))}
             </div>

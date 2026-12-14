@@ -7,9 +7,10 @@ type ContactCtaProps = {
   label: string
   event?: GoogleCalendarEvent
   toggleClassName?: string
+  preferAbove?: boolean
 }
 
-export function ContactCta({ label, event, toggleClassName = 'button button-primary' }: ContactCtaProps) {
+export function ContactCta({ label, event, toggleClassName = 'button button-primary', preferAbove }: ContactCtaProps) {
   const [open, setOpen] = useState(false)
   const root = useRef<HTMLDivElement>(null)
   const toggle = useRef<HTMLButtonElement>(null)
@@ -24,7 +25,8 @@ export function ContactCta({ label, event, toggleClassName = 'button button-prim
       const button = toggle.current.getBoundingClientRect()
       const menu = panel.current
       const roomBelow = window.innerHeight - button.bottom
-      const above = roomBelow < menu.offsetHeight + 16 && button.top > roomBelow
+      const needed = menu.offsetHeight + 16
+      const above = (preferAbove && button.top >= needed) || (roomBelow < needed && button.top > roomBelow)
       menu.style.top = above ? 'auto' : 'calc(100% + 8px)'
       menu.style.bottom = above ? 'calc(100% + 8px)' : 'auto'
       const left = Math.max(12, Math.min(button.left, document.documentElement.clientWidth - menu.offsetWidth - 12))
@@ -33,7 +35,7 @@ export function ContactCta({ label, event, toggleClassName = 'button button-prim
     positionMenu()
     window.addEventListener('resize', positionMenu)
     return () => window.removeEventListener('resize', positionMenu)
-  }, [open])
+  }, [open, preferAbove])
 
   useDismiss(open, setOpen, root, toggle)
 

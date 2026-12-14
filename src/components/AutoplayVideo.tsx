@@ -5,10 +5,11 @@ type AutoplayVideoProps = {
   src: string
   poster: string
   title: string
-  variant?: 'hero' | 'band' | 'gallery'
+  variant?: 'hero' | 'band' | 'gallery' | 'event'
+  suspended?: boolean
 }
 
-export function AutoplayVideo({ src, poster, title, variant = 'gallery' }: AutoplayVideoProps) {
+export function AutoplayVideo({ src, poster, title, variant = 'gallery', suspended = false }: AutoplayVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const [playing, setPlaying] = useState(false)
   const manualPause = useRef(false)
@@ -16,11 +17,17 @@ export function AutoplayVideo({ src, poster, title, variant = 'gallery' }: Autop
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
+    if (suspended) {
+      video.pause()
+      return
+    }
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection
+    const saveData = variant === 'event' && connection?.saveData
     let visible = false
     function update() {
       if (!video) return
-      if (motion.matches || manualPause.current || !visible || document.hidden) {
+      if (motion.matches || saveData || manualPause.current || !visible || document.hidden) {
         video.pause()
       } else {
         void video.play().catch(() => undefined)
@@ -38,7 +45,7 @@ export function AutoplayVideo({ src, poster, title, variant = 'gallery' }: Autop
       motion.removeEventListener('change', update)
       document.removeEventListener('visibilitychange', update)
     }
-  }, [])
+  }, [suspended, variant])
 
   function toggle() {
     const video = videoRef.current

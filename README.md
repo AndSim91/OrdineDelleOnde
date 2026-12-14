@@ -17,6 +17,17 @@ npm.cmd run typecheck
 npm.cmd run build
 ```
 
+## Pagina per gli eventi
+
+Per il QR code usa [ordine-delle-onde.vercel.app/prova](https://ordine-delle-onde.vercel.app/prova).
+La pagina mostra la prossima prova e i contatti della scuola. Il collegamento
+`/#prova` continua a portare alla sezione della homepage.
+
+«Preferisco essere ricontattato» prepara una bozza per `genova@ludosport.net`.
+Il visitatore deve inviarla dalla propria app di posta. Se non ha un’app configurata,
+può copiare testo e destinatario. Il sito non registra le richieste e non può
+confermare l’invio. Il posto è confermato solo dopo la risposta della scuola.
+
 ## Eventi da Google Calendar
 
 La homepage, le due sedi e il calendario condividono gli eventi pubblici di
@@ -54,4 +65,4 @@ Per confermare un posto serve la risposta della scuola. I collegamenti da condiv
 - Palette nero, bianco e arancio con divisori fluidi ispirati al mare di Genova.
 
 Il video iniziale è un estratto alleggerito del filmato completo che rimane nella galleria.
-Se cambia il dominio, aggiorna anche i riferimenti in `index.html`, `public/robots.txt` e `public/sitemap.xml`.
+Se cambia il dominio, aggiorna anche i riferimenti in `index.html`, `prova.html`, `public/robots.txt` e `public/sitemap.xml`.

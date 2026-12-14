@@ -56,7 +56,7 @@ const WEAPONS = [
 const VALUES = [
   { name: 'Servizio', detail: 'Crescere insieme agli altri' },
   { name: 'Cura', detail: 'Il controllo delle tecniche e dei colpi' },
-  { name: 'Rispetto', detail: 'Rispettare compagni, avversari e regole' },
+  { name: 'Rispetto', detail: 'Rispettare compagni, avversari e istituzioni' },
 ] as const
 
 function WaveDivider({ inverted = false }: { inverted?: boolean }) {

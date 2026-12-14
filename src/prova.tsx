@@ -1,6 +1,6 @@
 import { StrictMode, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { contactLinks, getEventTime, trialDay } from './calendar'
+import { getEventTime, trialDay } from './calendar'
 import { AutoplayVideo } from './components/AutoplayVideo'
 import { CallbackDialog } from './components/CallbackDialog'
 import { ContactCta } from './components/ContactCta'
@@ -43,7 +43,7 @@ function TrialPage() {
           <img src="/assets/brand/logo-ordine.svg" alt="" width="32" height="43" />
           Ordine delle Onde
         </a>
-        <a href="/" className="event-home"><span>Il sito</span><Icon name="arrow" /></a>
+        <a href="/" className="event-home"><span>Visita il sito</span><Icon name="arrow" /></a>
       </header>
       <main>
         <div className="event-intro">
@@ -57,12 +57,12 @@ function TrialPage() {
             />
             <div className="event-copy">
               <h1>Prova LudoSport <span>a Genova!</span></h1>
-              <p>La scherma con spade luminose, anche se parti da zero.</p>
-              <strong>Dai 13 anni · La spada te la prestiamo noi</strong>
+              <p>La scherma del futuro nel cuore della Superba</p>
+              <strong>Dai 13 anni in su&nbsp;·&nbsp;Nessun limite di genere</strong>
             </div>
           </section>
           <section className="event-trial" aria-labelledby="prossima">
-            <h2 id="prossima">Prossima prova gratuita</h2>
+            <h2 id="prossima">Prossima serata</h2>
             <div className="event-date" aria-live="polite" aria-busy={loading}>
               {nextTrial ? (
                 <>
@@ -78,7 +78,7 @@ function TrialPage() {
                 </>
               )}
             </div>
-            <ContactCta label="Richiedi la prova" event={nextTrial} toggleClassName="button button-black" preferAbove />
+            <ContactCta label="Prenota una prova gratuita" event={nextTrial} toggleClassName="button button-black" preferAbove />
             <button type="button" className="event-callback" onClick={() => setCallbackOpen(true)}>
               <span>Preferisco essere ricontattato</span><Icon name="arrow" />
             </button>
@@ -96,9 +96,7 @@ function TrialPage() {
           </div>
         </section>
       </main>
-      {callbackOpen && (
-        <CallbackDialog whatsapp={contactLinks(nextTrial).whatsapp} onClose={() => setCallbackOpen(false)} />
-      )}
+      {callbackOpen && <CallbackDialog onClose={() => setCallbackOpen(false)} />}
     </div>
   )
 }

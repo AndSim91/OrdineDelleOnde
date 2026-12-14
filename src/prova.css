@@ -25,7 +25,7 @@
   min-height: calc(54px + env(safe-area-inset-top));
 }
 
-.event-header a, .event-callback, .callback-whatsapp {
+.event-header a, .event-callback {
   display: flex;
   min-height: 44px;
   align-items: center;
@@ -132,7 +132,16 @@
 
 .event-location svg { width: 28px; flex: none; }
 .event-location:hover span { text-decoration: underline; }
-.event-trial .button, .callback-dialog .button { width: 100%; font-size: 1.19rem; }
+.callback-dialog .button { width: 100%; font-size: 1.19rem; }
+.event-trial .contact-cta { container-type: inline-size; }
+.event-trial .button {
+  width: 100%;
+  padding-inline: 8px;
+  gap: 6px;
+  font-size: clamp(.875rem, 5.2cqw, 1.19rem);
+  letter-spacing: 0;
+  text-wrap: balance;
+}
 .event-trial .button:hover { background: #202023; }
 .event-trial .contact-cta-chevron { width: 20px; height: 20px; }
 .event-trial .contact-cta-menu { width: 100%; border-radius: 6px; }
@@ -145,8 +154,7 @@
   font: inherit;
 }
 
-.event-callback, .callback-whatsapp { margin-inline: auto; justify-content: center; }
-.event-callback { margin-top: 2px; }
+.event-callback { margin: 2px auto 0; justify-content: center; }
 .event-callback svg { width: 23px; flex: none; }
 
 .event-questions {
@@ -239,12 +247,14 @@ html:has(.callback-dialog[open]) { overflow: hidden; }
   white-space: pre-line;
   user-select: all;
 }
-.callback-whatsapp { gap: 9px; font-size: .94rem; font-weight: 700; }
-.callback-whatsapp svg { width: 21px; flex: none; }
-.callback-whatsapp span { border-bottom: 1.5px solid var(--orange); }
 
 @media (max-width: 359px) {
+  .event-brand { font-size: .75rem; letter-spacing: .02em; gap: 5px; }
+  .event-brand img { width: 28px; }
+  .event-header .event-home { font-size: .875rem; gap: 4px; }
+  .event-home svg { width: 18px; }
   .event-copy h1 { font-size: 9.5cqw; }
+  .event-copy strong { font-size: clamp(.84rem, 4.4cqw, .875rem); }
   .event-copy :is(p, strong) { text-wrap: balance; }
 }
 

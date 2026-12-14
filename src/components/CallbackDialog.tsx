@@ -10,7 +10,7 @@ const titles: Record<Panel, string> = {
   draft: 'Completa l’invio',
 }
 
-export function CallbackDialog({ whatsapp, onClose }: { whatsapp: string; onClose: () => void }) {
+export function CallbackDialog({ onClose }: { onClose: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null)
   const title = useRef<HTMLHeadingElement>(null)
   const touchStart = useRef(0)
@@ -116,9 +116,6 @@ export function CallbackDialog({ whatsapp, onClose }: { whatsapp: string; onClos
             </button>
           </div>
         )}
-        <a href={whatsapp} target="_blank" rel="noreferrer" className="callback-whatsapp">
-          <Icon name="whatsapp" /><span>Preferisco prenotare su WhatsApp</span>
-        </a>
       </div>
     </dialog>
   )

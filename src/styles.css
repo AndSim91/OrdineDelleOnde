@@ -627,19 +627,26 @@ a:focus-visible {
 
 .network-flags {
   display: flex;
-  flex-wrap: wrap;
-  gap: 7px;
+  gap: clamp(4px, 1.2vw, 7px);
   margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
 
+.network-flags li {
+  flex: 0 1 28px;
+  min-width: 0;
+}
+
 .network-flags img {
-  display: block;
-  width: 28px;
-  height: 20px;
+  width: 100%;
+  aspect-ratio: 7 / 5;
   object-fit: cover;
   border-radius: 3px;
+  box-shadow: 0 0 0 1px rgba(17, 18, 20, 0.28);
+}
+
+.hero .network-flags img {
   box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
 
@@ -2505,6 +2512,10 @@ a:focus-visible {
 
   .hero-actions {
     margin-top: 18px;
+  }
+
+  .hero .network-flags {
+    margin-right: 48px;
   }
 
   .hero-actions .button,

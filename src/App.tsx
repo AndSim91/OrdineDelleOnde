@@ -9,6 +9,21 @@ import { Header } from './components/Header'
 import { Icon } from './components/Icons'
 
 const TELEGRAM_CHANNEL_URL = 'https://t.me/lsonde'
+const NETWORK_COUNTRIES = [
+  ['it', 'Italia'],
+  ['es', 'Spagna'],
+  ['us', 'Stati Uniti'],
+  ['fr', 'Francia'],
+  ['gb', 'Regno Unito'],
+  ['se', 'Svezia'],
+  ['de', 'Germania'],
+  ['nl', 'Paesi Bassi'],
+  ['ie', 'Irlanda'],
+  ['jp', 'Giappone'],
+  ['cz', 'Repubblica Ceca'],
+  ['ca', 'Canada'],
+] as const
+
 const NETWORK_FACTS = [
   ['2006', 'Anno di nascita di LudoSport a Milano'],
   ['12', 'Nazioni con accademie LudoSport attive'],
@@ -133,6 +148,18 @@ function buildGalleryTiles(): GalleryTile[] {
   return tiles
 }
 
+function NetworkFlags({ decorative = false }: { decorative?: boolean }) {
+  return (
+    <ul className="network-flags" aria-label="Paesi in cui è presente LudoSport" aria-hidden={decorative}>
+      {NETWORK_COUNTRIES.map(([code, name]) => (
+        <li key={code}>
+          <img src={`https://flagcdn.com/w80/${code}.png`} alt={name} title={name} />
+        </li>
+      ))}
+    </ul>
+  )
+}
+
 function App() {
   const galleryTiles = useMemo(buildGalleryTiles, [])
   const calendar = useSchoolCalendar()
@@ -172,6 +199,7 @@ function App() {
                 <a className="text-link" href="#corsi">Le nostre sedi <Icon name="arrow" /></a>
               </div>
               <p className="hero-micro">Prova gratuita · Dai 13 anni · Nessuna esperienza richiesta</p>
+              <NetworkFlags decorative />
             </div>
           </div>
         </section>
@@ -478,20 +506,7 @@ function App() {
               <p>
                 Uno sport nato in Italia, con accademie in tutto il mondo.
               </p>
-              <ul className="network-flags" aria-label="Paesi in cui è presente LudoSport">
-                <li><img src="https://flagcdn.com/w80/it.png" alt="Italia" title="Italia" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/es.png" alt="Spagna" title="Spagna" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/us.png" alt="Stati Uniti" title="Stati Uniti" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/fr.png" alt="Francia" title="Francia" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/gb.png" alt="Regno Unito" title="Regno Unito" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/se.png" alt="Svezia" title="Svezia" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/de.png" alt="Germania" title="Germania" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/nl.png" alt="Paesi Bassi" title="Paesi Bassi" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/ie.png" alt="Irlanda" title="Irlanda" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/jp.png" alt="Giappone" title="Giappone" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/cz.png" alt="Repubblica Ceca" title="Repubblica Ceca" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/ca.png" alt="Canada" title="Canada" loading="lazy" /></li>
-              </ul>
+              <NetworkFlags />
               <div className="network-links">
                 <a href="https://www.ludosport.net/Learning-Path.html" target="_blank" rel="noreferrer">
                   Percorso didattico <Icon name="external" />

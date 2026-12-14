@@ -4,10 +4,10 @@ import { Icon } from './Icons'
 
 const NAV_ITEMS = [
   ['Lo sport', '#sport'],
-  ['Scuola', '#scuola'],
-  ['Corsi e sedi', '#corsi'],
+  ['La scuola', '#scuola'],
+  ['Le sedi', '#corsi'],
   ['Calendario', '#calendario'],
-  ['Domande', '#domande'],
+  ['FAQ', '#domande'],
 ] as const
 
 export function Header() {

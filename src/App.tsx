@@ -152,14 +152,11 @@ function App() {
           />
           <div className="shell hero-content">
             <div className="hero-copy">
-              <h1>Light Saber<br />Combat.<span>A Genova.</span></h1>
-              <p>
-                Vieni a provare la scherma con la spada luminosa all’Ordine delle Onde,
-                la scuola LudoSport di Genova.
-              </p>
+              <h1>Light Saber <br />Combat <span>a Genova!</span></h1>
+              <p>Vieni a provare la scherma di LudoSport nell'Ordine delle Onde di Genova.</p>
               <div className="hero-actions">
-                <ContactCta label="Prenota una prova" event={calendar.nextTrial} />
-                <a className="text-link" href="#corsi">Vedi corsi e sedi <Icon name="arrow" /></a>
+                <ContactCta label="Prenota una prova gratuita" event={calendar.nextTrial} />
+                <a className="text-link" href="#corsi">Le nostre sedi <Icon name="arrow" /></a>
               </div>
               <p className="hero-micro">Prova gratuita · Dai 13 anni · Nessuna esperienza richiesta</p>
             </div>
@@ -173,10 +170,10 @@ function App() {
             <div className="sport-copy">
               <span className="section-number">01 · Lo sport</span>
               <h2>
-                Cos’è il <em>Light Saber Combat</em>
+                Cos’è il <em>Light Saber Combat?</em>
               </h2>
               <p className="school-lead">
-                Due persone, una spada luminosa a testa e un duello in cui ogni movimento dipende da chi hai davanti.
+                Due atleti si confrontano in arena duellando con le loro spade per decretare il vincitore.
               </p>
               <p>
                 In LudoSport impari a muoverti, a controllare i colpi e a riconoscere quelli ricevuti.
@@ -636,13 +633,13 @@ function App() {
               <strong>PalaGym Assarotti</strong>
               Via San Bartolomeo degli Armeni, 1
               <br />
-              16122 Genova · forme avanzate
+              16122 Genova · Corsi avanzati
             </address>
             <address>
               <strong>Ardita Club Genova 2</strong>
               Via Angelo Carrara, 160
               <br />
-              16147 Genova · Forma 1 e Forma 3 doppie spade
+              16147 Genova · Forma 1 per principianti e Forma 3 doppie spade
             </address>
           </div>
         </div>

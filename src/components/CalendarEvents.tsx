@@ -30,7 +30,7 @@ export function NextTrial({ event, loading }: { event?: GoogleCalendarEvent; loa
           )}
         </div>
         <ContactCta
-          label={event ? 'Richiedi la prova' : 'Chiedi le date'}
+          label={event ? 'Prenota la prova' : 'Chiedi le date'}
           event={event}
           toggleClassName="button button-black"
         />

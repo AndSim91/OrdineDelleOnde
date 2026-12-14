@@ -61,11 +61,26 @@ export function Courses({ events, now }: { events: GoogleCalendarEvent[]; now: n
 }
 
 const questions = [
-  ['Posso provare anche se parto da zero?', 'Sì. Puoi partecipare dai 13 anni e non serve esperienza di scherma. Si comincia dai movimenti di base della Forma 1.'],
-  ['Come prenoto la prova gratuita?', 'Scegli una data e invia la richiesta su WhatsApp o Telegram. La scuola ti risponde per confermare il posto e la palestra.'],
-  ['Cosa devo portare?', 'Indossa abbigliamento comodo e porta scarpe da palestra. Per la prova ti prestiamo la spada luminosa.'],
-  ['E se la prossima data non va bene?', 'Scrivici indicando quando sei disponibile. Ti aiutiamo a trovare un altro appuntamento per principianti.'],
-  ['Devo partecipare alle gare?', 'No. Puoi allenarti con il gruppo per divertirti e tenerti in forma. Se vorrai, potrai anche partecipare ai tornei.'],
+  [
+    'Non ho mai fatto scherma. Posso provare?',
+    'Sì. Puoi partecipare dai 13 anni e per iniziare non serve alcuna esperienza pregressa nella scherma o in alcuno sport in particolare. Si parte dalla Forma 1, il corso per principianti.',
+  ],
+  [
+    'Come prenoto la prova gratuita?',
+    'Scegli una data e invia la richiesta su WhatsApp o Telegram. Informeremo gli istruttori di serata della tua presenza',
+  ],
+  [
+    'Cosa devo portare?',
+    'Abiti comodi e scarpe da palestra. Non serve possedere già una spada a lezione, abbiamo già quelle della scuola.',
+  ],
+  [
+    'E se quel giorno non posso?',
+    'Scrivici indicando quando sei disponibile. Cercheremo assieme un\'altra data utile.',
+  ],
+  [
+    'Devo partecipare ai tornei?',
+    'Il nostro sport nasce con l\'idea di potersi confrontare con atleti di tutto il mondo nell\'arena, ma prima di arrivare a ciò è necessario allenarsi e seguire le lezioni tecniche delle varie Forme. Non è necessario partecipare ai tornei in quanto Atleti.',
+  ],
 ]
 
 export function Questions() {
@@ -83,7 +98,7 @@ export function Questions() {
               <p>{answer}</p>
             </details>
           ))}
-          <a className="button button-primary" href="#prova">Prova gratuita <Icon name="arrow" /></a>
+          <a className="button button-primary" href="#prova">Prossima prova gratuita <Icon name="arrow" /></a>
         </div>
       </div>
     </section>

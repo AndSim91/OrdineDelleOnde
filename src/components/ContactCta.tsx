@@ -51,6 +51,7 @@ export function ContactCta({ label, event, toggleClassName = 'button button-prim
         <Icon name="chevron" className="contact-cta-chevron" />
       </button>
       <div id={id} ref={panel} className="contact-cta-menu" hidden={!open}>
+        <span className="contact-cta-prompt">Scegli dove scriverci.</span>
         <a href={links.whatsapp} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
           <Icon name="whatsapp" /> WhatsApp
         </a>

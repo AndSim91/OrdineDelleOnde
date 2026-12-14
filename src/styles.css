@@ -1835,6 +1835,41 @@ a:focus-visible {
   margin-top: 24px;
 }
 
+.anniversary-logo {
+  position: absolute;
+  right: 0;
+  bottom: -82px;
+  display: grid;
+  place-items: center;
+  width: clamp(184px, 16vw, 224px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--white);
+}
+
+.anniversary-logo img {
+  width: 91%;
+  height: auto;
+}
+
+@media (max-width: 880px) {
+  .photo-band-anniversary .photo-band-content {
+    padding-bottom: 106px;
+  }
+
+  .anniversary-logo {
+    right: auto;
+    bottom: -68px;
+    left: 50%;
+    width: 145px;
+    transform: translateX(-50%);
+  }
+
+  .photo-band-anniversary + .network {
+    padding-top: 100px;
+  }
+}
+
 .forms-cta {
   display: flex;
   flex-wrap: wrap;

@@ -423,7 +423,7 @@ function App() {
           </div>
         </section>
 
-        <section className="photo-band" aria-label="La comunità LudoSport">
+        <section className="photo-band photo-band-anniversary" aria-label="La comunità LudoSport">
           <img
             src="/assets/photos/lineup-nazionale-2026.jpg"
             alt="La line-up nazionale LudoSport 2026: decine di atleti in fila con le spade accese"
@@ -445,6 +445,16 @@ function App() {
               >
                 <Icon name="instagram" /> @ludosport.onde
               </a>
+            </div>
+            <div className="anniversary-logo">
+              <img
+                src="/assets/brand/ludosport-20-anni.png"
+                alt="20 anni di LudoSport"
+                width="3536"
+                height="2864"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
           </div>
         </section>

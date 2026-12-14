@@ -1,71 +1,63 @@
-import { useEffect, useRef, useState } from 'react'
+import { useId, useLayoutEffect, useRef, useState } from 'react'
+import { contactLinks, type GoogleCalendarEvent } from '../calendar'
+import { useDismiss } from './useDismiss'
 import { Icon } from './Icons'
 
 type ContactCtaProps = {
   label: string
-  whatsappUrl: string
-  telegramUrl: string
+  event?: GoogleCalendarEvent
   toggleClassName?: string
-  leadIcon?: 'whatsapp' | null
-  menuUp?: boolean
 }
 
-export function ContactCta({
-  label,
-  whatsappUrl,
-  telegramUrl,
-  toggleClassName = 'button button-primary',
-  leadIcon = 'whatsapp',
-  menuUp = false,
-}: ContactCtaProps) {
+export function ContactCta({ label, event, toggleClassName = 'button button-primary' }: ContactCtaProps) {
   const [open, setOpen] = useState(false)
-  const rootRef = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLDivElement>(null)
+  const toggle = useRef<HTMLButtonElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
+  const id = useId()
+  const links = contactLinks(event)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!open) return
-    const onPointerDown = (event: PointerEvent) => {
-      if (rootRef.current && !rootRef.current.contains(event.target as Node)) {
-        setOpen(false)
-      }
+    function positionMenu() {
+      if (!panel.current || !toggle.current) return
+      const button = toggle.current.getBoundingClientRect()
+      const menu = panel.current
+      const roomBelow = window.innerHeight - button.bottom
+      const above = roomBelow < menu.offsetHeight + 16 && button.top > roomBelow
+      menu.style.top = above ? 'auto' : 'calc(100% + 8px)'
+      menu.style.bottom = above ? 'calc(100% + 8px)' : 'auto'
+      const left = Math.max(12, Math.min(button.left, document.documentElement.clientWidth - menu.offsetWidth - 12))
+      menu.style.left = `${left - button.left}px`
     }
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setOpen(false)
-      }
-    }
-    document.addEventListener('pointerdown', onPointerDown)
-    document.addEventListener('keydown', onKeyDown)
-    return () => {
-      document.removeEventListener('pointerdown', onPointerDown)
-      document.removeEventListener('keydown', onKeyDown)
-    }
-  }, [open ])
+    positionMenu()
+    window.addEventListener('resize', positionMenu)
+    return () => window.removeEventListener('resize', positionMenu)
+  }, [open])
+
+  useDismiss(open, setOpen, root, toggle)
 
   return (
-    <div className={menuUp ? 'contact-cta contact-cta-up' : 'contact-cta'} ref={rootRef}>
+    <div className="contact-cta" ref={root}>
       <button
+        ref={toggle}
         type="button"
         className={toggleClassName}
-        aria-haspopup="menu"
+        aria-controls={id}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >
-        {leadIcon ? <Icon name={leadIcon} /> : null}
         {label}
         <Icon name="chevron" className="contact-cta-chevron" />
       </button>
-      {open ? (
-        <div className="contact-cta-menu" role="menu">
-          <a href={whatsappUrl} target="_blank" rel="noreferrer" role="menuitem" onClick={() => setOpen(false)}>
-            <Icon name="whatsapp" />
-            WhatsApp
-          </a>
-          <a href={telegramUrl} target="_blank" rel="noreferrer" role="menuitem" onClick={() => setOpen(false)}>
-            <Icon name="telegram" />
-            Telegram
-          </a>
-        </div>
-      ) : null}
+      <div id={id} ref={panel} className="contact-cta-menu" hidden={!open}>
+        <a href={links.whatsapp} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+          <Icon name="whatsapp" /> WhatsApp
+        </a>
+        <a href={links.telegram} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+          <Icon name="telegram" /> Telegram
+        </a>
+      </div>
     </div>
   )
 }

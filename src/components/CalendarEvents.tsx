@@ -1,245 +1,47 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { CALENDAR_URL, eventTitle, getDateParts, getEventTime, isTrial, trialDay, type GoogleCalendarEvent } from '../calendar'
+import type { CalendarState } from '../useSchoolCalendar'
 import { ContactCta } from './ContactCta'
 import { Icon } from './Icons'
 
-type GoogleCalendarDate = {
-  date?: string
-  dateTime?: string
+export function NextTrial({ event, loading }: { event?: GoogleCalendarEvent; loading: boolean }) {
+  const date = event && getDateParts(event)
+
+  return (
+    <section className="next-trial" id="prova" aria-labelledby="prova-title">
+      <div className="shell next-trial-inner">
+        <div className="next-trial-date" aria-hidden="true">
+          {date ? <><strong>{date.day}</strong><span>{date.weekday}<br />{date.month}</span></> : <Icon name="calendar" />}
+        </div>
+        <div className="next-trial-copy" aria-live="polite" aria-busy={loading}>
+          <h2 id="prova-title">Prossima prova gratuita</h2>
+          {event ? (
+            <>
+              <time dateTime={event.start.dateTime}>
+                {trialDay(event)} <span>{getEventTime(event)}</span>
+              </time>
+              <p>{event.location || 'Scrivici per confermare la palestra.'}</p>
+            </>
+          ) : (
+            <>
+              <strong>{loading ? 'Cerchiamo la prossima data…' : 'Scegli una data con noi'}</strong>
+              <p>Scrivici per conoscere giorno, orario e palestra.</p>
+            </>
+          )}
+        </div>
+        <ContactCta
+          label={event ? 'Richiedi la prova' : 'Chiedi le date'}
+          event={event}
+          toggleClassName="button button-black"
+        />
+      </div>
+    </section>
+  )
 }
 
-type GoogleCalendarEvent = {
-  id: string
-  summary?: string
-  location?: string
-  htmlLink?: string
-  start: GoogleCalendarDate
-  end: GoogleCalendarDate
-}
-
-type GoogleCalendarResponse = {
-  items?: GoogleCalendarEvent[]
-  nextPageToken?: string
-}
-
-type CalendarEventsProps = {
-  calendarId: string
-  calendarUrl: string
-  maxEvents?: number
-  whatsappUrl?: string
-  telegramUrl?: string
-}
-
-function isFridayF1(event: GoogleCalendarEvent) {
-  if (!event.summary || !/\bF1\b/.test(event.summary)) {
-    return false
-  }
-
-  const start = getEventStart(event)
-
-  if (!start) {
-    return false
-  }
-
-  const weekday = new Intl.DateTimeFormat('en-US', {
-    weekday: 'short',
-    timeZone: TIME_ZONE,
-  }).format(start)
-
-  return weekday === 'Fri'
-}
-
-function buildTrialUrl(baseUrl: string, event: GoogleCalendarEvent) {
-  const start = getEventStart(event)
-
-  if (!start) {
-    return baseUrl
-  }
-
-  const parts = new Intl.DateTimeFormat('it-IT', {
-    day: 'numeric',
-    month: 'long',
-    timeZone: TIME_ZONE,
-  }).formatToParts(start)
-
-  const day = parts.find((item) => item.type === 'day')?.value ?? ''
-  const month = parts.find((item) => item.type === 'month')?.value ?? ''
-  const message = `Ciao! Ho visto il sito di Ludosport Genova e vorrei chiedervi informazioni riguardanti i corsi.\nMi interesserebbe la data del ${day} di ${month}`
-  const url = new URL(baseUrl)
-  url.searchParams.set('text', message)
-  return url.toString()
-}
-
-const TIME_ZONE = 'Europe/Rome'
-
-function getEventStart(event: GoogleCalendarEvent) {
-  const value = event.start.dateTime ?? event.start.date
-
-  if (!value) {
-    return null
-  }
-
-  return event.start.date ? new Date(`${value}T12:00:00Z`) : new Date(value)
-}
-
-function getDateParts(event: GoogleCalendarEvent) {
-  const start = getEventStart(event)
-
-  if (!start) {
-    return { day: '--', month: '', weekday: '' }
-  }
-
-  const parts = new Intl.DateTimeFormat('it-IT', {
-    day: '2-digit',
-    month: 'short',
-    weekday: 'short',
-    timeZone: TIME_ZONE,
-  }).formatToParts(start)
-
-  const part = (type: Intl.DateTimeFormatPartTypes) =>
-    parts.find((item) => item.type === type)?.value.replace('.', '') ?? ''
-
-  return {
-    day: part('day'),
-    month: part('month').toUpperCase(),
-    weekday: part('weekday').toUpperCase(),
-  }
-}
-
-function getEventTime(event: GoogleCalendarEvent) {
-  if (event.start.date) {
-    if (!event.end.date) {
-      return 'Tutto il giorno'
-    }
-
-    const inclusiveEnd = new Date(`${event.end.date}T12:00:00Z`)
-    inclusiveEnd.setUTCDate(inclusiveEnd.getUTCDate() - 1)
-
-    if (event.start.date === inclusiveEnd.toISOString().slice(0, 10)) {
-      return 'Tutto il giorno'
-    }
-
-    const end = new Intl.DateTimeFormat('it-IT', {
-      day: 'numeric',
-      month: 'short',
-      timeZone: TIME_ZONE,
-    }).format(inclusiveEnd)
-
-    return `Tutto il giorno · fino al ${end}`
-  }
-
-  if (!event.start.dateTime) {
-    return 'Orario da definire'
-  }
-
-  const formatter = new Intl.DateTimeFormat('it-IT', {
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: TIME_ZONE,
-  })
-  const startDate = new Date(event.start.dateTime)
-  const start = formatter.format(startDate)
-
-  if (!event.end.dateTime) {
-    return start
-  }
-
-  const endDate = new Date(event.end.dateTime)
-  const dayFormatter = new Intl.DateTimeFormat('en-CA', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    timeZone: TIME_ZONE,
-  })
-
-  if (dayFormatter.format(startDate) === dayFormatter.format(endDate)) {
-    return `${start} – ${formatter.format(endDate)}`
-  }
-
-  const end = new Intl.DateTimeFormat('it-IT', {
-    day: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    month: 'short',
-    timeZone: TIME_ZONE,
-    weekday: 'short',
-  }).format(endDate)
-
-  return `${start} – ${end}`
-}
-
-async function fetchCalendarEvents(
-  calendarId: string,
-  apiKey: string,
-  maxEvents: number,
-  signal: AbortSignal,
-) {
-  const events: GoogleCalendarEvent[] = []
-  let pageToken: string | undefined
-
-  for (let page = 0; page < 10 && events.length < maxEvents; page += 1) {
-    const params = new URLSearchParams({
-      maxResults: String(maxEvents - events.length),
-      orderBy: 'startTime',
-      showDeleted: 'false',
-      singleEvents: 'true',
-      timeMin: new Date().toISOString(),
-      timeZone: TIME_ZONE,
-    })
-
-    if (pageToken) {
-      params.set('pageToken', pageToken)
-    }
-
-    const endpoint = `https://www.googleapis.com/calendar/v3/calendars/${encodeURIComponent(calendarId)}/events?${params}`
-    const response = await fetch(endpoint, {
-      headers: { 'X-Goog-Api-Key': apiKey },
-      signal,
-    })
-
-    if (!response.ok) {
-      throw new Error(`Google Calendar ha risposto con stato ${response.status}`)
-    }
-
-    const data = (await response.json()) as GoogleCalendarResponse
-    events.push(...(data.items ?? []))
-    pageToken = data.nextPageToken
-
-    if (!pageToken) {
-      break
-    }
-  }
-
-  return events.slice(0, maxEvents)
-}
-
-export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5, whatsappUrl, telegramUrl }: CalendarEventsProps) {
-  const apiKey = import.meta.env.VITE_GOOGLE_CALENDAR_API_KEY
-  const [events, setEvents] = useState<GoogleCalendarEvent[]>([])
-  const [status, setStatus] = useState<'loading' | 'ready' | 'error'>(apiKey ? 'loading' : 'error')
-
-  useEffect(() => {
-    if (!apiKey) {
-      return
-    }
-
-    const controller = new AbortController()
-
-    fetchCalendarEvents(calendarId, apiKey, maxEvents, controller.signal)
-      .then((items) => {
-        setEvents(items)
-        setStatus('ready')
-      })
-      .catch((error: unknown) => {
-        if (error instanceof DOMException && error.name === 'AbortError') {
-          return
-        }
-
-        setStatus('error')
-      })
-
-    return () => controller.abort()
-  }, [apiKey, calendarId, maxEvents])
-
+export function CalendarEvents({ events, status, now }: CalendarState) {
+  const [expanded, setExpanded] = useState(false)
+  const visible = expanded ? events : events.slice(0, 5)
   if (status === 'loading') {
     return (
       <div className="calendar-events-region" aria-busy="true" aria-live="polite">
@@ -272,7 +74,7 @@ export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5, whatsap
               ? 'Puoi consultare gli appuntamenti direttamente su Google Calendar.'
               : 'Le prossime lezioni e gli eventi compariranno qui automaticamente.'}
           </p>
-          <a href={calendarUrl} target="_blank" rel="noreferrer">
+          <a href={CALENDAR_URL} target="_blank" rel="noreferrer">
             Apri Google Calendar
             <Icon name="external" />
           </a>
@@ -283,47 +85,44 @@ export function CalendarEvents({ calendarId, calendarUrl, maxEvents = 5, whatsap
 
   return (
     <div className="calendar-events-region" aria-live="polite">
-      <ol className="calendar-events" aria-label={`Prossimi ${events.length} appuntamenti`}>
-        {events.map((event, index) => {
+      <ol className="calendar-events" aria-label="Prossimi appuntamenti">
+        {visible.map((event) => {
           const date = getDateParts(event)
-          const isNext = index === 0
-          const trialUrl = whatsappUrl && isFridayF1(event) ? buildTrialUrl(whatsappUrl, event) : null
-
+          const trial = isTrial(event, now)
+          const title = eventTitle(event)
           return (
-            <li className={`calendar-event${isNext ? ' calendar-event-next' : ''}`} key={event.id}>
+            <li className={trial ? 'calendar-event calendar-event-trial' : 'calendar-event'} key={event.id}>
               <time className="calendar-event-date" dateTime={event.start.dateTime ?? event.start.date}>
                 <span>{date.month}</span>
                 <strong>{date.day}</strong>
                 <span>{date.weekday}</span>
               </time>
               <div className="calendar-event-copy">
-                {isNext ? <span className="calendar-event-next-label">Prossimo appuntamento</span> : null}
+                {trial && <span className="calendar-event-label">Prova per principianti</span>}
                 <span className="calendar-event-time">{getEventTime(event)}</span>
-                <h3>{event.summary ?? 'Evento Ordine delle Onde'}</h3>
-                {event.location ? <p>{event.location}</p> : null}
-                {trialUrl && telegramUrl ? (
-                  <ContactCta
-                    label="Prenota una lezione di prova"
-                    whatsappUrl={trialUrl}
-                    telegramUrl={telegramUrl}
-                    toggleClassName="calendar-event-cta"
-                    leadIcon={null}
-                  />
-                ) : null}
+                <h3>{title}</h3>
+                {event.location && <p>{event.location}</p>}
               </div>
               <a
                 className="calendar-event-link"
-                href={event.htmlLink ?? calendarUrl}
+                href={event.htmlLink ?? CALENDAR_URL}
                 target="_blank"
                 rel="noreferrer"
-                aria-label={`Apri ${event.summary ?? 'evento'} in Google Calendar`}
+                aria-label={`Apri ${title} del ${date.day} ${date.month} in Google Calendar`}
               >
                 <Icon name="external" />
               </a>
+              {trial && <ContactCta label="Richiedi la prova" event={event} toggleClassName="button button-primary calendar-event-cta" />}
             </li>
           )
         })}
       </ol>
+      {events.length > 5 && (
+        <button type="button" className="calendar-more" aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+          {expanded ? 'Mostra solo i prossimi 5' : 'Altri appuntamenti'}
+          <Icon name="chevron" />
+        </button>
+      )}
     </div>
   )
 }

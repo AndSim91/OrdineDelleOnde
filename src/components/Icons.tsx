@@ -12,6 +12,8 @@ export type IconName =
   | 'map'
   | 'menu'
   | 'people'
+  | 'pause'
+  | 'play'
   | 'saber'
   | 'telegram'
   | 'whatsapp'
@@ -32,6 +34,8 @@ export function Icon({ name, ...props }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" {...props}>
       <g {...common}>
+        {name === 'play' && <path d="M7 4v16l13-8z" fill="currentColor" />}
+        {name === 'pause' && <path d="M8 5v14M16 5v14" strokeWidth="4" />}
         {name === 'arrow' ? (
           <>
             <path d="M4 12h15" />

@@ -1,23 +1,17 @@
-import { useMemo } from 'react'
+import { useLayoutEffect, useMemo } from 'react'
 import { AutoplayVideo } from './components/AutoplayVideo'
-import { CalendarEvents } from './components/CalendarEvents'
+import { CALENDAR_URL, contactLinks } from './calendar'
+import { useSchoolCalendar } from './useSchoolCalendar'
+import { Courses, Questions } from './components/PracticalInfo'
+import { CalendarEvents, NextTrial } from './components/CalendarEvents'
 import { ContactCta } from './components/ContactCta'
 import { Header } from './components/Header'
 import { Icon } from './components/Icons'
 
-const WHATSAPP_URL =
-  'https://wa.me/393200809640?text=Ciao%21%20Ho%20visto%20il%20sito%20di%20Ludosport%20Genova%20e%20vorrei%20chiedervi%20informazioni%20riguardanti%20i%20corsi.'
 const TELEGRAM_CHANNEL_URL = 'https://t.me/lsonde'
-const TELEGRAM_CONTACT_URL = 'https://t.me/anderopoli'
-
-const GOOGLE_CALENDAR_URL =
-  'https://calendar.google.com/calendar?cid=bHVkb3Nwb3J0LmdlQGdtYWlsLmNvbQ'
-
-const GOOGLE_CALENDAR_ID = 'ludosport.ge@gmail.com'
-
 const NETWORK_FACTS = [
-  ['2006', 'Anno di nascita di Ludosport a Milano'],
-  ['12', 'Nazioni con accademie Ludosport attive'],
+  ['2006', 'Anno di nascita di LudoSport a Milano'],
+  ['12', 'Nazioni con accademie LudoSport attive'],
   ['2.000+', 'Praticanti in tutto il mondo'],
 ] as const
 
@@ -106,6 +100,21 @@ function buildGalleryTiles(): GalleryTile[] {
 
 function App() {
   const galleryTiles = useMemo(buildGalleryTiles, [])
+  const calendar = useSchoolCalendar()
+
+  // Il browser può cercare la sezione prima che React l'abbia inserita nella pagina.
+  useLayoutEffect(() => {
+    const target = document.getElementById(window.location.hash.slice(1))
+    if (!target) return
+    const align = () => target.scrollIntoView({ behavior: 'instant' })
+    align()
+    const initialY = window.scrollY
+    let cancelled = false
+    void document.fonts.ready.then(() => {
+      if (!cancelled && Math.abs(window.scrollY - initialY) < 2) align()
+    })
+    return () => { cancelled = true }
+  }, [])
 
   return (
     <>
@@ -113,164 +122,50 @@ function App() {
 
       <main>
         <section className="hero" id="top">
-          <div className="hero-media" aria-label="Lezione della scuola LudoSport di Genova">
-            <video
-              className="hero-video"
-              src="/assets/videos/promo-ludosport.mp4"
-              autoPlay
-              muted
-              loop
-              playsInline
-              aria-hidden="true"
-              tabIndex={-1}
-            />
-          </div>
-
+          <AutoplayVideo
+            variant="hero"
+            src="/assets/videos/prova-genova.mp4"
+            poster="/assets/photos/duello-notturno.jpg"
+            title="LudoSport in azione"
+          />
           <div className="shell hero-content">
             <div className="hero-copy">
-              <h1>
-                Light Saber Combat.
-                <span>A Genova.</span>
-              </h1>
+              <h1>Light Saber<br />Combat.<span>A Genova.</span></h1>
               <p>
-                Una vera scherma con la spada luminosa: tecniche codificate, competizioni internazionali ed una
-                comunità aperta a tutti.
+                Vieni a provare la scherma con la spada luminosa all’Ordine delle Onde,
+                la scuola LudoSport di Genova.
               </p>
               <div className="hero-actions">
-                <ContactCta label="Prenota una prova" whatsappUrl={WHATSAPP_URL} telegramUrl={TELEGRAM_CONTACT_URL} leadIcon={null} />
+                <ContactCta label="Prenota una prova" event={calendar.nextTrial} />
+                <a className="text-link" href="#corsi">Vedi corsi e sedi <Icon name="arrow" /></a>
               </div>
-              <p className="hero-micro">Lezioni di prova gratuite · Nessuna esperienza richiesta · Dai 13 anni in su</p>
-              <p className="hero-facts">
-                <span>
-                  <strong>Uno Sport Internazionale</strong> nato in Italia
-                </span>
-              </p>
-              <ul className="hero-flags" aria-label="Paesi in cui è presente LudoSport">
-                <li><img src="https://flagcdn.com/w80/it.png" alt="Italia" title="Italia" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/es.png" alt="Spagna" title="Spagna" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/us.png" alt="Stati Uniti" title="Stati Uniti" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/fr.png" alt="Francia" title="Francia" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/gb.png" alt="Regno Unito" title="Regno Unito" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/se.png" alt="Svezia" title="Svezia" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/de.png" alt="Germania" title="Germania" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/nl.png" alt="Paesi Bassi" title="Paesi Bassi" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/ie.png" alt="Irlanda" title="Irlanda" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/jp.png" alt="Giappone" title="Giappone" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/cz.png" alt="Repubblica Ceca" title="Repubblica Ceca" loading="lazy" /></li>
-                <li><img src="https://flagcdn.com/w80/ca.png" alt="Canada" title="Canada" loading="lazy" /></li>
-              </ul>
-              <a
-                className="hero-social"
-                href="https://www.instagram.com/ludosport.onde/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Icon name="instagram" /> Seguici su Instagram · @ludosport.onde
-              </a>
-            </div>
-          </div>
-          <div className="hero-marquee" aria-hidden="true">
-            <div className="hero-marquee-track">
-              <span>Ordine delle Onde · Light Saber Combat · Genova ·&nbsp;</span>
-              <span>Ordine delle Onde · Light Saber Combat · Genova ·&nbsp;</span>
-              <span>Ordine delle Onde · Light Saber Combat · Genova ·&nbsp;</span>
-              <span>Ordine delle Onde · Light Saber Combat · Genova ·&nbsp;</span>
+              <p className="hero-micro">Prova gratuita · Dai 13 anni · Nessuna esperienza richiesta</p>
             </div>
           </div>
         </section>
 
-        <section className="school section-light" id="scuola">
-          <div className="shell school-grid">
-            <div className="school-photo">
-              <img
-                src="/assets/photos/prove-ludosport-genova.jpg"
-                alt="Fedozzi, istruttore LudoSport, di spalle durante una lezione a Genova"
-                loading="lazy"
-              />
-            </div>
-
-            <div className="school-copy">
-              <span className="section-number">01 · La scuola</span>
-              <h2>
-                Ordine delle <em>Onde</em>
-              </h2>
-              <p className="school-lead">
-                La scuola LudoSport di Genova, parte dell’Accademia LudoSport Alpha.
-              </p>
-              <p>
-                Il nome dell’Ordine richiama il mare di Genova, la nostra città.
-              </p>
-              <p>
-                In palestra ci si allena in gruppo e si compete nei duelli. Ma vincere un combattimento non è la cosa
-                più importante: contano la tecnica, la correttezza e aiutare chi hai davanti a migliorare.
-              </p>
-              <a
-                className="text-link text-link-dark"
-                href="https://ludosportplus.com/school-profile/ludosport-genova-ordine-delle-onde"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Profilo ufficiale della scuola
-                <Icon name="external" />
-              </a>
-            </div>
-          </div>
-        </section>
-
-        <section className="photo-band photo-band-sep" aria-label="Lezione LudoSport in palestra">
-          <video
-            src="/assets/videos/banda-lezione.mp4"
-            poster="/assets/videos/banda-lezione-poster.jpg"
-            autoPlay
-            muted
-            loop
-            playsInline
-            aria-label="Video di una lezione LudoSport in palestra: gli atleti si allenano con le spade luminose"
-          />
-          <div className="photo-band-overlay" aria-hidden="true" />
-          <div className="shell photo-band-content">
-            <h2>
-              Nel cuore di <em>Genova.</em>
-            </h2>
-            <p>Una comunità sportiva aperta a tutti, senza categorie né distinzioni.</p>
-          </div>
-        </section>
+        <NextTrial event={calendar.nextTrial} loading={calendar.status === 'loading'} />
 
         <section className="sport section-light" id="sport">
           <div className="shell sport-grid">
             <div className="sport-copy">
-              <span className="section-number">02 · Lo sport</span>
+              <span className="section-number">01 · Lo sport</span>
               <h2>
                 Cos’è il <em>Light Saber Combat</em>
               </h2>
               <p className="school-lead">
-                Abbiamo tutti visto almeno una volta fantastiche coreografie con le spade laser, sul piccolo e sul
-                grande schermo. Ma come si può usare una spada laser in un vero confronto sportivo, non
-                coreografato? Da questa semplice domanda nasce LudoSport: tecniche codificate, progressione
-                didattica, regole strutturate, valori fondativi e competizioni di livello nazionale ed
-                internazionale!
+                Due persone, una spada luminosa a testa e un duello in cui ogni movimento dipende da chi hai davanti.
               </p>
               <p>
-                Veri duelli, regolamenti e arbitraggio. L’autodichiarazione è un principio fondante del nostro sport
-                dove tecnica, controllo e correttezza fanno parte dello stesso confronto. Le sette Forme nascono
-                ispirandosi alle discipline di scherma reali e le adattano alla light saber, nel sistema creato dai
-                Maestri Fondatori.
+                In LudoSport impari a muoverti, a controllare i colpi e a riconoscere quelli ricevuti.
+                Si parte dalla Forma 1 e si cresce insieme ai compagni, con regole comuni in tutte le accademie.
               </p>
               <p>
-                Puoi praticarlo per divertirti assieme agli amici e tenerti in forma, oppure entrare nel circuito
-                agonistico, con tornei e classifiche nazionali e internazionali. Divisa e progressione didattica
-                sono identici in ogni accademia seguendo il motto: One Name, One Sky.
+                Puoi allenarti per stare in forma e divertirti, oppure partecipare ai tornei nazionali e internazionali.
               </p>
               <div className="sport-cta">
-                <ContactCta label="Prenota la prova gratuita" whatsappUrl={WHATSAPP_URL} telegramUrl={TELEGRAM_CONTACT_URL} />
-                <a
-                  className="button button-black"
-                  href="https://www.instagram.com/ludosport.onde/"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Icon name="instagram" /> Seguici su Instagram
-                </a>
+                <a className="text-link text-link-dark" href="#forme">Le sette Forme <Icon name="arrow" /></a>
+                <a className="text-link text-link-dark" href="#ludosport">Il network <Icon name="arrow" /></a>
               </div>
             </div>
 
@@ -330,15 +225,76 @@ function App() {
           </div>
         </section>
 
-        <section className="trial">
+        <section className="school section-light" id="scuola">
+          <div className="shell school-grid">
+            <div className="school-photo">
+              <img
+                src="/assets/photos/prove-ludosport-genova.jpg"
+                alt="Fedozzi, istruttore LudoSport, di spalle durante una lezione a Genova"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="school-copy">
+              <span className="section-number">02 · La scuola</span>
+              <h2>
+                Ordine delle <em>Onde</em>
+              </h2>
+              <p className="school-lead">
+                La scuola LudoSport di Genova, parte dell’Accademia LudoSport Alpha.
+              </p>
+              <p>
+                Il nome dell’Ordine richiama il mare di Genova, la nostra città.
+              </p>
+              <p>
+                In palestra ci si allena in gruppo e si compete nei duelli. Ma vincere un combattimento non è la cosa
+                più importante: contano la tecnica, la correttezza e aiutare chi hai davanti a migliorare.
+              </p>
+              <p>
+                <strong>Andrea Ungaro</strong> è il referente della sede di Genova.
+                Scrivigli per concordare la tua prima lezione e conoscere il gruppo.
+              </p>
+              <a
+                className="text-link text-link-dark"
+                href="https://ludosportplus.com/school-profile/ludosport-genova-ordine-delle-onde"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Profilo ufficiale della scuola
+                <Icon name="external" />
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <section className="photo-band photo-band-sep" aria-label="Lezione LudoSport in palestra">
+          <AutoplayVideo
+            variant="band"
+            src="/assets/videos/banda-lezione.mp4"
+            poster="/assets/videos/banda-lezione-poster.jpg"
+            title="Lezione in palestra a Genova"
+          />
+          <div className="photo-band-overlay" aria-hidden="true" />
+          <div className="shell photo-band-content">
+            <h2>
+              Nel cuore di <em>Genova.</em>
+            </h2>
+            <p>Una comunità sportiva aperta a tutti, senza categorie né distinzioni.</p>
+          </div>
+        </section>
+
+        <Courses events={calendar.events} now={calendar.now} />
+
+        <section className="trial" id="prima-lezione">
           <div className="shell">
-            <div className="trial-grid" id="corsi">
+            <div className="trial-grid">
               <div className="section-heading section-heading-dark">
-                <span className="section-number">03 · Prima lezione</span>
+                <span className="section-number">04 · Prima lezione</span>
                 <h2>
                   Provare LudoSport <em>è facile</em>
                 </h2>
-                <p>Scrivici per prenotare una lezione di prova gratuita!</p>
+                <p>La prima lezione è gratuita. Scegli come contattarci e attendi la conferma della scuola.</p>
+                <ContactCta label="Richiedi la prova" event={calendar.nextTrial} />
               </div>
 
               <ol className="trial-steps">
@@ -346,7 +302,7 @@ function App() {
                   <span>01</span>
                   <div>
                     <strong>Contattaci</strong>
-                    <p>WhatsApp, Instagram o email: chiedi quando puoi provare o iniziare il prossimo corso.</p>
+                    <p>Scrivici su WhatsApp o Telegram. Ti confermiamo la data e la palestra.</p>
                   </div>
                 </li>
                 <li>
@@ -360,15 +316,10 @@ function App() {
                   <span>03</span>
                   <div>
                     <strong>Divertiti!</strong>
-                    <p>Non serve conoscere la scherma o avere esperienza: parti dalle basi e impari un passo alla volta.</p>
+                    <p>Parti dalle basi insieme al gruppo. Puoi provare anche se non hai mai praticato scherma.</p>
                   </div>
                 </li>
               </ol>
-            </div>
-
-            <div className="trial-cta">
-              <p>Vuoi provare con noi?</p>
-              <ContactCta label="Prenota la prova gratuita" whatsappUrl={WHATSAPP_URL} telegramUrl={TELEGRAM_CONTACT_URL} />
             </div>
           </div>
         </section>
@@ -376,50 +327,80 @@ function App() {
         <section className="schedule section-light" id="calendario">
           <div className="shell schedule-grid">
             <div className="section-heading">
-              <span className="section-number">04 · Calendario</span>
+              <span className="section-number">05 · Calendario</span>
               <h2>
-                Lezioni ed eventi <em>in calendario</em>
+                Lezioni <em>ed eventi</em>
               </h2>
               <p>
-                Le prossime lezioni e gli eventi della scuola.
+                {calendar.nextTrial
+                  ? 'Se inizi da zero, cerca gli appuntamenti in evidenza per principianti.'
+                  : 'Per la tua prima lezione, scrivici e concordiamo una data insieme.'}
               </p>
+              <a className="text-link text-link-dark" href="#prova">
+                {calendar.nextTrial ? 'Vai alla prossima prova' : 'Chiedi le date'} <Icon name="arrow" />
+              </a>
             </div>
 
             <div className="calendar-panel">
               <div className="calendar-panel-head">
                 <div>
-                  <span>Calendario live</span>
-                  <strong>Aggiornato automaticamente</strong>
+                  <span>Google Calendar</span>
+                  <strong>{calendar.status === 'ready' ? 'Prossimi appuntamenti' : 'Calendario della scuola'}</strong>
                 </div>
-                <a href={GOOGLE_CALENDAR_URL} target="_blank" rel="noreferrer">
+                <a href={CALENDAR_URL} target="_blank" rel="noreferrer">
                   Apri in Google Calendar
                   <Icon name="external" />
                 </a>
               </div>
-              <CalendarEvents
-                calendarId={GOOGLE_CALENDAR_ID}
-                calendarUrl={GOOGLE_CALENDAR_URL}
-                maxEvents={5}
-                whatsappUrl={WHATSAPP_URL}
-                telegramUrl={TELEGRAM_CONTACT_URL}
-              />
+              <CalendarEvents {...calendar} />
             </div>
+          </div>
+        </section>
 
-            <div className="gyms">
-              <h3>Dove ci alleniamo</h3>
-              <div className="gyms-grid">
-                <article className="gym-card">
-                  <strong>PalaGym Assarotti</strong>
-                  <span>Via San Bartolomeo degli Armeni, 1 · 16122 Genova</span>
-                  <p>Le forme avanzate</p>
-                </article>
-                <article className="gym-card">
-                  <strong>Ardita Club Genova 2</strong>
-                  <span>Via Angelo Carrara, 160 · 16147 Genova</span>
-                  <p>Forma 1 per principianti e Forma 3 doppie spade</p>
-                </article>
-              </div>
+        <section className="social-band" aria-label="Seguici sui social">
+          <div className="shell social-band-inner">
+            <div>
+              <span>Seguici</span>
+              <h2>Le Onde in azione.</h2>
+              <p>Duelli, allenamenti ed eventi.</p>
             </div>
+            <div className="social-band-links">
+              <a
+                className="button button-primary"
+                href="https://www.instagram.com/ludosport.onde/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Icon name="instagram" /> Instagram · @ludosport.onde
+              </a>
+              <a className="button button-outline-light" href={contactLinks().whatsapp} target="_blank" rel="noreferrer">
+                <Icon name="whatsapp" /> Scrivici su WhatsApp
+              </a>
+              <a
+                className="button button-outline-light"
+                href={TELEGRAM_CHANNEL_URL}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <Icon name="telegram" /> Canale Telegram · @lsonde
+              </a>
+            </div>
+          </div>
+          <div className="shell social-gallery">
+            {galleryTiles.map((tile) =>
+              tile.kind === 'photo' ? (
+                <a key={tile.item.src} href={tile.item.href} target="_blank" rel="noreferrer">
+                  <img src={tile.item.src} alt={tile.item.alt} loading="lazy" />
+                </a>
+              ) : (
+                <AutoplayVideo
+                  key={tile.item.src}
+                  src={tile.item.src}
+                  poster={tile.item.poster}
+                  title={tile.item.title}
+                />
+              ),
+            )}
           </div>
         </section>
 
@@ -436,7 +417,7 @@ function App() {
             </h2>
             <p>Scuole, atleti e istruttori condividono lo stesso sistema codificato in tutto il mondo. Anche qui a Genova.</p>
             <div className="photo-band-cta">
-              <ContactCta label="Prenota la prova gratuita" whatsappUrl={WHATSAPP_URL} telegramUrl={TELEGRAM_CONTACT_URL} menuUp />
+              <ContactCta label="Prenota la prova gratuita" event={calendar.nextTrial} />
               <a
                 className="button button-outline-light"
                 href="https://www.instagram.com/ludosport.onde/"
@@ -452,13 +433,27 @@ function App() {
         <section className="network section-light" id="ludosport">
           <div className="shell network-grid">
             <div className="section-heading">
-              <span className="section-number">05 · Il network</span>
+              <span className="section-number">06 · Il network</span>
               <h2>
                 Nato in Italia <em>Praticato in tutto il mondo</em>
               </h2>
               <p>
                 Uno sport nato in Italia, con accademie in tutto il mondo.
               </p>
+              <ul className="network-flags" aria-label="Paesi in cui è presente LudoSport">
+                <li><img src="https://flagcdn.com/w80/it.png" alt="Italia" title="Italia" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/es.png" alt="Spagna" title="Spagna" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/us.png" alt="Stati Uniti" title="Stati Uniti" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/fr.png" alt="Francia" title="Francia" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/gb.png" alt="Regno Unito" title="Regno Unito" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/se.png" alt="Svezia" title="Svezia" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/de.png" alt="Germania" title="Germania" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/nl.png" alt="Paesi Bassi" title="Paesi Bassi" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/ie.png" alt="Irlanda" title="Irlanda" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/jp.png" alt="Giappone" title="Giappone" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/cz.png" alt="Repubblica Ceca" title="Repubblica Ceca" loading="lazy" /></li>
+                <li><img src="https://flagcdn.com/w80/ca.png" alt="Canada" title="Canada" loading="lazy" /></li>
+              </ul>
               <div className="network-links">
                 <a href="https://www.ludosport.net/Learning-Path.html" target="_blank" rel="noreferrer">
                   Percorso didattico <Icon name="external" />
@@ -491,7 +486,7 @@ function App() {
         <section className="forms section-light" id="forme">
           <div className="shell">
             <div className="section-heading">
-              <span className="section-number">06 · Forme e armi</span>
+              <span className="section-number">07 · Forme e armi</span>
               <h2>
                 7 Forme. <em>3 Armi.</em>
               </h2>
@@ -534,7 +529,7 @@ function App() {
                 gratuita!
               </p>
               <div className="forms-cta-actions">
-                <ContactCta label="Scrivici" whatsappUrl={WHATSAPP_URL} telegramUrl={TELEGRAM_CONTACT_URL} />
+                <ContactCta label="Scrivici" event={calendar.nextTrial} />
                 <a
                   className="button button-black"
                   href="https://www.instagram.com/ludosport.onde/"
@@ -582,56 +577,10 @@ function App() {
           </div>
         </section>
 
-        <section className="social-band" aria-label="Seguici sui social">
-          <div className="shell social-band-inner">
-            <div>
-              <span>Seguici</span>
-              <h2>Le Onde in azione.</h2>
-              <p>Duelli, allenamenti ed eventi.</p>
-            </div>
-            <div className="social-band-links">
-              <a
-                className="button button-primary"
-                href="https://www.instagram.com/ludosport.onde/"
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Icon name="instagram" /> Instagram · @ludosport.onde
-              </a>
-              <a className="button button-outline-light" href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-                <Icon name="whatsapp" /> Scrivici su WhatsApp
-              </a>
-              <a
-                className="button button-outline-light"
-                href={TELEGRAM_CHANNEL_URL}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Icon name="telegram" /> Canale Telegram · @lsonde
-              </a>
-            </div>
-          </div>
-          <div className="shell social-gallery">
-            {galleryTiles.map((tile) =>
-              tile.kind === 'photo' ? (
-                <a key={tile.item.src} href={tile.item.href} target="_blank" rel="noreferrer">
-                  <img src={tile.item.src} alt={tile.item.alt} loading="lazy" />
-                </a>
-              ) : (
-                <AutoplayVideo
-                  key={tile.item.src}
-                  src={tile.item.src}
-                  poster={tile.item.poster}
-                  title={tile.item.title}
-                />
-              ),
-            )}
-          </div>
-        </section>
-
+        <Questions />
       </main>
 
-      <footer className="site-footer">
+      <footer className="site-footer" id="contatti">
         <div className="shell footer-top">
           <div className="footer-brand">
             <img src="/assets/brand/logo-ordine.svg" alt="" />

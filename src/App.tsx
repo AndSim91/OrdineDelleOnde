@@ -1,4 +1,4 @@
-import { useLayoutEffect, useMemo } from 'react'
+import { type CSSProperties, useLayoutEffect, useMemo } from 'react'
 import { AutoplayVideo } from './components/AutoplayVideo'
 import { CALENDAR_URL, contactLinks } from './calendar'
 import { useSchoolCalendar } from './useSchoolCalendar'
@@ -7,6 +7,7 @@ import { CalendarEvents, NextTrial } from './components/CalendarEvents'
 import { ContactCta } from './components/ContactCta'
 import { Header } from './components/Header'
 import { Icon } from './components/Icons'
+import { WeaponIllustration } from './components/WeaponIllustration'
 
 const TELEGRAM_CHANNEL_URL = 'https://t.me/lsonde'
 const NETWORK_FACTS = [
@@ -15,20 +16,21 @@ const NETWORK_FACTS = [
   ['2.000+', 'Praticanti in tutto il mondo'],
 ] as const
 
+// Loghi originali di LudoSport Italia: https://www.italia.ludosport.net/wp-content/uploads/2026/09/
 const FORMS = [
-  { number: '1', name: 'Forma 1', trait: 'Equilibrata', desc: 'La base di tutto: equilibrio, controllo e precisione.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form1.png' },
-  { number: '2', name: 'Forma 2', trait: 'Esplosiva', desc: 'Attacchi rapidi e diretti, con potenza esplosiva.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form2.png' },
-  { number: '3', name: 'Forma 3', trait: 'Ingannevole', desc: 'Finte e inganni: colpisci dove l’avversario non ti aspetta.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form3.png' },
-  { number: '4', name: 'Forma 4', trait: 'Imprevedibile', desc: 'Cambi di ritmo e traiettorie imprevedibili.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form4.png' },
-  { number: '5', name: 'Forma 5', trait: 'Minacciosa', desc: 'Pressione costante e massimo controllo dell’arena.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form5.png' },
-  { number: '6', name: 'Forma 6', trait: 'Sofisticata', desc: 'Colpi misurati, eleganti e precisi.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form6.png' },
-  { number: '7', name: 'Forma 7', trait: 'Aggressiva', desc: 'Offensività totale, senza lasciare respiro all’avversario.', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Form7.png' },
+  { number: '1', name: 'Forma 1', trait: 'Equilibrata', desc: 'La base di tutto: equilibrio, controllo e precisione.', logo: '/assets/forme/Form1.png' },
+  { number: '2', name: 'Forma 2', trait: 'Esplosiva', desc: 'Attacchi rapidi e diretti, con potenza esplosiva.', logo: '/assets/forme/Form2.png' },
+  { number: '3', name: 'Forma 3', trait: 'Ingannevole', desc: 'Finte e inganni: colpisci dove l’avversario non ti aspetta.', logo: '/assets/forme/Form3.png' },
+  { number: '4', name: 'Forma 4', trait: 'Imprevedibile', desc: 'Cambi di ritmo e traiettorie imprevedibili.', logo: '/assets/forme/Form4.png' },
+  { number: '5', name: 'Forma 5', trait: 'Minacciosa', desc: 'Pressione costante e massimo controllo dell’arena.', logo: '/assets/forme/Form5.png' },
+  { number: '6', name: 'Forma 6', trait: 'Sofisticata', desc: 'Colpi misurati, eleganti e precisi.', logo: '/assets/forme/Form6.png' },
+  { number: '7', name: 'Forma 7', trait: 'Aggressiva', desc: 'Offensività totale, senza lasciare respiro all’avversario.', logo: '/assets/forme/Form7.png' },
 ] as const
 
 const WEAPONS = [
-  { name: 'Spada lunga', detail: 'La classica, a una mano', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Long.png' },
-  { name: 'Doppia spada corta', detail: 'Due lame, una per mano', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Dual.png' },
-  { name: 'Saberstaff', detail: 'Spada a due lame', logo: 'https://www.italia.ludosport.net/wp-content/uploads/2026/09/Staff.png' },
+  { name: 'Spada lunga', detail: 'La classica, a una mano', logo: '/assets/forme/Long.png', illustration: 'long' },
+  { name: 'Doppia spada corta', detail: 'Due lame, una per mano', logo: '/assets/forme/Dual.png', illustration: 'dual' },
+  { name: 'Saberstaff', detail: 'Spada a due lame', logo: '/assets/forme/Staff.png', illustration: 'staff' },
 ] as const
 
 const VALUES = [
@@ -498,7 +500,11 @@ function App() {
 
             <div className="forms-grid">
               {FORMS.map((form) => (
-                <article className="form-card" key={form.number}>
+                <article
+                  className="form-card"
+                  key={form.number}
+                  style={{ '--form-logo': `url("${form.logo}")` } as CSSProperties}
+                >
                   <span className="form-card-logo">
                     <img src={form.logo} alt="" loading="lazy" />
                   </span>
@@ -516,6 +522,7 @@ function App() {
                   <span className="weapon-card-logo">
                     <img src={weapon.logo} alt="" loading="lazy" />
                   </span>
+                  <WeaponIllustration variant={weapon.illustration} />
                   <strong>{weapon.name}</strong>
                   <span>{weapon.detail}</span>
                 </article>

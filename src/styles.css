@@ -1371,26 +1371,29 @@ a:focus-visible {
 
 .form-card {
   position: relative;
+  isolation: isolate;
   min-height: 168px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   gap: 2px;
-  padding: 20px;
+  padding: 20px 36% 20px min(7%, 20px);
   background: var(--ink);
   color: var(--white);
   overflow: hidden;
 }
 
 .form-card::after {
-  position: absolute;
-  right: -14px;
-  bottom: -38px;
-  width: 120px;
-  height: 120px;
-  border: 1px solid rgba(242, 99, 34, 0.35);
-  border-radius: 50%;
   content: '';
+  position: absolute;
+  z-index: -1;
+  right: 4%;
+  bottom: 14px;
+  width: 30%;
+  aspect-ratio: 1;
+  background: linear-gradient(130deg, rgb(242 99 34 / 0.4), var(--orange));
+  mask: var(--form-logo) center / contain no-repeat;
+  pointer-events: none;
 }
 
 .form-card-number {
@@ -1442,6 +1445,7 @@ a:focus-visible {
   font-weight: 400;
   font-style: normal;
   line-height: 1.45;
+  text-wrap: pretty;
 }
 
 .weapons-grid {
@@ -1452,8 +1456,10 @@ a:focus-visible {
 }
 
 .weapon-card {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
   gap: 4px;
   padding: 12px;
   border: 1px solid var(--ink);
@@ -1461,7 +1467,8 @@ a:focus-visible {
 }
 
 .weapon-card strong {
-  font-size: 0.78rem;
+  margin-top: 8px;
+  font-size: clamp(0.7rem, 3.4vw, 0.78rem);
   font-weight: 900;
   text-transform: uppercase;
 }
@@ -1472,7 +1479,6 @@ a:focus-visible {
   justify-content: center;
   width: 52px;
   height: 52px;
-  margin-bottom: 8px;
   padding: 6px;
   border: 1px solid var(--ink);
   border-radius: 50%;
@@ -1483,6 +1489,12 @@ a:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+
+.weapon-illustration {
+  display: block;
+  width: 100%;
+  max-height: 72px;
 }
 
 .weapon-card span {
@@ -2072,7 +2084,14 @@ a:focus-visible {
   }
 
   .weapon-card {
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: 12px;
     padding: 20px;
+  }
+
+  .weapon-card strong,
+  .weapon-card > span:last-child {
+    grid-column: 1 / -1;
   }
 
   .weapon-card strong {
@@ -2416,15 +2435,25 @@ a:focus-visible {
   }
 
   .form-card {
-    padding: 14px;
+    padding: 14px 14px 66px;
+  }
+
+  .form-card::after {
+    right: 12px;
+    bottom: 10px;
+    width: 48px;
   }
 
   .form-card em, .weapon-card {
     overflow-wrap: anywhere;
   }
 
+  .form-card em {
+    font-size: clamp(0.85rem, 4vw, 0.92rem);
+  }
+
   .weapon-card {
-    padding: 8px;
+    padding: 8px clamp(4px, 10vw - 28px, 8px);
   }
 
   .social-band-links .button {

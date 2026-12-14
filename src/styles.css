@@ -1852,6 +1852,10 @@ a:focus-visible {
   height: auto;
 }
 
+.photo-band-anniversary + .network {
+  scroll-margin-top: 144px;
+}
+
 @media (max-width: 880px) {
   .photo-band-anniversary .photo-band-content {
     padding-bottom: 106px;
@@ -1867,6 +1871,7 @@ a:focus-visible {
 
   .photo-band-anniversary + .network {
     padding-top: 100px;
+    scroll-margin-top: 88px;
   }
 }
 

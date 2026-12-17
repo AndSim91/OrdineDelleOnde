@@ -1,6 +1,6 @@
 import { type CSSProperties, useLayoutEffect, useMemo } from 'react'
 import { AutoplayVideo } from './components/AutoplayVideo'
-import { CALENDAR_URL, contactLinks } from './calendar'
+import { CALENDAR_URL, SCHOOL_EMAIL, contactLinks } from './calendar'
 import { useSchoolCalendar } from './useSchoolCalendar'
 import { Courses, Questions } from './components/PracticalInfo'
 import { CalendarEvents, NextTrial } from './components/CalendarEvents'
@@ -365,7 +365,7 @@ function App() {
                   <span>01</span>
                   <div>
                     <strong>Contattaci</strong>
-                    <p>Scrivici su WhatsApp o Telegram. Ti confermiamo la data e la palestra.</p>
+                    <p>Scrivici su WhatsApp, su Telegram o via email. Ti confermiamo la data e la palestra.</p>
                   </div>
                 </li>
                 <li>
@@ -650,8 +650,8 @@ function App() {
 
           <div className="footer-contact">
             <span className="footer-label">Contatti</span>
-            <a href="mailto:genova@ludosport.net">
-              <Icon name="mail" /> genova@ludosport.net
+            <a href={`mailto:${SCHOOL_EMAIL}`}>
+              <Icon name="mail" /> {SCHOOL_EMAIL}
             </a>
             <a href="tel:+393200809640">
               <Icon name="whatsapp" /> +39 320 0809640

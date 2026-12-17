@@ -60,6 +60,9 @@ export function ContactCta({ label, event, toggleClassName = 'button button-prim
         <a href={links.telegram} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
           <Icon name="telegram" /> Telegram
         </a>
+        <a href={links.email} onClick={() => setOpen(false)}>
+          <Icon name="mail" /> eMail
+        </a>
       </div>
     </div>
   )

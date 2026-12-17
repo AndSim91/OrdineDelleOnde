@@ -23,10 +23,9 @@ Per il QR code usa [ordine-delle-onde.vercel.app/prova](https://ordine-delle-ond
 La pagina mostra la prossima prova e i contatti della scuola. Il collegamento
 `/#prova` continua a portare alla sezione della homepage.
 
-«Preferisco essere ricontattato» prepara una bozza per `genova@ludosport.net`.
-Il visitatore deve inviarla dalla propria app di posta. Se non ha un’app configurata,
-può copiare testo e destinatario. Il sito non registra le richieste e non può
-confermare l’invio. Il posto è confermato solo dopo la risposta della scuola.
+In tutti i menu di prenotazione, «eMail» apre una bozza per `genova@ludosport.net`
+nell’app di posta del visitatore, senza chiedere nome o telefono. Il visitatore
+deve inviarla dall’app. Il sito non registra le richieste.
 
 ## Eventi da Google Calendar
 
@@ -51,7 +50,9 @@ scrivere alla scuola senza una data preselezionata.
 - Quando non si accettano prove, inserisci `[no prova]`. Questa indicazione ha la precedenza.
 - Indica l’ora di inizio e il luogo. Gli eventi già iniziati e quelli di un’intera giornata non sono proposti come prove.
 
-Il sito usa l’ora italiana e prepara la stessa richiesta su WhatsApp e Telegram.
+Il sito prepara la stessa richiesta per WhatsApp, Telegram ed eMail. Dal calendario
+usa la data e l’ora italiana della prova scelta, dagli altri pulsanti quelle della
+prossima prova. Se non c’è una data, il messaggio chiede quando si può partecipare.
 Per confermare un posto serve la risposta della scuola. I collegamenti da condividere sono
 [`#prova`](https://ordine-delle-onde.vercel.app/#prova),
 [`#corsi`](https://ordine-delle-onde.vercel.app/#corsi) e

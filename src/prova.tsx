@@ -1,8 +1,7 @@
-import { StrictMode, useState } from 'react'
+import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { getEventTime, trialDay } from './calendar'
 import { AutoplayVideo } from './components/AutoplayVideo'
-import { CallbackDialog } from './components/CallbackDialog'
 import { ContactCta } from './components/ContactCta'
 import { Icon } from './components/Icons'
 import { useSchoolCalendar } from './useSchoolCalendar'
@@ -12,7 +11,7 @@ import './prova.css'
 const questions = [
   ['Cosa devo portare?', 'Abiti comodi e scarpe da palestra. Per la lezione ti prestiamo una delle spade della scuola.'],
   ['Posso iniziare da zero?', 'Sì, dai 13 anni puoi iniziare con la Forma 1, il corso per principianti. Non serve aver già praticato scherma.'],
-  ['Come confermo il mio posto?', 'Scrivici su WhatsApp o Telegram, oppure chiedi di essere ricontattato. Il posto è confermato quando ricevi la risposta della scuola.'],
+  ['Come confermo il mio posto?', 'Scrivici su WhatsApp, su Telegram o via email. Il posto è confermato quando ricevi la risposta della scuola.'],
   ['E se quel giorno non posso?', 'Scrivici indicando quando sei disponibile. Cercheremo insieme un’altra data.'],
 ]
 
@@ -33,7 +32,6 @@ function TrialLocation({ location }: { location?: string }) {
 
 function TrialPage() {
   const { nextTrial, status } = useSchoolCalendar()
-  const [callbackOpen, setCallbackOpen] = useState(false)
   const loading = status === 'loading'
 
   return (
@@ -53,7 +51,6 @@ function TrialPage() {
               src="/assets/videos/prova-eventi.mp4"
               poster="/assets/videos/prova-eventi.webp"
               title="Duelli di LudoSport"
-              suspended={callbackOpen}
             />
             <div className="event-copy">
               <h1>Prova LudoSport <span>a Genova!</span></h1>
@@ -79,9 +76,6 @@ function TrialPage() {
               )}
             </div>
             <ContactCta label="Prenota una prova gratuita" event={nextTrial} toggleClassName="button button-black" preferAbove />
-            <button type="button" className="event-callback" onClick={() => setCallbackOpen(true)}>
-              <span>Preferisco essere ricontattato</span><Icon name="arrow" />
-            </button>
           </section>
         </div>
         <section className="event-questions">
@@ -96,7 +90,6 @@ function TrialPage() {
           </div>
         </section>
       </main>
-      {callbackOpen && <CallbackDialog onClose={() => setCallbackOpen(false)} />}
     </div>
   )
 }

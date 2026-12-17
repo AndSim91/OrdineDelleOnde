@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
-    "test": "node --test tests/calendar.test.mjs tests/callback.test.mjs",
+    "test": "node --test tests/calendar.test.mjs",
     "typecheck": "tsc -b --pretty false"
   },
   "dependencies": {

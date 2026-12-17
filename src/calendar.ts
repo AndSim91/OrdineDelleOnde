@@ -20,6 +20,7 @@ type GoogleCalendarResponse = {
 }
 
 export const CALENDAR_URL = 'https://calendar.google.com/calendar?cid=bHVkb3Nwb3J0LmdlQGdtYWlsLmNvbQ'
+export const SCHOOL_EMAIL = 'genova@ludosport.net'
 const CALENDAR_ID = 'ludosport.ge@gmail.com'
 const TIME_ZONE = 'Europe/Rome'
 const trialTag = /\[prova\]/i
@@ -62,9 +63,11 @@ export function contactLinks(event?: GoogleCalendarEvent) {
     ? `Ciao! Vorrei fare una prova gratuita di LudoSport a Genova ${trialDay(event).toLowerCase()} alle ${startTime.format(getEventStart(event)!)}. C’è ancora posto?`
     : 'Ciao! Vorrei fare una prova gratuita di LudoSport a Genova. Quando posso venire?'
   const text = encodeURIComponent(message)
+  const subject = encodeURIComponent('Prova gratuita LudoSport Genova')
   return {
     whatsapp: `https://wa.me/393200809640?text=${text}`,
     telegram: `https://t.me/anderopoli?text=${text}`,
+    email: `mailto:${SCHOOL_EMAIL}?subject=${subject}&body=${text}`,
   }
 }
 

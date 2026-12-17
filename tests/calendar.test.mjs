@@ -48,15 +48,22 @@ test('non invita a prove già iniziate, eliminate o senza un orario preciso', ()
   assert.equal(isTrial({ ...friday, status: 'cancelled' }, now), false)
 })
 
-test('WhatsApp e Telegram ricevono la stessa bozza e richiedono conferma', () => {
+test('WhatsApp, Telegram ed eMail propongono la stessa richiesta con o senza data', () => {
   for (const event of [friday, undefined]) {
     const links = contactLinks(event)
     const wa = new URL(links.whatsapp)
     const tg = new URL(links.telegram)
+    const email = new URL(links.email)
     assert.equal(wa.hostname, 'wa.me')
     assert.equal(tg.pathname, '/anderopoli')
+    assert.equal(email.protocol, 'mailto:')
+    assert.equal(email.pathname, 'genova@ludosport.net')
+    assert.deepEqual([...email.searchParams.keys()], ['subject', 'body'])
+    assert.equal(email.searchParams.get('subject'), 'Prova gratuita LudoSport Genova')
     const message = wa.searchParams.get('text')
     assert.equal(tg.searchParams.get('text'), message)
+    assert.equal(email.searchParams.get('body'), message)
+    assert.doesNotMatch(message, /nome|telefono|ricontatt/i)
     assert.match(message, /prova gratuita/)
     if (event) assert.match(message, /venerdì 18 dicembre alle 20:30/)
     else assert.match(message, /Quando posso venire/)

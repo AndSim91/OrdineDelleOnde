@@ -25,7 +25,7 @@
   min-height: calc(54px + env(safe-area-inset-top));
 }
 
-.event-header a, .event-callback {
+.event-header a {
   display: flex;
   min-height: 44px;
   align-items: center;
@@ -33,7 +33,7 @@
 }
 
 .event-header a, .event-copy h1, .event-date :is(time, strong),
-.event-questions h2, .event-questions summary, .callback-dialog h2 {
+.event-questions h2, .event-questions summary {
   font-weight: 900;
   font-style: italic;
 }
@@ -47,7 +47,7 @@
 .event-brand img { object-fit: contain; }
 .event-header .event-home { font-size: .94rem; gap: 7px; }
 .event-home svg { width: 21px; transform: rotate(-45deg); }
-.event-home span, .event-callback span { border-bottom: 1.5px solid currentColor; }
+.event-home span { border-bottom: 1.5px solid currentColor; }
 
 .event-hero {
   position: relative;
@@ -99,7 +99,7 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 19px var(--pad) 12px;
+  padding: 19px var(--pad);
   background: var(--orange);
 }
 
@@ -132,7 +132,6 @@
 
 .event-location svg { width: 28px; flex: none; }
 .event-location:hover span { text-decoration: underline; }
-.callback-dialog .button { width: 100%; font-size: 1.19rem; }
 .event-trial .contact-cta { container-type: inline-size; }
 .event-trial .button {
   width: 100%;
@@ -146,23 +145,12 @@
 .event-trial .contact-cta-chevron { width: 20px; height: 20px; }
 .event-trial .contact-cta-menu { width: 100%; border-radius: 6px; }
 
-.event-callback, .callback-dismiss, .callback-privacy button {
-  padding: 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  font: inherit;
-}
-
-.event-callback { margin: 2px auto 0; justify-content: center; }
-.event-callback svg { width: 23px; flex: none; }
-
 .event-questions {
   padding: 22px var(--gutter) calc(env(safe-area-inset-bottom) + 32px);
   background: var(--white);
 }
 
-.event-questions h2, .callback-dialog h2 {
+.event-questions h2 {
   font-size: clamp(1.75rem, 9vw, 2.6rem);
   line-height: 1.08;
   letter-spacing: -.03em;
@@ -172,82 +160,6 @@
 .event-questions summary { min-height: 50px; padding-block: 10px; }
 .event-questions details p { padding-bottom: 17px; line-height: 1.46; }
 
-html:has(.callback-dialog[open]) { overflow: hidden; }
-
-.callback-dialog {
-  position: fixed;
-  inset: auto 0 0;
-  margin: 0 auto;
-  width: 100%;
-  max-width: 480px;
-  max-height: 95dvh;
-  border: 0;
-  padding: 0;
-  border-radius: 19px 19px 0 0;
-  color: var(--black);
-  overscroll-behavior: contain;
-}
-
-.callback-dialog::backdrop { background: rgb(0 0 0 / 38%); }
-.callback-inner { padding: 0 var(--pad) calc(12px + env(safe-area-inset-bottom)); }
-.callback-handle { height: 28px; display: grid; place-items: center; touch-action: none; }
-.callback-handle::after {
-  content: '';
-  width: 49px;
-  height: 5px;
-  border-radius: 4px;
-  background: #c9c9cc;
-}
-
-.callback-dismiss {
-  position: absolute;
-  top: 24px;
-  right: 8px;
-  width: 44px;
-  height: 44px;
-  display: grid;
-  place-items: center;
-}
-
-.callback-dismiss svg { width: 22px; }
-.callback-dialog h2 { font-size: clamp(1.75rem, 8.73vw, 2.25rem); padding-right: 32px; outline: none; }
-.callback-dialog form { display: grid; gap: 8px; }
-.callback-dialog form p { color: #363638; font-size: .94rem; margin: 7px 0 5px; }
-.callback-dialog input:not([type=checkbox]) {
-  width: 100%;
-  min-width: 0;
-  border: 1px solid #99999b;
-  border-radius: 4px;
-  height: 44px;
-  padding: 0 13px;
-  font: inherit;
-}
-
-.callback-dialog input::placeholder { opacity: 1; color: #59595b; }
-.callback-dialog input:focus-visible { outline: 2px solid var(--orange-dark); }
-.callback-dialog input[aria-invalid=true] { border-color: #b82023; }
-.callback-dialog small { display: block; color: #a4191b; margin-top: 5px; font-size: .8125rem; font-weight: 700; }
-.callback-privacy, .callback-privacy label {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  font-size: .94rem;
-  min-height: 44px;
-}
-
-.callback-privacy label { cursor: pointer; gap: 10px; }
-.callback-privacy input { width: 21px; height: 21px; margin: 0; accent-color: var(--black); }
-.callback-privacy button { min-height: 44px; }
-.callback-privacy button, .callback-detail a { text-decoration: underline; text-underline-offset: 3px; }
-.callback-detail { display: grid; gap: 14px; margin-top: 14px; line-height: 1.45; overflow-wrap: anywhere; }
-.callback-detail blockquote {
-  border-left: 3px solid var(--orange);
-  margin: 0;
-  padding-left: 12px;
-  white-space: pre-line;
-  user-select: all;
-}
-
 @media (max-width: 359px) {
   .event-brand { font-size: .75rem; letter-spacing: .02em; gap: 5px; }
   .event-brand img { width: 28px; }
@@ -256,19 +168,6 @@ html:has(.callback-dialog[open]) { overflow: hidden; }
   .event-copy h1 { font-size: 9.5cqw; }
   .event-copy strong { font-size: clamp(.84rem, 4.4cqw, .875rem); }
   .event-copy :is(p, strong) { text-wrap: balance; }
-}
-
-@media (max-width: 599px) and (prefers-reduced-motion: no-preference) {
-  .callback-dialog[open] { animation: callback-enter .2s ease-out; }
-  @keyframes callback-enter {
-    from { transform: translateY(100%); }
-  }
-}
-
-@media (min-width: 600px) {
-  .callback-dialog { inset: 0; margin: auto; border-radius: 19px; }
-  .callback-handle { visibility: hidden; }
-  .callback-inner { padding: 0 26px 18px; }
 }
 
 @media (min-width: 820px) {
@@ -284,7 +183,6 @@ html:has(.callback-dialog[open]) { overflow: hidden; }
   .event-trial h2 { font-size: 1.05rem; margin-bottom: 14px; }
   .event-date :is(time, strong) { font-size: clamp(1.8rem, 3.5vw, 2.6rem); }
   .event-location, .event-date p { margin: 22px 0 34px; font-size: 1.12rem; }
-  .event-callback { margin-top: 10px; }
   .event-questions {
     padding-block: 48px;
     grid-template-columns: 40% 60%;

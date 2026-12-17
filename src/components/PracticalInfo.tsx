@@ -67,7 +67,7 @@ const questions = [
   ],
   [
     'Come prenoto la prova gratuita?',
-    'Scegli una data e invia la richiesta su WhatsApp o Telegram. Penseremo noi ad avvisare gli istruttori della serata.',
+    'Scegli una data e invia la richiesta su WhatsApp, su Telegram o via email. Penseremo noi ad avvisare gli istruttori della serata.',
   ],
   [
     'Cosa devo portare?',
